@@ -13,7 +13,7 @@ subtitle: The ACL, knee alignment, and the tools we use to measure landings.
 
 ## Knee alignments: valgus, normal, and varus
 
-![Valgus, normal, and varus knee patterns [13]](images/knee.jpg)
+![Valgus, normal, and varus knee patterns [13]](knee.jpg)
 
 Key terminology: normal knee (hip, knee, and ankle in line), knee varus (knees bow outward), and knee valgus (knees collapse inward), which are all knee alignments as a result of a body movement [3]. Our band condition adds a valgus force on the knees.
 
@@ -39,7 +39,7 @@ Electric potential from EMG can be used to analyze muscle strains involved with 
 - OpenLESS scores each landing from the OpenCap data. Higher LESS score = more landing errors
 - The OpenCap ground-contact time, shifted by the LED offset, marks contact in EMG time
 
-![LESS items and scoring, from Padua et al. [12]](images/less-table.jpg)
+![LESS items and scoring, from Padua et al. [12]](less-table.jpg)
 
 ## Prior work
 

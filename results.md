@@ -5,7 +5,7 @@ subtitle: EMG envelopes and LESS scores for three trials per condition.
 
 ## Envelopes show slow, seconds-long swings
 
-![EMG linear envelope, without band (Jump 1–3)](images/envelope-no-band.jpg)
+![EMG linear envelope, without band (Jump 1–3)](envelope-no-band.jpg)
 
 - Baseline of about 35–60 counts for the first ~8 s
 - Every trial dips to near 0 between 12 and 14 s, then rises to a plateau of about 100–120 counts lasting several seconds
@@ -15,7 +15,7 @@ subtitle: EMG envelopes and LESS scores for three trials per condition.
 
 ## Same drift pattern with the band
 
-![EMG linear envelope, with band (Band 1–3)](images/envelope-band.jpg)
+![EMG linear envelope, with band (Band 1–3)](envelope-band.jpg)
 
 - Baselines of about 10–55 counts before ~9 s
 - All three trials dip to near 0 between 13 and 14 s, then plateau at about 55–100 counts
@@ -40,4 +40,4 @@ Higher LESS = more landing errors
 
 ## Diving deeper into LESS metrics
 
-![Left vs. right medial knee valgus at max displacement, per trial](images/knee-valgus-asymmetry.jpg)
+![Left vs. right medial knee valgus at max displacement, per trial](knee-valgus-asymmetry.jpg)

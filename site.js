@@ -1,5 +1,5 @@
-/* Site engine. You don't need to edit this file: all the words live in the content folder.
-   Each page is content/<name>.md, written in Markdown. Settings and the nav are in content/site.md. */
+/* Site engine. You don't need to edit this file: all the words live in the .md files.
+   Each page is <name>.md, written in Markdown. Settings and the nav are in site.md. */
 {
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const app = document.getElementById('app');
@@ -38,7 +38,7 @@ function frontmatter(txt) {
   return {meta, body: txt.slice(m[0].length)};
 }
 
-const editUrl = file => S.repo ? 'https://github.com/' + S.repo.replace(/^https:\/\/github\.com\//, '').replace(/\/$/, '') + '/edit/main/content/' + file + '.md' : '';
+const editUrl = file => S.repo ? 'https://github.com/' + S.repo.replace(/^https:\/\/github\.com\//, '').replace(/\/$/, '') + '/edit/main/' + file + '.md' : '';
 
 function nav() {
   const brand = esc(S.brand || 'Home').replace(' · ', ' <span>·</span> ');
@@ -89,8 +89,8 @@ async function render() {
   const page = S.pages.find(p => p.id === cur) || S.pages[0];
   cur = page.id;
   let meta = {}, body = '';
-  try { ({meta, body} = frontmatter(await get('content/' + cur + '.md'))); }
-  catch (e) { body = ''; meta.error = 'Couldn’t load content/' + cur + '.md. Check the file exists and its name matches the pages list in content/site.md.'; }
+  try { ({meta, body} = frontmatter(await get(cur + '.md'))); }
+  catch (e) { body = ''; meta.error = 'Couldn’t load ' + cur + '.md. Check the file exists and its name matches the pages list in site.md.'; }
   const isHome = cur === 'home';
   const edit = editUrl(cur) ? '<a class="edit" href="' + esc(editUrl(cur)) + '" target="_blank" rel="noopener">✎ Edit this page</a>' : '';
   const head = isHome
@@ -142,9 +142,9 @@ document.addEventListener('click', e => {
 window.addEventListener('hashchange', () => { cur = location.hash.slice(1) || 'home'; render().then(() => window.scrollTo(0, 0)); });
 
 (async () => {
-  try { S = parseSettings(await get('content/site.md')); }
+  try { S = parseSettings(await get('site.md')); }
   catch (e) {
-    app.innerHTML = '<p class="err" style="margin:40px">Couldn’t load content/site.md. If you opened index.html straight from your computer, browsers block that. Open the GitHub Pages link instead, or run a local server.</p>';
+    app.innerHTML = '<p class="err" style="margin:40px">Couldn’t load site.md. If you opened index.html straight from your computer, browsers block that. Open the GitHub Pages link instead, or run a local server.</p>';
     return;
   }
   cur = location.hash.slice(1) || 'home';

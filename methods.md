@@ -24,10 +24,10 @@ subtitle: A MyoWare EMG sensor and two iPhones, synced by an LED blink.
 
 ## Hardware: MyoWare 2 Muscle Sensor Wireless Kit
 
-![Wireless Shield: ESP32-WROOM, LiPo battery, user LED, samples RAW EMG](images/wireless-shield.jpg)
-![ESP32 Thing Plus: Bluetooth central. Set up, but not used for final collection](images/esp32-thing-plus.jpg)
-![Electrode pads: disposable snap electrodes, two over the muscle, one reference](images/electrodes.jpg)
-![Cable Shield: 3.5 mm jack for electrode leads, so the board can sit off the muscle](images/cable-shield.jpg)
+![Wireless Shield: ESP32-WROOM, LiPo battery, user LED, samples RAW EMG](wireless-shield.jpg)
+![ESP32 Thing Plus: Bluetooth central. Set up, but not used for final collection](esp32-thing-plus.jpg)
+![Electrode pads: disposable snap electrodes, two over the muscle, one reference](electrodes.jpg)
+![Cable Shield: 3.5 mm jack for electrode leads, so the board can sit off the muscle](cable-shield.jpg)
 
 ## Data acquisition sketch on the Wireless Shield
 
@@ -65,8 +65,8 @@ subtitle: A MyoWare EMG sensor and two iPhones, synced by an LED blink.
 
 Consent form and full protocol: Consent Form
 
-![Jump 1, without band](images/jump-1.jpg)
-![Band 1, with band](images/band-1.jpg)
+![Jump 1, without band](jump-1.jpg)
+![Band 1, with band](band-1.jpg)
 
 ## From raw counts to a linear envelope
 
