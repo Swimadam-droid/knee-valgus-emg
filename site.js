@@ -23,7 +23,7 @@ function parseSettings(txt) {
       if (label && id) s.pages.push({label, id: id.replace(/\.md$/, '')});
       continue;
     }
-    const m = line.match(/^([a-z]+)\s*:\s*(.*)$/i);
+    const m = line.match(/^([a-z_]+)\s*:\s*(.*)$/i);
     if (m) { s[m[1].toLowerCase()] = m[2].trim(); inPages = false; }
   }
   if (!s.pages.length) s.pages.push({label: 'Home', id: 'home'});
@@ -110,25 +110,74 @@ async function render() {
   if (isHome) drawTrace();
 }
 
-function drawTrace() {
+// ---- Hero trace: drawn from a real CoolTerm .csv (Time_s,RAW) when site.md names one, using the
+// same steps as the Results page: remove the mean (DC offset), rectify, 2nd-order 6 Hz zero-phase Butterworth.
+let heroData = null;
+async function loadHero() {
+  if (heroData !== null) return heroData;
+  heroData = false;
+  if (!S.hero_data) return heroData;
+  try {
+    const rows = (await get(S.hero_data)).split('\n');
+    let t = [], x = [];
+    for (const r of rows) { const [a, b] = r.split(','); const ta = parseFloat(a), xb = parseFloat(b); if (!isNaN(ta) && !isNaN(xb)) { t.push(ta); x.push(xb); } }
+    const from = parseFloat(S.hero_from), to = parseFloat(S.hero_to);
+    const keep = t.map((v, i) => (isNaN(from) || v >= from) && (isNaN(to) || v <= to));
+    t = t.filter((_, i) => keep[i]); x = x.filter((_, i) => keep[i]);
+    if (t.length < 50) return heroData;
+    const fs = 1 / ((t[t.length - 1] - t[0]) / (t.length - 1));
+    const mean = x.reduce((m, v) => m + v, 0) / x.length;
+    const c = x.map(v => v - mean), r = c.map(Math.abs);
+    const K = Math.tan(Math.PI * 6 / fs), n = 1 / (1 + Math.SQRT2 * K + K * K);
+    const b0 = K * K * n, b1 = 2 * b0, a1 = 2 * (K * K - 1) * n, a2 = (1 - Math.SQRT2 * K + K * K) * n;
+    const pass = s => { const y = new Array(s.length); let x1 = s[0], x2 = s[0], y1 = s[0], y2 = s[0]; for (let i = 0; i < s.length; i++) { const v = b0 * s[i] + b1 * x1 + b0 * x2 - a1 * y1 - a2 * y2; x2 = x1; x1 = s[i]; y2 = y1; y1 = v; y[i] = v; } return y; };
+    const env = pass(pass(r).reverse()).reverse();
+    heroData = {t, c, env};
+  } catch (e) { heroData = false; }
+  return heroData;
+}
+
+async function drawTrace() {
   const s = document.getElementById('tr'); if (!s) return;
+  const D = await loadHero();
+  const lab = (x, y, t, a) => '<text x="' + x + '" y="' + y + '" fill="rgba(243,248,249,.8)" font-size="13" font-family="Inter,sans-serif" text-anchor="' + (a || 'start') + '">' + esc(t) + '</text>';
   const draw = () => {
     const W = s.clientWidth, H = s.clientHeight; if (!W) return;
-    let seed = 7; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
-    const narrow = W < 520, x0 = W * .17, xc = W * .62, mid = H * .58, N = Math.round(W / 2.2);
-    const env = x => { const g = Math.exp(-(((x - xc) / (W * .055)) ** 2)), g2 = 0.45 * Math.exp(-(((x - xc - W * .1) / (W * .05)) ** 2)); return x < x0 ? 0 : 0.07 + 0.9 * g + g2; };
-    let raw = '', en = '';
-    for (let i = 0; i <= N; i++) { const x = i / N * W, a = env(x) * H * .46, y = mid + (rnd() * 2 - 1) * a * (0.55 + rnd() * .45); raw += (i ? 'L' : 'M') + x.toFixed(1) + ' ' + y.toFixed(1); }
-    for (let i = 0; i <= 200; i++) { const x = x0 + i / 200 * (W - x0); en += (i ? 'L' : 'M') + x.toFixed(1) + ' ' + (mid - env(x) * H * .42).toFixed(1); }
-    const leds = [.04, .075, .11].map(f => '<circle cx="' + W * f + '" cy="' + mid + '" r="' + (narrow ? 5 : 7) + '" fill="#ff9b84"/><circle cx="' + W * f + '" cy="' + mid + '" r="' + (narrow ? 11 : 15) + '" fill="#ff9b84" opacity=".18"/>').join('');
-    const lab = (x, y, t, a) => '<text x="' + x + '" y="' + y + '" fill="rgba(243,248,249,.8)" font-size="13" font-family="Inter,sans-serif" text-anchor="' + (a || 'start') + '">' + t + '</text>';
-    s.innerHTML = '<line x1="0" x2="' + W + '" y1="' + mid + '" y2="' + mid + '" stroke="rgba(255,255,255,.14)"/>' + leds +
-      '<line x1="' + x0 + '" x2="' + x0 + '" y1="' + (mid - H * .3) + '" y2="' + (H - 6) + '" stroke="rgba(255,255,255,.35)" stroke-dasharray="3 4"/>' +
-      '<path d="' + raw + '" fill="none" stroke="rgba(190,230,238,.55)" stroke-width="1"/>' +
-      '<path class="env" d="' + en + '" fill="none" stroke="#ff9b84" stroke-width="3" stroke-linecap="round"/>' +
-      '<line x1="' + xc + '" x2="' + xc + '" y1="14" y2="' + (H - 6) + '" stroke="rgba(255,255,255,.5)" stroke-dasharray="3 4"/>' +
-      lab(W * .04 - 7, mid - 26, narrow ? 'LED ×3' : 'LED sync ×3') + lab(x0 + 6, H - 10, 'EMG t = 0') + lab(xc + 8, 14, 'Ground contact') +
-      (narrow ? '' : lab(W - 2, H - 10, 'raw EMG · 6 Hz envelope', 'end'));
+    const narrow = W < 520;
+    if (D) {
+      const {t, c, env} = D, t0 = t[0], t1 = t[t.length - 1], top = 22, bot = H - 26, zero = top + (bot - top) * 0.62;
+      const cMax = Math.max(...c.map(Math.abs)), eMax = Math.max(...env);
+      const X = v => (v - t0) / (t1 - t0) * W;
+      const yC = v => zero - v / cMax * (bot - zero) * 0.95;
+      const yE = v => zero - v / eMax * (zero - top);
+      // raw: min/max band per pixel column, so every sample is represented
+      let band = '', ep = '';
+      const per = Math.max(1, Math.floor(t.length / W));
+      for (let i = 0, px = 0; i < t.length; i += per, px++) {
+        let lo = Infinity, hi = -Infinity;
+        for (let j = i; j < Math.min(i + per, t.length); j++) { if (c[j] < lo) lo = c[j]; if (c[j] > hi) hi = c[j]; }
+        const xx = X(t[i]).toFixed(1); band += 'M' + xx + ' ' + yC(hi).toFixed(1) + 'L' + xx + ' ' + Math.max(yC(lo), yC(hi) + 0.8).toFixed(1);
+      }
+      const step = Math.max(1, Math.floor(t.length / 400));
+      for (let i = 0; i < t.length; i += step) ep += (i ? 'L' : 'M') + X(t[i]).toFixed(1) + ' ' + yE(env[i]).toFixed(1);
+      let ticks = '';
+      for (let k = Math.ceil(t0 / 5) * 5; k <= t1; k += 5) ticks += '<line x1="' + X(k) + '" x2="' + X(k) + '" y1="' + (bot + 4) + '" y2="' + (bot + 9) + '" stroke="rgba(255,255,255,.4)"/>' + lab(X(k), H - 2, k + ' s', 'middle');
+      const ct = parseFloat(S.contact);
+      const contact = !isNaN(ct) && ct >= t0 && ct <= t1 ? '<line x1="' + X(ct) + '" x2="' + X(ct) + '" y1="14" y2="' + bot + '" stroke="rgba(255,255,255,.55)" stroke-dasharray="3 4"/>' + lab(X(ct) + (X(ct) > W * .8 ? -8 : 8), 14, 'Ground contact', X(ct) > W * .8 ? 'end' : 'start') : '';
+      s.innerHTML = '<line x1="0" x2="' + W + '" y1="' + zero + '" y2="' + zero + '" stroke="rgba(255,255,255,.14)"/>' +
+        '<path d="' + band + '" fill="none" stroke="rgba(190,230,238,.5)" stroke-width="1"/>' +
+        '<path class="env" d="' + ep + '" fill="none" stroke="#ff9b84" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>' + contact + ticks +
+        lab(0, 14, (S.hero_label || 'Jump 1') + (narrow ? '' : ' · raw EMG, mean removed (blue) · 6 Hz envelope (coral)'));
+    } else {
+      // Fallback illustration when no data file is set
+      let seed = 7; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+      const x0 = W * .17, xc = W * .62, mid = H * .58, N = Math.round(W / 2.2);
+      const env = x => { const g = Math.exp(-(((x - xc) / (W * .055)) ** 2)), g2 = 0.45 * Math.exp(-(((x - xc - W * .1) / (W * .05)) ** 2)); return x < x0 ? 0 : 0.07 + 0.9 * g + g2; };
+      let raw = '', en = '';
+      for (let i = 0; i <= N; i++) { const x = i / N * W, a = env(x) * H * .46, y = mid + (rnd() * 2 - 1) * a * (0.55 + rnd() * .45); raw += (i ? 'L' : 'M') + x.toFixed(1) + ' ' + y.toFixed(1); }
+      for (let i = 0; i <= 200; i++) { const x = x0 + i / 200 * (W - x0); en += (i ? 'L' : 'M') + x.toFixed(1) + ' ' + (mid - env(x) * H * .42).toFixed(1); }
+      s.innerHTML = '<line x1="0" x2="' + W + '" y1="' + mid + '" y2="' + mid + '" stroke="rgba(255,255,255,.14)"/><path d="' + raw + '" fill="none" stroke="rgba(190,230,238,.55)" stroke-width="1"/><path class="env" d="' + en + '" fill="none" stroke="#ff9b84" stroke-width="3" stroke-linecap="round"/>' + lab(W - 2, H - 10, 'illustration', 'end');
+    }
     const p = s.querySelector('.env'); if (p) p.style.setProperty('--len', Math.ceil(p.getTotalLength()));
   };
   if (trRO) trRO.disconnect();
