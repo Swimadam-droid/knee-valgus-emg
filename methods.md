@@ -31,7 +31,7 @@ Our original proposal planned a broader study. Building and testing the system c
 | Conditions | Landing on different surfaces | No band vs. valgus band at the knees, same floor |
 | Subject | Ideally a female athlete | One healthy, college-aged, female non-athlete |
 | Drop height | Box around 30–40 inches | 12-inch plyometric box |
-| Muscles | Several muscles surrounding the knee | Medial head of the gastrocnemius |
+| Muscles | Several muscles surrounding the knee | Quadriceps only |
 | Data logging | Onto a USB drive for portability | USB serial to CoolTerm (.csv) on a laptop |
 | Wireless link | Bluetooth to the ESP32 Thing Plus | Wired USB-C (see below) |
 | Video sync | LED that stays on for the whole recording | LED blinks 3 times; logging starts 1 s after the last blink |
@@ -80,7 +80,7 @@ For data analysis, we graph the EMG data points, which shows the general magnitu
 ## Drop-jump protocol
 
 - One healthy, college-aged, female, non-athlete subject
-- Electrodes on the medial head of the gastrocnemius (1 cm apart), with ground on the kneecap
+- Electrodes on the quadriceps (1 cm apart), with ground on the kneecap
 - Reset board, start CoolTerm capture and OpenCap recording, LED blinks mark t = –1 s
 - Subject steps off a 12-inch plyometric box, lands on both feet, and immediately jumps as high as possible
 - Two conditions:

@@ -38,9 +38,9 @@ Movement is generated when electrical signals in the brain travel down the spina
 - EMG uses electrodes to translate muscle activity into readable data that can be used in the assessment of muscles and nerve cells [6].
 - Surface EMG is the standard non-invasive approach, in which electrodes are placed on the skin over a muscle rather than inserted into it [7].
 
-## Why the gastrocnemius
+## Why the quadriceps
 
-Electric potential from EMG can be used to analyze muscle strains involved with unloading the stresses experienced by the ACL upon landing from a jump. We are focusing on the gastrocnemius: depending on how a person lands, certain stresses placed on the calf can incite ACL strains large enough to cause severe injury [8].
+Electric potential from EMG can be used to analyze muscle strains involved with unloading the stresses experienced by the ACL upon landing from a jump. We are focusing on the quadriceps: stiff landings, likely caused by tensing the quads before ground contact, are linked to ACL injury risk, and landing knock-kneed (in knee valgus) is considered a key factor in the higher rate of ACL tears among women [8].
 
 ![Musculoskeletal modeling, EMG sensor placement, and a landing test. Image: Cyborg and Bionic Systems, https://spj.science.org/doi/10.34133/cbsystems.0126](emg-landing-figure.jpg)
 

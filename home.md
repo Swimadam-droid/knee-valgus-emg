@@ -1,7 +1,7 @@
 ## At a glance
 
 - **Question:** does adding valgus force at the knees change how an athlete lands, and can a low-cost EMG kit plus smartphone motion capture show it?
-- **Setup:** MyoWare 2.0 surface EMG on the medial gastrocnemius, logged at 1000 Hz, synced to two-iPhone OpenCap video with an LED blink
+- **Setup:** MyoWare 2.0 surface EMG on the quadriceps, logged at 1000 Hz, synced to two-iPhone OpenCap video with an LED blink
 - **Protocol:** one healthy, college-aged female subject; drop jumps from a 12-inch box, three trials without a band and three with a valgus band at the knees
 - **Headline result:** average LESS score rose from 10 (no band) to 11.67 (band), and the right knee showed more valgus than the left in every trial
 

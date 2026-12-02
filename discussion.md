@@ -19,7 +19,7 @@ The EMG pipeline works end to end: the board logs at 1000 Hz, the LED sync place
 
 - One healthy, female, non-athlete subject (our motivation is female athletes)
 - Three trials per condition (too few for statistics)
-- One muscle (gastrocnemius); quadriceps or hamstrings not measured
+- One muscle (quadriceps); hamstrings and calf not measured
 - Wired USB tether adds cable-motion artifact
 - No maximum voluntary contraction normalization, so amplitude is in ADC counts
 - Band force not measured
@@ -27,7 +27,7 @@ The EMG pipeline works end to end: the board logs at 1000 Hz, the LED sync place
 ## Current standing
 
 - We have a low-cost EMG kit and two smartphones that can be time-synced with an LED start signal, so muscle activity can be lined up with landing events
-- We have yet to measure any difference in gastrocnemius activation with the valgus band
+- We have yet to measure any difference in quadriceps activation with the valgus band
 - If confirmed, this setup could bring muscle-level landing screening outside the lab, to teams and clinics without motion-capture equipment
 
 ## Next steps
@@ -38,7 +38,7 @@ The EMG pipeline works end to end: the board logs at 1000 Hz, the LED sync place
 ## Future recommendations
 
 - Test female athletes with the same drop-jump protocol, so results apply to the group most at risk for ACL injury
-- Add quadriceps and hamstrings with extra MyoWare sensors on the same clock, to show co-contraction around the knee, not just the calf
+- Add hamstrings and calf (gastrocnemius) with extra MyoWare sensors on the same clock, to show co-contraction around the knee, not just the quad
 - Normalize to maximum voluntary contraction by recording a maximal contraction each session, so activation is comparable across sessions and subjects
 - Test on a variety of surfaces (turf, hardwood, sand) to analyze how these surfaces impact LESS score and support surface-specific training
 
