@@ -175,7 +175,11 @@ async function drawTrace() {
       for (let i = 0; i < t.length; i += step) ep += (i ? 'L' : 'M') + X(t[i]).toFixed(1) + ' ' + yE(env[i]).toFixed(1);
       let ticks = '';
       for (let k = Math.ceil(t0 / 5) * 5; k <= t1; k += 5) ticks += '<line x1="' + X(k) + '" x2="' + X(k) + '" y1="' + (bot + 4) + '" y2="' + (bot + 9) + '" stroke="rgba(255,255,255,.4)"/>' + lab(X(k), H - 2, k + ' s', 'middle');
-      const ct = parseFloat(S.contact);
+      // Ground contact in EMG time: either "contact" in seconds, or from video frames:
+      // EMG t = (contact_frame - led_off_frame) / fps - 1   (logging starts 1 s after the last LED blink ends)
+      let ct = parseFloat(S.contact);
+      const cf = parseFloat(S.contact_frame), lf = parseFloat(S.led_off_frame), fps = parseFloat(S.fps) || 60;
+      if (isNaN(ct) && !isNaN(cf) && !isNaN(lf)) ct = (cf - lf) / fps - 1;
       const contact = !isNaN(ct) && ct >= t0 && ct <= t1 ? '<line x1="' + X(ct) + '" x2="' + X(ct) + '" y1="14" y2="' + bot + '" stroke="rgba(255,255,255,.55)" stroke-dasharray="3 4"/>' + lab(X(ct) + (X(ct) > W * .8 ? -8 : 8), 14, 'Ground contact', X(ct) > W * .8 ? 'end' : 'start') : '';
       s.innerHTML = '<line x1="0" x2="' + W + '" y1="' + zero + '" y2="' + zero + '" stroke="rgba(255,255,255,.14)"/>' +
         '<path d="' + band + '" fill="none" stroke="rgba(190,230,238,.5)" stroke-width="1"/>' +

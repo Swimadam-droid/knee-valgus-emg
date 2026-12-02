@@ -13,7 +13,13 @@ hero_label: Jump 1
 # Seconds of the recording to show (blank = all). 3 skips the board's power-up ramp, like the Results plots.
 hero_from: 3
 hero_to:
-# Ground-contact time in EMG seconds (OpenCap contact time shifted by the LED offset). Blank hides the marker.
+# Ground-contact marker. Fill in the video frames and the site works out the EMG time:
+#   EMG time = (contact_frame - led_off_frame) / fps - 1   (logging starts 1 s after the last LED blink ends)
+# led_off_frame = the frame in the same video where the LED's 3rd blink turns off.
+contact_frame: 759
+led_off_frame:
+fps: 60
+# Or skip the frames and type the EMG time in seconds here instead (this wins if filled in):
 contact:
 
 footer: Max Buchanan, Angel Perez & Adam Vanluvanee · E164 · Harvey Mudd College, Fall 2026
