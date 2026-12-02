@@ -60,10 +60,16 @@ function shape(html) {
   out.querySelectorAll('p').forEach(p => {
     const imgs = [...p.querySelectorAll('img')];
     if (!imgs.length || p.textContent.trim()) return;
-    const fig = img => { const f = document.createElement('figure'); const c = document.createElement('figcaption'); c.textContent = img.alt; img.loading = 'lazy'; f.append(img); if (img.alt) f.append(c); return f; };
+    const isVid = img => /\.(mp4|webm|mov|m4v)(\?|#|$)/i.test(img.getAttribute('src') || '');
+    const media = img => { if (!isVid(img)) { img.loading = 'lazy'; return img; }
+      const v = document.createElement('video'); v.src = img.getAttribute('src'); v.controls = true; v.playsInline = true; v.preload = 'metadata';
+      v.setAttribute('aria-label', img.alt); v.style.cssText = 'display:block;width:100%;height:auto;border-radius:6px;background:#000'; return v; };
+    const fig = img => { const f = document.createElement('figure'); const c = document.createElement('figcaption'); c.textContent = img.alt; f.append(media(img)); if (img.alt) f.append(c); return f; };
     if (imgs.length === 1) { p.replaceWith(fig(imgs[0])); return; }
     const g = document.createElement('div'); g.className = 'gal';
-    imgs.forEach(i => { g.append(fig(i)); const chk = () => { if (i.naturalHeight > i.naturalWidth * 1.3) g.classList.add('tall'); }; if (i.complete) chk(); else i.addEventListener('load', chk); });
+    imgs.forEach(i => { const f = fig(i); g.append(f); const m = f.firstChild;
+      const chk = () => { const w = m.naturalWidth || m.videoWidth, h = m.naturalHeight || m.videoHeight; if (h > w * 1.3) g.classList.add('tall'); };
+      if (m.tagName === 'VIDEO') m.addEventListener('loadedmetadata', chk); else if (m.complete) chk(); else m.addEventListener('load', chk); });
     p.replaceWith(g);
   });
   out.querySelectorAll('blockquote').forEach(b => b.classList.add('note'));
