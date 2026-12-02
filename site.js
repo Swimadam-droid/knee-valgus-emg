@@ -199,7 +199,9 @@ async function drawTrace() {
 
 document.addEventListener('click', e => {
   const b = e.target.closest('[data-go]');
-  if (b) document.getElementById(b.dataset.go)?.scrollIntoView({behavior: 'smooth'});
+  if (b) { const el = document.getElementById(b.dataset.go); if (!el) return;
+    const nav = document.querySelector('nav.top'), off = nav && getComputedStyle(nav).position === 'sticky' ? nav.offsetHeight : 0;
+    window.scrollTo({top: el.getBoundingClientRect().top + window.scrollY - off - 20, behavior: 'smooth'}); }
 });
 window.addEventListener('hashchange', () => { cur = location.hash.slice(1) || 'home'; render().then(() => window.scrollTo(0, 0)); });
 
