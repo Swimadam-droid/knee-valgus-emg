@@ -20,7 +20,31 @@ subtitle: A MyoWare EMG sensor and two iPhones, synced by an LED blink.
 - Ground-contact time
 - OpenLESS LESS score
 
-> The shield’s LED blinks 3 times and data logging starts 1 second after the last blink ends. The LED is visible in the video, so EMG t = 0 can be located frame by frame.
+> The shield's LED blinks 3 times and data logging starts 1 second after the last blink ends. The LED is visible in the video, so EMG t = 0 can be located frame by frame.
+
+## From proposal to final protocol
+
+Our original proposal planned a broader study. Building and testing the system changed several choices:
+
+| | Proposal | Final protocol |
+| --- | --- | --- |
+| Conditions | Landing on different surfaces | No band vs. valgus band at the knees, same floor |
+| Subject | Ideally a female athlete | One healthy, college-aged, female non-athlete |
+| Drop height | Box around 30–40 inches | 12-inch plyometric box |
+| Muscles | Several muscles surrounding the knee | Medial head of the gastrocnemius |
+| Data logging | Onto a USB drive for portability | USB serial to CoolTerm (.csv) on a laptop |
+| Wireless link | Bluetooth to the ESP32 Thing Plus | Wired USB-C (see below) |
+| Video sync | LED that stays on for the whole recording | LED blinks 3 times; logging starts 1 s after the last blink |
+| Normalization | Maximum voluntary contraction (MVC) test | Not performed; amplitude is in ADC counts |
+| Cameras | 2–3 iPhones on tripods | 2 iPhones on tripods |
+
+### The original plan
+
+Before gathering our data, we needed to create and plan our data collection techniques: wiring up the circuitry of an electromyography device, determining how to use it correctly for muscle recruitment measurement, and determining how to capture data points.
+
+Regarding data collection, it is common for researchers to set a baseline for the magnitude of electrical signals emitted to a muscle via a maximum voluntary contraction (MVC) test. This test consists of the subject suddenly exerting lots of force with a given muscle. The data from the MVC test can be used for normalization of subsequent data by calculating the percentage of the MVC (%MVC) the electric potential had as a result of a standard movement. It is also common for EMG electric potential signals to use filters to mitigate sensor noise or nonrelevant electric potential [7]. While processing the raw data, we determine which signals are expected and which are noise, and use filters in MATLAB to highlight EMG signals that are relevant to our study, particularly the amplitude of the electric potential upon landing.
+
+For data analysis, we graph the EMG data points, which shows the general magnitude of muscle recruitment during different moments in the landing sequence. It is important to synchronize the timing of our external video and our EMG data points so that we can accurately distinguish where the peaks of the EMG data occur in relation to the subject's movements. The OpenCap videos provide further information about joint angles and their relationship to EMG readings.
 
 ## Hardware: MyoWare 2 Muscle Sensor Wireless Kit
 
@@ -35,7 +59,7 @@ subtitle: A MyoWare EMG sensor and two iPhones, synced by an LED blink.
 - LED blinks 3 times for data synchronization
 - Logging begins:
   - 1000 Hz allows muscle activity in a landing that lasts a fraction of a second to be captured
-  - We record the unprocessed signal instead of the board’s built-in envelope, so every processing step is ours
+  - We record the unprocessed signal instead of the board's built-in envelope, so every processing step is ours
 
 ## We switched from Bluetooth to a wired USB log
 
@@ -65,8 +89,18 @@ subtitle: A MyoWare EMG sensor and two iPhones, synced by an LED blink.
 
 Consent form and full protocol: Consent Form
 
+### Example jumps
+
 ![Jump 1, without band](Jump1_sync_blurred.mp4)
 ![Band 1, with band](Band1_sync_blurred.mp4)
+
+## Syncing EMG with the video
+
+Logging starts 1 second after the LED's third blink turns off, so any video frame can be converted to EMG time:
+
+> EMG time (s) = (video frame − LED-off frame) ÷ 60 fps − 1 s
+
+For Jump 1, the LED turns off at frame 72 and ground contact happens at frame 800, so ground contact is at (800 − 72) ÷ 60 − 1 ≈ **11.13 s** in EMG time. That is the dashed "Ground contact" line on the home page trace.
 
 ## From raw counts to a linear envelope
 
@@ -81,3 +115,7 @@ Raw EMG bounces between positive and negative; rectifying allows us to measure m
 ### Low-pass filter (6 Hz)
 
 Smooths the rectified signal into an envelope by keeping the slow changes in muscle activation and removing the fast spikes. A 2nd-order zero-phase Butterworth filter keeps the envelope from shifting in time.
+
+## Scoring landings with LESS
+
+The LESS score is on a scale of 0–19, with lower scores being more desirable for lowered injury risk. The score is calculated based on a variety of joint-angle factors, with each threshold that is not met adding error points. These scores were calculated by using the online LESS scoring tool: https://ltuebl.github.io/openless-interactive/. This site allows you to input .mot and .trc files directly to find LESS scores. It also gives detailed information about joint angles and which metrics were met and not met.

@@ -2,7 +2,7 @@
 # Edit the text after each colon. Lines starting with # are notes and are ignored.
 
 brand: Knee Valgus · EMG + OpenCap
-title: Analyzing Knee Valgus with EMG & OpenCap in Tandem
+title: Analyzing Knee Valgus During High-Stress Movements with EMG & OpenCap in Tandem
 authors: Max Buchanan, Angel Perez & Adam Vanluvanee
 school: Harvey Mudd College | Fall 2026
 lead: A low-cost pipeline that pairs surface EMG with smartphone motion capture (OpenCap) to study how knee valgus during drop-jump landings relates to muscle activation and ACL injury risk.
