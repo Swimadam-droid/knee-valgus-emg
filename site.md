@@ -16,7 +16,7 @@ hero_to:
 # Ground-contact marker. Fill in the video frames and the site works out the EMG time:
 #   EMG time = (contact_frame - led_off_frame) / fps - 1   (logging starts 1 s after the last LED blink ends)
 # led_off_frame = the frame in the same video where the LED's 3rd blink turns off.
-contact_frame: 759
+contact_frame: 800
 led_off_frame: 72
 fps: 60
 # Or skip the frames and type the EMG time in seconds here instead (this wins if filled in):
