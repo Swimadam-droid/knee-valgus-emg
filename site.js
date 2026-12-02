@@ -61,15 +61,22 @@ function shape(html) {
     const imgs = [...p.querySelectorAll('img')];
     if (!imgs.length || p.textContent.trim()) return;
     const isVid = img => /\.(mp4|webm|mov|m4v)(\?|#|$)/i.test(img.getAttribute('src') || '');
-    const media = img => { if (!isVid(img)) { img.loading = 'lazy'; return img; }
-      const v = document.createElement('video'); v.src = img.getAttribute('src'); v.controls = true; v.playsInline = true; v.preload = 'metadata';
+    const ytId = src => { const m = (src || '').match(/(?:youtube\.com\/(?:watch\?(?:.*&)?v=|shorts\/|embed\/|live\/)|youtu\.be\/)([\w-]{11})/); return m ? m[1] : null; };
+    const media = img => { const src = img.getAttribute('src') || '', yt = ytId(src);
+      if (yt) { const f = document.createElement('iframe'); const tall = /shorts\//.test(src);
+        f.src = 'https://www.youtube-nocookie.com/embed/' + yt; f.title = img.alt || 'YouTube video'; f.loading = 'lazy';
+        f.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture'; f.allowFullscreen = true;
+        f.style.cssText = 'display:block;width:100%;aspect-ratio:' + (tall ? '9/16' : '16/9') + ';border:0;border-radius:6px;background:#000';
+        if (tall) f.dataset.tall = '1'; return f; }
+      if (!isVid(img)) { img.loading = 'lazy'; return img; }
+      const v = document.createElement('video'); v.src = img.getAttribute('src'); v.controls = true; v.playsInline = true; v.preload = 'metadata'; v.muted = true; v.defaultMuted = true; v.setAttribute('muted', '');
       v.setAttribute('aria-label', img.alt); v.style.cssText = 'display:block;width:100%;height:auto;border-radius:6px;background:#000'; return v; };
     const fig = img => { const f = document.createElement('figure'); const c = document.createElement('figcaption'); c.textContent = img.alt; f.append(media(img)); if (img.alt) f.append(c); return f; };
     if (imgs.length === 1) { p.replaceWith(fig(imgs[0])); return; }
     const g = document.createElement('div'); g.className = 'gal';
     imgs.forEach(i => { const f = fig(i); g.append(f); const m = f.firstChild;
       const chk = () => { const w = m.naturalWidth || m.videoWidth, h = m.naturalHeight || m.videoHeight; if (h > w * 1.3) g.classList.add('tall'); };
-      if (m.tagName === 'VIDEO') m.addEventListener('loadedmetadata', chk); else if (m.complete) chk(); else m.addEventListener('load', chk); });
+      if (m.tagName === 'IFRAME') { if (m.dataset.tall) g.classList.add('tall'); } else if (m.tagName === 'VIDEO') m.addEventListener('loadedmetadata', chk); else if (m.complete) chk(); else m.addEventListener('load', chk); });
     p.replaceWith(g);
   });
   out.querySelectorAll('blockquote').forEach(b => b.classList.add('note'));
