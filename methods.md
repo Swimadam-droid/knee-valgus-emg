@@ -65,8 +65,8 @@ subtitle: A MyoWare EMG sensor and two iPhones, synced by an LED blink.
 
 Consent form and full protocol: Consent Form
 
-![Jump 1, without band](jump-1.jpg)
-![Band 1, with band](band-1.jpg)
+![Jump 1, without band](Jump1_sync_blurred.mp4)
+![Band 1, with band](Band1_sync_blurred.mp4)
 
 ## From raw counts to a linear envelope
 
