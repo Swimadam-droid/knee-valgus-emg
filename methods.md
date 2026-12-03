@@ -7,7 +7,7 @@ subtitle: A MyoWare EMG sensor and two iPhones, synced by an LED blink.
 
 ### Muscle activity (EMG)
 
-- Electrodes placed on the quadriceps
+- Electrodes placed on the medial head of the gastrocnemius
 - MyoWare 2.0 sensor (RAW output)
 - ESP32 shield
 - USB serial to CoolTerm (.csv)
@@ -29,9 +29,9 @@ Our original proposal planned a broader study. Building and testing the system c
 | | Proposal | Final protocol |
 | --- | --- | --- |
 | Conditions | Landing on different surfaces | No band vs. valgus band at the knees, same floor |
-| Subject | Ideally a female athlete | One healthy, college-aged, female non-athlete |
+| Subject | Ideally a female athlete | One healthy, college-aged, female non-athlete volunteer (convenience sample) |
 | Drop height | Box around 30–40 inches | 12-inch plyometric box |
-| Muscles | Several muscles surrounding the knee | Quadriceps only |
+| Muscles | Several muscles surrounding the knee | Medial head of the gastrocnemius only |
 | Data logging | Onto a USB drive for portability | USB serial to CoolTerm (.csv) on a laptop |
 | Wireless link | Bluetooth to the ESP32 Thing Plus | Wired USB-C (see below) |
 | Video sync | LED that stays on for the whole recording | LED blinks 3 times; logging starts 1 s after the last blink |
@@ -79,13 +79,14 @@ For data analysis, we graph the EMG data points, which shows the general magnitu
 
 ## Drop-jump protocol
 
-- One healthy, college-aged, female, non-athlete subject
-- Electrodes on the quadriceps (1 cm apart), with ground on the kneecap
+- One healthy, college-aged, female, non-athlete volunteer (convenience sample recruited through a team member)
+- Electrodes on the medial head of the gastrocnemius (1 cm apart), with ground on the kneecap
+- Subject held the board so the LED faced the camera; electrode leads were taped to the leg to reduce noise and tangling
 - Reset board, start CoolTerm capture and OpenCap recording, LED blinks mark t = –1 s
 - Subject steps off a 12-inch plyometric box, lands on both feet, and immediately jumps as high as possible
-- Two conditions:
-  - No exercise band (trials Jump 1 - 3)
-  - Valgus band at knees (trials Band 1 - 3)
+- Each condition repeated 3 times:
+  - Without a knee band (Jump 1–3)
+  - With an elastic band around both knees pulling them inward (Band 1–3)
 
 Consent form and full protocol: Consent Form
 
@@ -116,6 +117,8 @@ Raw EMG bounces between positive and negative; rectifying allows us to measure m
 
 Smooths the rectified signal into an envelope by keeping the slow changes in muscle activation and removing the fast spikes. A 2nd-order zero-phase Butterworth filter keeps the envelope from shifting in time.
 
+The 6 Hz cutoff only shapes the envelope; the raw 1 kHz signal is kept. The same 6 Hz envelope cutoff is used in published landing EMG work [9].
+
 ## Scoring landings with LESS
 
-The LESS score is on a scale of 0–19, with lower scores being more desirable for lowered injury risk. The score is calculated based on a variety of joint-angle factors, with each threshold that is not met adding error points. These scores were calculated by using the online LESS scoring tool: https://ltuebl.github.io/openless-interactive/. This site allows you to input .mot and .trc files directly to find LESS scores. It also gives detailed information about joint angles and which metrics were met and not met.
+Each landing's OpenCap output (.mot and .trc files) was scored with the online OpenLESS tool: https://ltuebl.github.io/openless-interactive/. The tool checks a set of joint-angle criteria during the landing, and each criterion that isn't met adds an error point, so a higher LESS score means more landing errors [10]. It also shows the joint angles and which criteria were met and not met, which is where the knee valgus values on the Results page come from.

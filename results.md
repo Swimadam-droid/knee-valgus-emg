@@ -7,6 +7,8 @@ subtitle: EMG envelopes, LESS scores for all six trials, and a left–right knee
 
 ![EMG linear envelope, without band (Jump 1–3)](envelope-no-band.jpg)
 
+- **Counts** = raw output of the board's analog-to-digital converter (ADC), proportional to voltage, not calibrated units
+- **Expected:** a burst right at ground contact. **Seen:** slow swings lasting seconds, which are baseline drift, not muscle activity
 - Baseline of about 35–60 counts for the first ~8 s
 - Every trial dips to near 0 between 12 and 14 s, then rises to a plateau of about 100–120 counts lasting several seconds
 - A drop jump lasts about 1 s, so the multi-second plateaus are baseline drift left by subtracting one mean
@@ -21,7 +23,7 @@ subtitle: EMG envelopes, LESS scores for all six trials, and a left–right knee
 - All three trials dip to near 0 between 13 and 14 s, then plateau at about 55–100 counts
 - Plateau levels are lower than without the band, but this difference comes from drift, not muscle bursts
 
-> Next we'll use the MyoWare's built-in envelope (ENV), which is rectified and smoothed in hardware, to confirm the activation pattern.
+> Future work: re-collect using the MyoWare's built-in envelope (ENV), which is rectified and smoothed in hardware, to confirm the activation pattern.
 
 ## A closer look at the raw Jump 1 signal
 
@@ -46,12 +48,25 @@ The step at 16.2 s is the only sudden event in the file and may be cable or elec
 | Band 2 | 12 |
 | Band 3 | 11 |
 
-Higher LESS = more landing errors.
+Higher LESS score = more landing errors.
 
-We see a slight increase in LESS score for the banded jumps, which aligns with the added valgus force introduced by the band. It is important to note that a patient would be considered at low risk for ACL injury when their LESS score is less than 4. It is possible our particular subject is at higher risk, but it is also possible that the jump we added to the protocol after landing is causing the subject to brace differently for ground impact. The subject was not told what mechanical metric we were looking at, and thus did not know that their knee angles were of interest in this study.
+| Condition | Mean ± SD |
+| --- | ---: |
+| Regular jumps (no band) | 10.0 ± 1.7 |
+| Banded jumps | 11.7 ± 0.6 |
+
+**Not statistically significant** (Welch's t-test, p ≈ 0.23, n = 3 per condition).
+
+### What the statistics mean
+
+Welch's t-test asks whether the 1.7-point gap between the averages could just be trial-to-trial variation. A p-value of about 0.23 means that if the band truly did nothing, a gap this large would still show up about 23% of the time by chance, well above the usual 5% cutoff. So the band result is a trend in the expected direction, not a confirmed effect. We used Welch's version because it doesn't assume both conditions vary by the same amount (here the SDs are 1.7 and 0.6), and with only three trials per condition any test has very little power.
+
+### Interpreting the scores
+
+We see a slight increase in LESS score for the banded jumps, which aligns with the added valgus force introduced by the band. In youth soccer athletes, a LESS score of 5 or more best flagged higher ACL injury risk [11], and all six of our trials scored well above that. It is possible our particular subject is at higher risk, but it is also possible that the jump we added to the protocol after landing is causing the subject to brace differently for ground impact. The subject was not told what mechanical metric we were looking at, and thus did not know that their knee angles were of interest in this study.
 
 ## Diving deeper into LESS metrics
 
-![Left vs. right medial knee valgus at max displacement, per trial](knee-valgus-asymmetry.jpg)
+![Knee valgus angle (°) at maximum displacement, left vs. right knee, per trial](knee-valgus-asymmetry.jpg)
 
 One metric for LESS scores is the medial knee position / valgus at maximum displacement for each knee. By analyzing the valgus values for each trial for each knee, we can visualize a mechanical asymmetry in the subject. Although understanding the exact mechanism behind this and its meaning for injury prevention is beyond the scope of this project, it provides an example of how specific LESS metrics could be used to understand what the overall LESS analysis is telling us.

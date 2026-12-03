@@ -13,19 +13,21 @@ subtitle: References cited throughout the site, plus the tools we used.
 6. Medline Plus, "Electromyography (EMG) and Nerve Conduction Studies: MedlinePlus Medical Test," *medlineplus.gov*, Nov. 15, 2021. https://medlineplus.gov/lab-tests/electromyography-emg-and-nerve-conduction-studies/ (accessed Nov. 21, 2026).
 7. R. Chowdhury, M. Reaz, M. Ali, A. Bakar, K. Chellappan, and T. Chang, "Surface Electromyography Signal Processing and Classification Techniques," *Sensors*, vol. 13, no. 9, pp. 12431–12466, Sept. 2013, doi: 10.3390/s130912431.
 8. Oregon State University, "ACL Injuries May Be Prevented by Different Landing Strategy," *Medical Xpress*, Sept. 03, 2013. https://medicalxpress.com/news/2013-09-acl-injuries-strategy.html (accessed Nov. 21, 2026).
-9. D. A. Padua, S. W. Marshall, M. C. Boling, C. A. Thigpen, W. E. Garrett, and A. I. Beutler, "The Landing Error Scoring System (LESS) Is a Valid and Reliable Clinical Assessment Tool of Jump-Landing Biomechanics," *The American Journal of Sports Medicine*, vol. 37, no. 10, pp. 1996–2002, Sept. 2009, doi: 10.1177/0363546509343200.
-10. M. C. Richardson, P. Chesterton, A. Taylor, and W. Evans, "The Effect of Surface on Knee Landing Mechanics and Muscle Activity During a Single-Leg Landing Task in Recreationally Active Females," *Physical Therapy in Sport*, vol. 69, pp. 22–32, July 2024, doi: 10.1016/j.ptsp.2024.07.001.
-11. M. Hagins, E. Pappas, I. Kremenic, K. F. Orishimo, and A. Rundle, "The Effect of an Inclined Landing Surface on Biomechanical Variables During a Jumping Task," *Clinical Biomechanics*, vol. 22, no. 9, pp. 1030–1036, Nov. 2007, doi: 10.1016/j.clinbiomech.2007.07.012.
-12. C. Frese, D. Bubeck, and W. Alt, "Reduced Vastus Medialis/Lateralis EMG Ratio in Volleyballers With Chronic Knee Pain on Sports-Specific Surfaces: A Pilot Study," *International Journal of Environmental Research and Public Health*, vol. 19, no. 16, p. 9920, Aug. 2022, doi: 10.3390/ijerph19169920.
-13. "Valgus Knee," *Physiopedia*. https://www.physio-pedia.com/Valgus_Knee (accessed Nov. 21, 2026).
-14. Mayo Clinic, "Electromyography (EMG) - Mayo Clinic," *Mayoclinic.org*, May 21, 2019. https://www.mayoclinic.org/tests-procedures/emg/about/pac-20393913 (accessed Nov. 21, 2026).
+9. D. Xu, H. Zhou, W. Quan, X. Ma, T.-E. Chon, J. Fernandez, G. Fekete, A. Kovács, J. S. Baker, and Y. Gu, "New Insights Optimize Landing Strategies to Reduce Lower Limb Injury Risk," *Cyborg and Bionic Systems*, vol. 5, p. 0126, May 2024, doi: 10.34133/cbsystems.0126.
+10. D. A. Padua, S. W. Marshall, M. C. Boling, C. A. Thigpen, W. E. Garrett, and A. I. Beutler, "The Landing Error Scoring System (LESS) Is a Valid and Reliable Clinical Assessment Tool of Jump-Landing Biomechanics," *The American Journal of Sports Medicine*, vol. 37, no. 10, pp. 1996–2002, Sept. 2009, doi: 10.1177/0363546509343200.
+11. D. A. Padua, L. J. DiStefano, A. I. Beutler, S. J. de la Motte, M. J. DiStefano, and S. W. Marshall, "The Landing Error Scoring System as a Screening Tool for an Anterior Cruciate Ligament Injury-Prevention Program in Elite-Youth Soccer Athletes," *Journal of Athletic Training*, vol. 50, no. 6, pp. 589–595, June 2015, doi: 10.4085/1062-6050-50.1.10.
+12. M. C. Richardson, P. Chesterton, A. Taylor, and W. Evans, "The Effect of Surface on Knee Landing Mechanics and Muscle Activity During a Single-Leg Landing Task in Recreationally Active Females," *Physical Therapy in Sport*, vol. 69, pp. 22–32, July 2024, doi: 10.1016/j.ptsp.2024.07.001.
+13. M. Hagins, E. Pappas, I. Kremenic, K. F. Orishimo, and A. Rundle, "The Effect of an Inclined Landing Surface on Biomechanical Variables During a Jumping Task," *Clinical Biomechanics*, vol. 22, no. 9, pp. 1030–1036, Nov. 2007, doi: 10.1016/j.clinbiomech.2007.07.012.
+14. C. Frese, D. Bubeck, and W. Alt, "Reduced Vastus Medialis/Lateralis EMG Ratio in Volleyballers With Chronic Knee Pain on Sports-Specific Surfaces: A Pilot Study," *International Journal of Environmental Research and Public Health*, vol. 19, no. 16, p. 9920, Aug. 2022, doi: 10.3390/ijerph19169920.
+15. "Valgus Knee," *Physiopedia*. https://www.physio-pedia.com/Valgus_Knee (accessed Nov. 21, 2026).
+16. Mayo Clinic, "Electromyography (EMG) - Mayo Clinic," *Mayoclinic.org*, May 21, 2019. https://www.mayoclinic.org/tests-procedures/emg/about/pac-20393913 (accessed Nov. 21, 2026).
 
 ## Image credits
 
 - ACL anatomy and tear: [2]
 - Valgus, normal, and varus knee patterns: [5]
-- LESS items and scoring: [9]
-- Musculoskeletal modeling, EMG sensor placement, and landing test: *Cyborg and Bionic Systems*, https://spj.science.org/doi/10.34133/cbsystems.0126
+- EMG and landing analysis (musculoskeletal modeling, EMG acquisition, landing test): [9]
+- LESS items and scoring: [10]
 - Hardware, jump photos and videos, and all plots: our own
 
 ## Tools

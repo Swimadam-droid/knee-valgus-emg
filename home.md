@@ -1,24 +1,26 @@
 ## At a glance
 
-- **Question:** does adding valgus force at the knees change how an athlete lands, and can a low-cost EMG kit plus smartphone motion capture show it?
-- **Setup:** MyoWare 2.0 surface EMG on the quadriceps, logged at 1000 Hz, synced to two-iPhone OpenCap video with an LED blink
-- **Protocol:** one healthy, college-aged female subject; drop jumps from a 12-inch box, three trials without a band and three with a valgus band at the knees
-- **Headline result:** average LESS score rose from 10 (no band) to 11.67 (band), and the right knee showed more valgus than the left in every trial
+- **Question:** does adding valgus force at the knees change how someone lands, and can a low-cost EMG kit plus smartphone motion capture show it?
+- **Setup:** MyoWare 2.0 surface EMG on the medial head of the gastrocnemius (calf), logged at 1000 Hz and synced to two-iPhone OpenCap video with an LED blink
+- **Protocol:** one healthy, college-aged female volunteer; drop jumps from a 12-inch box, three without a knee band and three with an elastic band pulling the knees inward
+- **Results:** average LESS score was 10.0 ± 1.7 without the band and 11.7 ± 0.6 with it, a trend in the expected direction but not statistically significant (p ≈ 0.23). The right knee showed more valgus than the left in every trial
+
+## Why female athletes need better ACL screening
+
+### Problem
+
+- Female athletes tear their ACL 2–8× more often than men [3]
+- These injuries often happen when landing from a jump
+
+### Our approach
+
+- EMG on muscles around the knee, used together with OpenCap, can show how landing mechanics like knee valgus relate to muscle activation
+- Goal: a low-cost pipeline that motivates future research into preventative training
 
 ## Research questions
 
-- Can electromyography and LESS be used concurrently to understand quad muscle activation and its correlation to ACL injuries?
+- Can electromyography and LESS be used concurrently to understand calf (gastrocnemius) muscle activation and its correlation to ACL injuries?
 - How does the addition of valgus force on the knees affect LESS score?
-
-## Problem & potential for research-informed preventative training
-
-Because female athletes suffer from ACL injuries more often than male athletes:
-
-- There is a clear opportunity to put preventative training measures in place to decrease their risk of injury
-- These injuries can occur while landing after a jump, when the brain fires electrical signals to motor neurons in the body
-- EMG sensors on key muscles around the ACL, used together with OpenCap, can show how landing mechanics such as knee valgus relate to muscle activation
-- These findings could motivate further research on female athletes and inform research-informed preventative training
-- Our goal is to explore and establish a potential low-cost pipeline for identifying at-risk athletes
 
 ## Impact: a low-cost ACL risk analysis assessment
 
@@ -28,8 +30,8 @@ Because female athletes suffer from ACL injuries more often than male athletes:
 
 ## How this site is organized
 
-- **Background:** the ACL, why female athletes are at higher risk, knee alignment, how EMG works, and the prior studies this project builds on
+- **Background:** the ACL, why female athletes are at higher risk, knee alignment, key terms, how EMG works, why we chose the calf, LESS, and prior studies
 - **Methods:** hardware, firmware, the drop-jump protocol, how video and EMG are synced, and how the signal is processed
-- **Results:** EMG envelopes, LESS scores for every trial, and the knee valgus asymmetry we found
-- **Discussion:** what the results mean, limitations, and where the project should go next
-- **Sources:** every reference cited on this site, plus the tools we used
+- **Results:** EMG envelopes, a closer look at the raw signal, LESS scores with statistics, and the knee valgus asymmetry
+- **Discussion:** what the results mean, limitations, future work, and answers to common questions
+- **Sources:** every reference cited on this site, image credits, and the tools we used

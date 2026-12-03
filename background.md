@@ -10,20 +10,28 @@ subtitle: The ACL, why female athletes are at higher risk, and the tools we use 
 
 ![ACL anatomy and tear [2]](acl-anatomy.jpg)
 
-Athletes in certain sports strain their lower body upon performing tasks required of them in their sport, making them more susceptible to ACL injuries. The differences in male and female anatomy have been extensively researched, providing insight into the susceptibilities for ACL injuries that arise in female athletes.
-
 ## Increased female ACL injury risk
 
 Women are found to be two to eight times more likely to sustain ACL injuries compared to men [3], likely due to key anatomical and biological differences such as:
 
 - Women have a wider pelvis than men, which alters load distribution and biomechanics during movement
-- Women have lower levels of testosterone, which slightly reduces their rate of muscle growth that can protect the ACL [3]
+- Women have lower levels of testosterone, which slightly reduces their rate of muscle growth that can protect the ACL
+
+The differences in male and female anatomy have been extensively researched, providing insight into the susceptibilities for ACL injuries that arise in female athletes [3].
 
 ## Knee alignments: valgus, normal, and varus
 
+Key terminology (from left to right): knee valgus (knees collapse inward), normal knee (hip, knee, and ankle in line), knee varus (knees bow outward), which are all possible knee alignments that result from a body movement [4].
+
 ![Valgus, normal, and varus knee patterns [5]](knee.jpg)
 
-Key terminology (from left to right): knee valgus (knees collapse inward), normal knee (hip, knee, and ankle in line), knee varus (knees bow outward), which are all possible knee alignments as a result of a body movement [4]. Normal knee, knee valgus, and knee varus are all knee alignments that can result from a body movement [13]. Knee valgus is the alignment this project focuses on: the band condition in our protocol adds a valgus force at the knees.
+## Key terms
+
+- **LESS (Landing Error Scoring System):** scores a drop-jump landing from video on a 0–17 error scale; higher score = poorer landing mechanics
+- **ADC counts:** the raw number the board's analog-to-digital converter outputs, proportional to the sensor voltage, not calibrated units like mV
+- **Linear envelope:** the smoothed outline of the rectified EMG signal, which tracks how hard the muscle is working
+- **MVC normalization:** recording one maximal contraction per session and expressing each trial as a % of it, so amplitudes compare across people and days
+- **Band condition:** an elastic band around both knees that pulls them inward to simulate knee valgus during the landing
 
 ## How muscles produce electrical signals
 
@@ -31,51 +39,53 @@ Key terminology (from left to right): knee valgus (knees collapse inward), norma
 - Electrical signals in the brain travel down the spinal cord, through motor neurons, and to the muscles, causing them to contract
 - The more a muscle contracts, the more electrical activity it outputs
 
-Movement is generated when electrical signals in the brain travel down the spinal cord, through motor neurons, and to the muscles. This electrical stimulation causes electrical activity in the muscles, leading them to contract, which produces further electrical activity. The more a muscle contracts, the more electrical activity it outputs [14].
-
 ## Electromyography (EMG)
 
 - EMG uses electrodes to translate muscle activity into readable data that can be used in the assessment of muscles and nerve cells [6].
 - Surface EMG is the standard non-invasive approach, in which electrodes are placed on the skin over a muscle rather than inserted into it [7].
 
-## Why the quadriceps
+## Why the gastrocnemius
 
-Electric potential from EMG can be used to analyze muscle strains involved with unloading the stresses experienced by the ACL upon landing from a jump. We are focusing on the quadriceps: stiff landings, likely caused by tensing the quads before ground contact, are linked to ACL injury risk, and landing knock-kneed (in knee valgus) is considered a key factor in the higher rate of ACL tears among women [8].
+Stiff, knock-kneed (valgus) landings are linked to ACL injury, and women were 3.6× more likely than men to land knock-kneed [8]. How the ankle lands also matters: in single-leg landings, a smaller ankle angle at ground contact meant higher peak ACL force [9]. The gastrocnemius controls the ankle and crosses the back of the knee, so we record its medial head.
 
-![Musculoskeletal modeling, EMG sensor placement, and a landing test. Image: Cyborg and Bionic Systems, https://spj.science.org/doi/10.34133/cbsystems.0126](emg-landing-figure.jpg)
+![EMG and landing analysis [9]](emg-landing-figure.jpg)
+
+### More on Xu et al. [9]
+
+- 60 healthy male subjects performed single-leg landings while 10 lower-limb muscles, including the gastrocnemius, were recorded with wireless surface EMG [9]
+- Landing with a smaller ankle angle at initial contact was linked to higher peak vertical ground reaction force and higher peak ACL force [9]
+- They rectified the EMG and then applied a 6 Hz low-pass filter, the same envelope cutoff we use, and normalized to maximal voluntary contraction [9]
+- Caveat: their subjects were men doing single-leg landings, while ours was a woman doing double-leg drop jumps
 
 ## OpenCap and LESS alongside EMG
 
-- OpenCap as a resource to characterize landing performance in tandem with EMG
-- Landing error scoring system (LESS) as a tool to assess movement patterns that may predispose athletes to ACL injuries
-- OpenLESS scores each landing from the OpenCap data. Higher LESS score = more landing errors
-- The OpenCap ground-contact time, shifted by the LED offset, marks contact in EMG time
+- **OpenCap:** smartphone motion capture we use to measure landing mechanics in tandem with EMG
+- **Landing Error Scoring System (LESS):** scores a drop-jump landing for technique errors; higher score = poorer landing mechanics [10]
+- **What the score means:** in 829 youth soccer athletes, those who later tore their ACL averaged 6.2 vs 4.4 for those who didn't, and a score of 5+ best flagged higher risk [11]
 
-![LESS items and scoring, from Padua et al. [9]](less-table.jpg)
+![LESS items and scoring, from Padua et al. [10]](less-table.jpg)
 
-A few things to keep in mind about LESS:
+A few more things about LESS:
 
-- All of these landing errors pose potential injury risks for subjects but don't necessarily result in injury
-- It is a screening used to flag potential ACL tear risk, not a diagnosis
-- We compare it with EMG electric potential amplitude to see whether muscle activity tracks landing errors
-- We use OpenLESS, which pairs OpenCap and LESS into one Python workflow. The Python scripts for running OpenLESS are linked from https://pmc.ncbi.nlm.nih.gov/articles/PMC12418479/#s5
+- These landing errors pose potential injury risks but don't necessarily result in injury; LESS is a screening tool, not a diagnosis
+- The 5+ threshold comes from youth soccer athletes aged 11–18, not college-aged athletes [11]
+- OpenLESS scores each landing from the OpenCap data, and the OpenCap ground-contact time, shifted by the LED offset, marks contact in EMG time
+- The Python scripts for running OpenLESS are linked from https://pmc.ncbi.nlm.nih.gov/articles/PMC12418479/#s5
 
 ## Prior work
 
-Previous literature exists in the field that utilizes EMG measurement technology as well as testing athlete performance on varied surfaces.
+### Richardson et al. [12]
 
-### Richardson et al. [10]
+Looked into how different landing surfaces (sand, grass, firm ground) affect knee mechanics and muscle activity in 20 recreational female athletes during single-leg hop landings, using motion capture and EMG. Sand and grass had some reduction in mechanical loading on the knee. This study is particularly similar to our proposed experiment.
 
-One paper that is particularly similar to our proposed experiment is Richardson et al. [10]. The study examines how different landing surfaces affect knee mechanics and muscle activity in recreationally active females during single-leg hop landing tests. The different landing surfaces they used were sand, grass, and "firm ground." The subjects were 20 recreational female athletes. They took data with both motion capture and electromyography techniques. They concluded that sand and grass surfaces had some reduction in mechanical loading on the knee during landing.
+### Hagins et al. [13]
 
-### Hagins et al. [11]
+8 professional dancers did 40 cm drop jumps on flat vs. inclined surfaces. Landing on a laterally inclined surface significantly increased knee valgus (4°), peak knee flexion (9°), and side-to-side ground reaction force, showing that the landing surface changes the same valgus risk variable we measure. EMG was also collected, but the reported findings are kinematics and forces.
 
-Hagins et al. [11] analyzes how an inclined landing surface affected certain biomechanical metrics. These metrics included joint angles (which we can obtain through OpenCap) and muscle EMG amplitude. It is important to note that the subjects of this study were professional dancers.
+### Frese et al. [14]
 
-### Frese et al. [12]
-
-Frese et al. [12] analyzes EMG readings during jumps of healthy vs. injured volleyball players. They found differences in the activation of a few quadriceps muscles between these two groups.
+Surface EMG on the vastus medialis and lateralis of 15 female volleyball players (6 with chronic knee pain). Players with knee pain had a significantly lower VM/VL activation ratio in their painful leg during jumps, on hard and sand surfaces, showing that surface EMG during jumps can detect muscle imbalances linked to knee problems. Two caveats: the study looks at chronic knee pain rather than ACL injury, and the authors deliberately did not normalize to MVC, arguing that non-normalized EMG is valid when each subject is compared with themselves [14].
 
 ### LESS
 
-LESS scoring is an established metric for measuring ACL tear risk [9].
+LESS (Landing Error Scoring System) is an established screening metric for ACL tear risk [10].
