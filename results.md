@@ -75,9 +75,9 @@ For its medial knee position (valgus) criterion, OpenLESS reports the **peak hip
 
 | Trial | Left leg (°) | Right leg (°) | Right − left (°) |
 | --- | --- | --- | --- |
-| Regular 1 | 6.6 | 8.2 | 1.6 |
-| Regular 2 | 0.8 | 8.0 | 7.2 |
-| Regular 3 | 2.3 | 10.8 | 8.5 |
+| Jump 1 | 6.6 | 8.2 | 1.6 |
+| Jump 2 | 0.8 | 8.0 | 7.2 |
+| Jump 3 | 2.3 | 10.8 | 8.5 |
 | Band 1 | 2.0 | 10.1 | 8.1 |
 | Band 2 | 2.6 | 12.9 | 10.3 |
 | Band 3 | 3.3 | 11.2 | 7.9 |
