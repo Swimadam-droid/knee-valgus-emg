@@ -138,12 +138,10 @@ Most criteria are straightforward, but one needs a closer look: the medial knee 
 
 ### The Knee Valgus Criterion Is Measured at the Hip
 
-LESS has a criterion for the knee moving inward (medial knee position, or valgus) at the deepest point of the landing. **OpenLESS does not measure a knee valgus angle for this criterion.** The default OpenCap model's knee only bends and straightens, so it doesn't output a knee valgus angle. Instead, OpenLESS flags medial knee position from two **hip** angles, using this rule [17]:
+LESS has a criterion for the knee moving inward (medial knee position, or valgus) at the deepest point of the landing. **OpenLESS does not measure a knee valgus angle for this criterion.** The default OpenCap model's knee only bends and straightens, so it doesn't output a knee valgus angle. Instead, OpenLESS flags medial knee position from two **hip** angles: the largest hip internal rotation and the largest hip adduction each leg reaches during the landing. It uses this rule [17]:
 
 > Error if hip internal rotation > 8° and hip adduction > −1°, or if hip adduction > 1°
 
-![The medial knee position criterion as it appears in the OpenLESS Interactive scorecard, shown on the tool's built-in example trial (not our subject). The criterion is named for valgus, but the value it reports is hip adduction ("add") for each leg [17]](openless-medial-knee.png)
-
-For this criterion, the tool's scorecard displays the **peak hip adduction angle** for each leg during the landing: how far the thigh angles inward toward the body's midline [17]. That's the per-leg number we report on the Results page.
+The scorecard labels this criterion "Medial Knee Position / Valgus," but the per-leg number it displays is marked "add": the **peak hip adduction angle** for each leg during the landing, meaning how far the thigh angles inward toward the body's midline [17]. That number is what we called "knee valgus" in our presentation, and it's the per-leg value we report on the Results page as hip adduction.
 
 Hip adduction is one part of what clinicians call dynamic valgus, which combines hip adduction and internal rotation, knee abduction, and rotation at the shin and ankle [19]. So it's a reasonable proxy for the knee moving inward, but it is a hip angle, not a direct measure of knee valgus. The interpretation on the Results and Discussion pages reflects this.
