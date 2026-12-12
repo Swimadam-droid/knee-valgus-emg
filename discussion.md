@@ -33,7 +33,7 @@ With one subject in one session, we can't tell whether the asymmetry is a stable
 
 ## What the EMG Can and Can't Tell Us Yet
 
-The EMG pipeline works end to end: the board logs at 1000 Hz, the LED sync places ground contact in EMG time, and the envelope processing runs in MATLAB. But in the current recordings the envelope mostly follows slow baseline drift, and the raw signal shows little muscle activity around landing (see Results). Until the signal is re-collected, the band vs. no-band muscle comparison can't be made, and the LESS results carry the conclusions of this project.
+The EMG pipeline works end to end: the board logs at 1000 Hz, the LED sync places each OpenLESS landing in EMG time, and every trial can be aligned to its own landing and split into movement phases measured from OpenCap. Aligning the trials showed that the largest swings in the envelopes happen seconds after the jump, while the subject is standing, so they are drift rather than muscle activity. Within the jump itself, some trials, most clearly Band 1, show activity rising during push-off and after the second landing, which fits the gastrocnemius's role in plantarflexion and landing. Other trials stay nearly flat, and differences between trials are larger than any band effect. Until the signal is re-collected with less drift, the band vs. no-band muscle comparison remains inconclusive, and the LESS results carry the main conclusions of this project.
 
 ## Limitations
 

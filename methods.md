@@ -33,7 +33,7 @@ Our proposal also planned a maximum voluntary contraction (MVC) test. This is ho
 
 For analysis, we planned to graph the EMG to see the general magnitude of muscle recruitment at different moments in the landing, and to synchronize the video with the EMG so that peaks could be placed relative to the subject's movements. The OpenCap videos would add joint angles to compare against the EMG.
 
-> **Final protocol:** we did **not** run an MVC test in the final protocol. Every EMG amplitude on this site is in raw ADC counts, not %MVC, so the signals can be compared between this subject's own trials but not across people or days (see the Discussion). The final processing was DC offset removal, full-wave rectification, and a 6 Hz low-pass envelope, described under "From raw counts to a linear envelope" below.
+> **Final protocol:** we did **not** run an MVC test. Every EMG amplitude on this site is in raw ADC counts, not %MVC, so the signals can be compared between this subject's own trials but not across people or days (see the Discussion). The final processing was DC offset removal, full-wave rectification, and a 6 Hz low-pass envelope, described under "From raw counts to a linear envelope" below.
 
 ## Hardware: MyoWare 2 Muscle Sensor Wireless Kit
 
@@ -71,11 +71,46 @@ Each condition was repeated three times: without a knee band (Jump 1–3), and w
 
 ## Syncing EMG with the Video
 
-Logging starts 1 second after the LED's third blink turns off, so any video frame can be converted to EMG time:
+Logging starts 1 second after the LED's third blink turns off, so any time in the OpenCap recording can be converted to EMG time:
 
-> EMG time (s) = (video frame − LED-off frame) ÷ 60 fps − 1 s
+> EMG time (s) = OpenCap time − (LED-off frame ÷ 60 fps) − 1 s
 
-For Jump 1, the LED turns off at frame 72 and ground contact happens at frame 800, so ground contact is at (800 − 72) ÷ 60 − 1 ≈ **11.13 s** in EMG time. That is the dashed "Ground contact" line on the home page trace.
+The LED-off frame is read from the same OpenCap synced video that OpenCap and OpenLESS analyze, so both numbers share one clock. For Jump 1, OpenLESS places ground contact at 13.733 s and the LED turns off at frame 111, so ground contact is at 13.733 − 111 ÷ 60 − 1 ≈ **10.88 s** in EMG time. That is the "Ground contact" line on the home page trace.
+
+## Aligning Trials to Landing
+
+Each trial was started by hand, so the landing happens at a different EMG time in every recording (between about 8.8 s and 10.9 s). Plotting the trials against raw EMG time would therefore line up unrelated parts of the movement. Following our professor's suggestion, we instead aligned every trial to its own landing.
+
+1. **Find the landing.** OpenLESS reports the ground-contact time for each trial from the OpenCap marker data.
+2. **Convert it to EMG time** using that trial's LED-off frame, with the formula above.
+3. **Shift the trial** so its landing sits at 0 s. The x-axis then reads as time from landing: negative values are before contact, positive values after.
+4. **Average across trials.** Once aligned, the trials in each condition can be averaged point by point; the mean is only drawn over the time span every trial covers.
+
+| Trial | OpenLESS contact (OpenCap time) | LED-off frame | Landing (EMG time) |
+| --- | ---: | ---: | ---: |
+| Jump 1 | 13.733 s | 111 | 10.88 s |
+| Jump 2 | 13.767 s | 208 | 9.30 s |
+| Jump 3 | 12.733 s | 119 | 9.75 s |
+| Band 1 | 14.083 s | 172 | 10.22 s |
+| Band 2 | 12.933 s | 170 | 9.10 s |
+| Band 3 | 13.033 s | 196 | 8.77 s |
+
+### Marking the Phases of the Jump
+
+To see what the muscle does at each stage of the movement, we measured six events in every trial from the OpenCap data: foot-marker heights from the `.trc` file and knee angle from the `.mot` file. All times are relative to that trial's landing.
+
+| Event | How it was found |
+| --- | --- |
+| Leave box | The trailing foot starts its final descent off the box |
+| Max knee 1 | Peak knee flexion between landing and toe-off |
+| Toe-off | The first foot rises more than 1 cm above the floor after landing |
+| Jump peak | Highest foot position during the jump |
+| 2nd landing | Both feet return to within 1 cm of the floor |
+| Max knee 2 | Peak knee flexion after the second landing |
+
+The events were very consistent: across trials, each event varied by about 0.08 s at most, and usually by less than 0.05 s. On average, the subject left the box about 0.25 s before landing, reached peak knee flexion at +0.14 s, left the ground at +0.36 s, and landed again at +0.67 s. The shaded phases on the Results page (Drop, Landing, Push-off, Flight, 2nd landing) run between the mean event times for each condition.
+
+These events have three limitations. Jump 1's OpenCap file covers only 1.3 s and does not include its landing, so its events are missing and the no-band phases use Jump 2 and 3 only. OpenCap's distances in this session appear scaled down (the model drops about 10 cm off a 30 cm box), which does not affect timing but means OpenCap distances should not be used. Finally, the 1 cm floor threshold and the trailing-foot rule are our own definitions; at 60 fps each event is accurate to about one or two frames (17–33 ms).
 
 ## From Raw Counts to a Linear Envelope
 

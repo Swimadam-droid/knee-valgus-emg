@@ -17,9 +17,35 @@ The banded trials follow the same pattern. Baselines sit at about 10–55 counts
 
 ## A Closer Look at the Raw Jump 1 Signal
 
-The home page trace is the actual Jump 1 recording, and looking at its raw counts shows why the envelopes look the way they do. The raw signal sits near 450 counts from about 3 s to 12 s, drifts down to about 300 counts by 15 s, then steps up to about 355 counts at 16.2 s. Filtering to the 20–450 Hz band, where muscle activity lives, leaves only about ±1–2 counts for the whole recording, with no clear burst at ground contact (11.13 s). The 6 Hz envelope is therefore mostly tracking this slow baseline movement rather than muscle activation.
+The home page trace is the actual Jump 1 recording, and looking at its raw counts shows why the envelopes look the way they do. The raw signal sits near 450 counts from about 3 s to 12 s, drifts down to about 300 counts by 15 s, then steps up to about 355 counts at 16.2 s. Filtering to the 20–450 Hz band, where muscle activity lives, leaves only about ±1–2 counts for the whole recording, with no clear burst at ground contact (10.88 s). The 6 Hz envelope is therefore mostly tracking this slow baseline movement rather than muscle activation.
 
 The step at 16.2 s is the only sudden event in the file and may be cable or electrode motion. Checking electrode contact and placement, and which output pin is logged, is the first step before re-collecting.
+
+## EMG Aligned to Landing
+
+Shifting every trial so that its own landing sits at 0 s (see Methods) shows two different things at two time scales: what happens across the whole recording, and what happens during the roughly one-second jump itself.
+
+![EMG linear envelope aligned to landing, without band (Jump 1–3) {wide}](emg_aligned_without_band.png)
+
+![EMG linear envelope aligned to landing, with band (Band 1–3) {wide}](emg_aligned_with_band.png)
+
+### Whole Recording
+
+Across the full recordings, the largest changes do not happen at landing. In both conditions, most trials show a deep dip and a multi-second plateau between about 2 and 5 s after landing, after the jump is over and the subject is standing still. Before landing, the trials also sit at very different baselines (roughly 10–65 counts). Once the trials are aligned, these slow swings clearly do not line up with the movement, which supports our earlier reading that they are baseline drift rather than muscle activity.
+
+### During the Jump
+
+Within the jump window, the changes are much smaller than the drift, but some trials show patterns that match the phases of the movement.
+
+Band 1 shows the clearest pattern. Activity rises while the subject prepares to leave the box, peaks briefly during the landing phase near maximum knee flexion (about +0.1 s), dips, then climbs through push-off to its highest point around toe-off (about +0.38 s). It falls during flight and rises again after the second landing. Rising calf activity during push-off and landing is what we would expect, since the gastrocnemius plantarflexes the ankle to push off and helps absorb the landing.
+
+Jump 2 rises during the drop, before contact, and stays high through landing. It dips slightly around the jump peak and rises again after the second landing. Jump 3 peaks just before landing (about −0.1 s), which could reflect pre-landing activation, then gradually declines. Jump 1, Band 2, and Band 3 stay nearly flat, changing by only a few counts across the whole jump.
+
+The condition means reflect this: the no-band mean rises by about 10 counts across the drop and then stays level, while the band mean rises slightly into toe-off and again after the second landing.
+
+### What This Does and Doesn't Show
+
+Alignment makes the movement phases comparable across trials, but it does not remove the measurement problems described above. The differences between individual trials (baselines from about 35 to 75 counts in the jump window) are larger than any difference between the band and no-band conditions, so we cannot conclude that the band changed gastrocnemius activation. Because the envelope still includes slow drift, only the shape of each trace within the one-second jump window is meaningful, not its absolute level. The patterns in Band 1, Jump 2, and Jump 3 are encouraging signs that the sensor can pick up phase-related activity, and they are worth confirming with cleaner recordings.
 
 ## LESS Scores by Condition
 
