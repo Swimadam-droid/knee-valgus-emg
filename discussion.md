@@ -3,25 +3,25 @@ title: Discussion
 subtitle: What the scores suggest, what limits them, and where this goes next.
 ---
 
-## LESS scores
+## LESS Scores
 
 On average, the banded jumps produce higher LESS scores, which are associated with higher ACL injury risk [11]. The difference was not statistically significant (p ≈ 0.23), so this is a trend rather than a confirmed effect, but it provides the basis for potential future research into how adding valgus resistance impacts knee alignment. This result aligns with our expectations because the band promotes knee valgus through an unnatural landing position. While the band in our experiment is an external force added to the knee to simulate valgus, sporting situations may result in similar landing scenarios. These high intensity landing scenarios, with additional sporting factors, may exacerbate the forces experienced by the ACL. With this in mind, sporting trainers and physical therapists could work with players to strengthen surrounding muscles to minimize the chance of ACL strain upon landing (this would need EMG on multiple muscles to confirm).
 
-## Left–right asymmetry: the strongest finding
+## Hip Adduction Asymmetry: The Strongest Finding
 
 The clearest result of this project isn't the band comparison. In all six trials, our subject's right thigh angled inward (adducted) more than her left at the hip, by about 7° on average, and the band increased right-side adduction by about 2.4° while the left barely changed (see Results). One healthy volunteer, scored with two phones and free software, showed a consistent left–right difference that the total LESS score alone would have hidden.
 
-### What this number is, and isn't
+### What This Number Is, and Isn't
 
 The values come from the OpenLESS tool's medial knee position criterion, but they are **peak hip adduction angles, not knee valgus angles** [15]. The default OpenCap model doesn't output a knee valgus angle, so OpenLESS uses hip angles to flag the knee moving inward (see Methods). Hip adduction is one component of dynamic valgus, the inward collapse of the leg that also involves hip internal rotation, knee abduction, and rotation at the shin and ankle [17]. So our result shows that the right thigh drives inward more than the left during landing. It doesn't directly measure how far the right knee itself bends inward.
 
-### Why a left–right difference matters
+### Why a Left–Right Difference Matters
 
 Side-to-side differences in how the legs handle a landing have shown up in athletes who later tore their ACL. Hewett et al. screened 205 female athletes before their season and followed them for injuries. In the 9 who tore their ACL, the side-to-side difference in knee valgus *moment* (the inward-bending load on the knee) was 6.4 times larger than in uninjured athletes [18].
 
 We can't compute that number. Moments need force plates, and our measure is a hip angle, not a knee load. But it's the same kind of signal: one leg handling the landing differently from the other. OpenLESS itself treats a left–right hip adduction gap over 5° as a landing error [15], and our subject exceeded that in 5 of 6 trials.
 
-### Why this makes the case for a low-cost screen
+### Why This Makes the Case for a Low-Cost Screen
 
 Hewett's screening used eight high-speed motion-capture cameras, 25 reflective markers per athlete, and two force plates built into the floor [18]. We got a per-leg hip adduction angle from two iPhones on tripods, as part of the LESS output we were already computing. That cost difference is the main reason to keep developing this pipeline:
 
@@ -29,7 +29,7 @@ Hewett's screening used eight high-speed motion-capture cameras, 25 reflective m
 - **It could run on a whole team.** Lab screening can't realistically cover every athlete on a roster. A phone-based screen could flag athletes with large asymmetries so that only they get sent for a full lab assessment.
 - **It comes for free.** The asymmetry came out of data we already collected for the LESS score. No extra equipment or steps were needed.
 
-### What we can't say yet
+### What We Can't Say Yet
 
 - With one subject in one session, we can't tell whether the asymmetry is a stable trait or how she happened to land that day.
 - We didn't record her dominant leg or any past injuries, either of which could explain the gap.
@@ -37,7 +37,7 @@ Hewett's screening used eight high-speed motion-capture cameras, 25 reflective m
 - In the OpenLESS validation study, the tool agreed only moderately with expert raters on the medial knee items, while agreement on other movements was high [16].
 - A large asymmetry is a target for training, not a prediction of injury on its own.
 
-## What the EMG can and can't tell us yet
+## What the EMG Can and Can't Tell Us Yet
 
 The EMG pipeline works end to end: the board logs at 1000 Hz, the LED sync places ground contact in EMG time, and the envelope processing runs in MATLAB. But in the current recordings the envelope mostly follows slow baseline drift, and the raw signal shows little muscle activity around landing (see Results). Until the signal is re-collected, the band vs. no-band muscle comparison can't be made, and the LESS results carry the conclusions of this project.
 
@@ -53,13 +53,13 @@ The EMG pipeline works end to end: the board logs at 1000 Hz, the LED sync place
 - Band force not measured (a force gauge on the band could measure it)
 - All trials on the same carpeted floor (surface held constant)
 
-## Current standing
+## Current Standing
 
 - We have a low-cost EMG kit and two smartphones that can be time-synced with an LED start signal, so muscle activity can be lined up with landing events
 - We have yet to measure any difference in gastrocnemius activation with the valgus band
 - If confirmed, this setup could bring muscle-level landing screening outside the lab, to teams and clinics without motion-capture equipment
 
-## Future work
+## Future Recommendations
 
 - Re-collect trials logging the MyoWare ENV output, then compare band vs. no-band activation in a window around ground contact
 - Test female athletes with the same drop-jump protocol, so results apply to the group most at risk for ACL injury
@@ -69,37 +69,37 @@ The EMG pipeline works end to end: the board logs at 1000 Hz, the LED sync place
 - Measure knee valgus directly, with an OpenSim model that includes knee abduction or a lab motion-capture system, and check how well OpenCap's hip adduction tracks it
 - Test on a variety of surfaces (turf, hardwood, sand) to analyze how these surfaces impact LESS score and support surface-specific training
 
-## Frequently asked questions
+## Frequently Asked Questions
 
-### Why not study varus?
+### Why Not Study Varus?
 
 Valgus is the alignment linked to ACL injury, and the band can only create valgus.
 
-### How is this different from current ACL screening?
+### How Is This Different from Current ACL Screening?
 
 Lab screening uses motion-capture cameras and force plates that cost a lot. This uses two phones and a cheap EMG kit. Adding muscles means more sensors on the same clock: more setup, same pipeline.
 
-### Why the calf instead of the quad?
+### Why the Calf Instead of the Quad?
 
 Men and women use their quads the same way when landing, so the quads didn't explain women's higher ACL risk [8]. Ankle mechanics affect ACL loading [9], and the gastrocnemius controls the ankle and crosses the knee.
 
-### Can you measure the band force?
+### Can You Measure the Band Force?
 
 Not yet; a force gauge on the band could.
 
-### Where does the "knee valgus" number come from?
+### Where Does the "Knee Valgus" Number Come From?
 
 From the OpenLESS tool's medial knee position criterion. Despite the name, the per-leg value it reports is the peak hip adduction angle, because the default OpenCap model has no knee valgus angle to report [15]. We describe it as hip adduction throughout this site.
 
-### Is a left–right difference just normal?
+### Is a Left–Right Difference Just Normal?
 
 Some asymmetry is normal; nobody lands perfectly evenly. What stood out here is that the same side angled inward more in all six trials, and that the gap grew with the band. Whether a gap this size is unusual would take data from many athletes, which is part of the future work above.
 
-### Why didn't you normalize to MVC?
+### Why Didn't You Normalize to MVC?
 
 We didn't record a maximal contraction, so amplitudes stay in raw ADC counts. That's fine for comparing one subject's trials with each other: Frese et al. deliberately skipped MVC normalization for within-subject comparisons [14]. It does mean our amplitudes can't be compared across people.
 
-## AI usage
+## AI Usage
 
 - Generative AI (Claude) was used to troubleshoot the MyoWare kit setup and Arduino upload errors
 - AI provided input for changes to the MyoWare Arduino logging sketch (LED sync, timestamps, wired data communication) and our MATLAB processing scripts (DC offset removal); we ultimately wrote and verified all code

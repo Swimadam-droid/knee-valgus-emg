@@ -1,9 +1,9 @@
 ---
 title: Results
-subtitle: EMG envelopes, LESS scores for all six trials, and a left–right knee asymmetry.
+subtitle: EMG envelopes, LESS scores for all six trials, and a left–right hip adduction asymmetry.
 ---
 
-## Envelopes show slow, seconds-long swings
+## Envelopes Show Slow, Seconds-Long Swings
 
 ![EMG linear envelope, without band (Jump 1–3)](envelope-no-band.jpg)
 
@@ -15,7 +15,7 @@ subtitle: EMG envelopes, LESS scores for all six trials, and a left–right knee
 
 > The landing itself lines up with OpenCap once synced; the slow swings around it are drift.
 
-## Same drift pattern with the band
+## Same Drift Pattern with the Band
 
 ![EMG linear envelope, with band (Band 1–3)](envelope-band.jpg)
 
@@ -25,7 +25,7 @@ subtitle: EMG envelopes, LESS scores for all six trials, and a left–right knee
 
 > Future work: re-collect using the MyoWare's built-in envelope (ENV), which is rectified and smoothed in hardware, to confirm the activation pattern.
 
-## A closer look at the raw Jump 1 signal
+## A Closer Look at the Raw Jump 1 Signal
 
 The home page trace is the actual Jump 1 recording. Looking at the raw counts directly shows why the envelopes look the way they do:
 
@@ -35,7 +35,7 @@ The home page trace is the actual Jump 1 recording. Looking at the raw counts di
 
 The step at 16.2 s is the only sudden event in the file and may be cable or electrode motion. Checking electrode contact and placement, and which output pin is logged, is the first step before re-collecting.
 
-## LESS scores by condition
+## LESS Scores by Condition
 
 [[less-chart]]
 
@@ -57,15 +57,15 @@ Higher LESS score = more landing errors.
 
 **Not statistically significant** (Welch's t-test, p ≈ 0.23, n = 3 per condition).
 
-### What the statistics mean
+### What the Statistics Mean
 
 Welch's t-test asks whether the 1.7-point gap between the averages could just be trial-to-trial variation. A p-value of about 0.23 means that if the band truly did nothing, a gap this large would still show up about 23% of the time by chance, well above the usual 5% cutoff. So the band result is a trend in the expected direction, not a confirmed effect. We used Welch's version because it doesn't assume both conditions vary by the same amount (here the SDs are 1.7 and 0.6), and with only three trials per condition any test has very little power.
 
-### Interpreting the scores
+### Interpreting the Scores
 
 We see a slight increase in LESS score for the banded jumps, which aligns with the added valgus force introduced by the band. In youth soccer athletes, a LESS score of 5 or more best flagged higher ACL injury risk [11], and all six of our trials scored well above that. It is possible our particular subject is at higher risk, but it is also possible that the jump we added to the protocol after landing is causing the subject to brace differently for ground impact. The subject was not told what mechanical metric we were looking at, and thus did not know that their knee angles were of interest in this study.
 
-## Diving deeper into LESS metrics: left–right hip adduction
+## Diving Deeper into LESS Metrics: Left–Right Hip Adduction
 
 ![Peak hip adduction (°) during landing, left vs. right leg, per trial. This is the value OpenLESS uses for its medial knee position (valgus) criterion](knee-valgus-asymmetry.jpg)
 

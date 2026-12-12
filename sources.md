@@ -24,14 +24,14 @@ subtitle: References cited throughout the site, plus the tools we used.
 17. T. E. Hewett, K. R. Ford, B. J. Hoogenboom, and G. D. Myer, "Understanding and Preventing ACL Injuries: Current Biomechanical and Epidemiologic Considerations - Update 2010," *North American Journal of Sports Physical Therapy*, vol. 5, no. 4, pp. 234–251, Dec. 2010.
 18. T. E. Hewett, G. D. Myer, K. R. Ford, R. S. Heidt Jr., A. J. Colosimo, S. G. McLean, A. J. van den Bogert, M. V. Paterno, and P. Succop, "Biomechanical Measures of Neuromuscular Control and Valgus Loading of the Knee Predict Anterior Cruciate Ligament Injury Risk in Female Athletes: A Prospective Study," *The American Journal of Sports Medicine*, vol. 33, no. 4, pp. 492–501, Apr. 2005, doi: 10.1177/0363546504269591.
 
-## Additional reading
+## Additional Reading
 
 Background sources we consulted but don't cite on the site:
 
 - "Valgus Knee," *Physiopedia*. https://www.physio-pedia.com/Valgus_Knee (accessed Nov. 21, 2026).
 - Mayo Clinic, "Electromyography (EMG) - Mayo Clinic," *Mayoclinic.org*, May 21, 2019. https://www.mayoclinic.org/tests-procedures/emg/about/pac-20393913 (accessed Nov. 21, 2026).
 
-## Image credits
+## Image Credits
 
 - ACL anatomy and tear: [3]
 - Valgus, normal, and varus knee patterns: [5]

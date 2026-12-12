@@ -3,14 +3,14 @@ title: Background
 subtitle: The ACL, why female athletes are at higher risk, and the tools we use to measure landings.
 ---
 
-## The ACL and athletic injuries
+## The ACL and Athletic Injuries
 
 - The ACL is one of the main ligaments found within the knee which helps keep the knee joint stable [2].
 - Athletes in high-impact running/cutting sports strain their lower body excessively, making them more susceptible to ACL injuries.
 
 ![ACL anatomy and tear [3]](acl-anatomy.jpg)
 
-## Increased female ACL injury risk
+## Increased Female ACL Injury Risk
 
 Women are found to be two to eight times more likely to sustain ACL injuries compared to men [1], likely due to key anatomical and biological differences such as:
 
@@ -19,13 +19,13 @@ Women are found to be two to eight times more likely to sustain ACL injuries com
 
 The differences in male and female anatomy have been extensively researched, providing insight into the susceptibilities for ACL injuries that arise in female athletes [1].
 
-## Knee alignments: valgus, normal, and varus
+## Knee Alignments: Valgus, Normal, and Varus
 
 Key terminology (from left to right): knee valgus (knees collapse inward), normal knee (hip, knee, and ankle in line), knee varus (knees bow outward), which are all possible knee alignments that result from a body movement [4].
 
 ![Valgus, normal, and varus knee patterns [5]](knee.jpg)
 
-## Key terms
+## Key Terms
 
 - **LESS (Landing Error Scoring System):** scores a drop-jump landing for technique errors; higher score = poorer landing mechanics. The original LESS has 17 items; the OpenLESS tool we used scores 19 criteria
 - **ADC counts:** the raw number the board's analog-to-digital converter outputs, proportional to the sensor voltage, not calibrated units like mV
@@ -34,7 +34,7 @@ Key terminology (from left to right): knee valgus (knees collapse inward), norma
 - **Hip adduction:** the thigh angling inward toward the body's midline; OpenLESS uses it to flag the knee moving inward
 - **Band condition:** an elastic band around both knees that pulls them inward to simulate knee valgus during the landing
 
-## How muscles produce electrical signals
+## How Muscles Produce Electrical Signals
 
 - Body movements involve communication between the central nervous system, nerves, and muscles
 - Electrical signals in the brain travel down the spinal cord, through motor neurons, and to the muscles, causing them to contract
@@ -45,7 +45,7 @@ Key terminology (from left to right): knee valgus (knees collapse inward), norma
 - EMG uses electrodes to translate muscle activity into readable data that can be used in the assessment of muscles and nerve cells [6].
 - Surface EMG is the standard non-invasive approach, in which electrodes are placed on the skin over a muscle rather than inserted into it [7].
 
-## Why the gastrocnemius
+## Why the Gastrocnemius
 
 Stiff, knock-kneed (valgus) landings are linked to ACL injury, and women were 3.6× more likely than men to land knock-kneed [8]. How the ankle lands also matters: in single-leg landings, a smaller ankle angle at ground contact was linked to higher peak ACL force [9]. The gastrocnemius controls the ankle and crosses the back of the knee, so we record its medial head.
 
@@ -58,7 +58,7 @@ Stiff, knock-kneed (valgus) landings are linked to ACL injury, and women were 3.
 - They rectified the EMG and then applied a 6 Hz low-pass filter, the same envelope cutoff we use, and normalized to maximal voluntary contraction [9]
 - Caveat: their subjects were men doing single-leg landings, while ours was a woman doing double-leg drop jumps
 
-## OpenCap and LESS alongside EMG
+## OpenCap and LESS Alongside EMG
 
 - **OpenCap:** smartphone motion capture we use to measure landing mechanics in tandem with EMG
 - **Landing Error Scoring System (LESS):** scores a drop-jump landing for technique errors; higher score = poorer landing mechanics [10]
@@ -73,7 +73,7 @@ A few more things about LESS:
 - OpenLESS scores each landing from the OpenCap data, and the OpenCap ground-contact time, shifted by the LED offset, marks contact in EMG time
 - The Python scripts for running OpenLESS are linked from https://pmc.ncbi.nlm.nih.gov/articles/PMC12418479/#s5
 
-## Prior work
+## Prior Work
 
 ### Richardson et al. [12]
 

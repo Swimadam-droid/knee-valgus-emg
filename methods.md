@@ -3,9 +3,9 @@ title: Methods
 subtitle: A MyoWare EMG sensor and two iPhones, synced by an LED blink.
 ---
 
-## Engineering methods
+## Engineering Methods
 
-### Muscle activity (EMG)
+### Muscle Activity (Surface EMG)
 
 - Electrodes placed on the medial head of the gastrocnemius
 - MyoWare 2.0 sensor (RAW output)
@@ -13,7 +13,7 @@ subtitle: A MyoWare EMG sensor and two iPhones, synced by an LED blink.
 - USB serial to CoolTerm (.csv)
 - MATLAB envelope
 
-### Movement (kinematics)
+### Movement (Kinematics)
 
 - 2 iPhones on tripods
 - OpenCap 3D kinematics
@@ -22,7 +22,7 @@ subtitle: A MyoWare EMG sensor and two iPhones, synced by an LED blink.
 
 > The shield's LED blinks 3 times and data logging starts 1 second after the last blink ends. The LED is visible in the video, so EMG t = 0 can be located frame by frame.
 
-## From proposal to final protocol
+## From Proposal to Final Protocol
 
 Our original proposal planned a broader study. Building and testing the system changed several choices:
 
@@ -38,7 +38,7 @@ Our original proposal planned a broader study. Building and testing the system c
 | Normalization | Maximum voluntary contraction (MVC) test | Not performed; amplitude is in ADC counts |
 | Cameras | 2–3 iPhones on tripods | 2 iPhones on tripods |
 
-### The original plan
+### The Original Plan
 
 Before gathering our data, we needed to plan our data collection: wiring up the circuitry of an electromyography device, determining how to use it correctly for muscle recruitment measurement, and determining how to capture data points.
 
@@ -55,7 +55,7 @@ For analysis, we planned to graph the EMG to see the general magnitude of muscle
 ![Electrode pads: disposable snap electrodes, two over the muscle, one reference](electrodes.jpg)
 ![Cable Shield: 3.5 mm jack for electrode leads, so the board can sit off the muscle](cable-shield.jpg)
 
-## Data acquisition sketch on the Wireless Shield
+## Data Acquisition Sketch on the Wireless Shield
 
 - 30 second delay to allow time for starting CoolTerm and OpenCap
 - LED blinks 3 times for data synchronization
@@ -63,7 +63,7 @@ For analysis, we planned to graph the EMG to see the general magnitude of muscle
   - 1000 Hz allows muscle activity in a landing that lasts a fraction of a second to be captured
   - We record the unprocessed signal instead of the board's built-in envelope, so every processing step is ours
 
-## We switched from Bluetooth to a wired USB log
+## Switching from Bluetooth to a Wired USB Log
 
 ### Planned
 
@@ -79,7 +79,7 @@ For analysis, we planned to graph the EMG to see the general magnitude of muscle
 - Tethers the subject to the laptop used for data logging, which could potentially contribute to cable-motion artifacts
 - Solution: using a long USB-C cable and medical tape to secure the EMG leads
 
-## Drop-jump protocol
+## Drop-Jump Protocol
 
 - One healthy, college-aged, female, non-athlete volunteer (convenience sample recruited through a team member)
 - Electrodes on the medial head of the gastrocnemius (1 cm apart), with ground on the kneecap
@@ -92,12 +92,12 @@ For analysis, we planned to graph the EMG to see the general magnitude of muscle
 
 Consent form and full protocol: Consent Form
 
-### Example jumps
+### Example Jumps
 
 ![Jump 1, without band](Jump1_sync_blurred.mp4)
 ![Band 1, with band](Band1_sync_blurred.mp4)
 
-## Syncing EMG with the video
+## Syncing EMG with the Video
 
 Logging starts 1 second after the LED's third blink turns off, so any video frame can be converted to EMG time:
 
@@ -105,35 +105,35 @@ Logging starts 1 second after the LED's third blink turns off, so any video fram
 
 For Jump 1, the LED turns off at frame 72 and ground contact happens at frame 800, so ground contact is at (800 − 72) ÷ 60 − 1 ≈ **11.13 s** in EMG time. That is the dashed "Ground contact" line on the home page trace.
 
-## From raw counts to a linear envelope
+## From Raw Counts to a Linear Envelope
 
-### Remove DC offset
+### Remove DC Offset
 
 Subtracts the resting baseline so the signal is centered at zero before rectifying.
 
-### Rectify signal
+### Rectify Signal
 
 Raw EMG bounces between positive and negative; rectifying allows us to measure muscle signal amplitude and create a smooth envelope.
 
-### Low-pass filter (6 Hz)
+### Low-Pass Filter (6 Hz)
 
 Smooths the rectified signal into an envelope by keeping the slow changes in muscle activation and removing the fast spikes. A 2nd-order zero-phase Butterworth filter keeps the envelope from shifting in time.
 
 The 6 Hz cutoff only shapes the envelope; the raw 1 kHz signal is kept. The same 6 Hz envelope cutoff is used in published landing EMG work [9].
 
-## Scoring landings with LESS
+## Scoring Landings with LESS
 
 ### The tool: OpenLESS Interactive
 
 We scored every landing with **OpenLESS Interactive** [15], a free browser tool from Lawrence Technological University's Experimental Biomechanics Lab. It implements OpenLESS, an open-source system that scores the LESS automatically from OpenCap motion capture [16]. For each trial we uploaded OpenCap's two output files: the `.trc` file (3D marker positions) and the `.mot` file (joint angles from OpenSim's inverse kinematics). The tool finds initial ground contact and the deepest point of the landing, checks each LESS criterion against the joint angles at those moments, and adds one error point for every criterion that isn't met. A higher score means more landing errors [10]. The original LESS has 17 items; this tool scores 19 criteria.
 
-### Why we used it
+### Why We Used It
 
 - **No trained rater needed.** The standard LESS is scored by an expert watching video. OpenLESS turns that into fixed joint-angle rules, so scoring is the same for every trial and doesn't depend on who watches.
 - **Validated against experts.** In its validation study, OpenLESS agreed well with expert raters on total LESS score and detected landing events almost as precisely as force plates [16].
 - **Uses data we already had.** It runs directly on OpenCap's output, so the same two-phone recording gives both the landing video for syncing the EMG and the LESS score.
 
-### What the "medial knee position" value actually is
+### What the "Medial Knee Position" Value Actually Is
 
 LESS has a criterion for the knee moving inward (medial knee position, or valgus) at the deepest point of the landing. **OpenLESS does not measure a knee valgus angle for this criterion.** The default OpenCap model's knee only bends and straightens, so it doesn't output a knee valgus angle. Instead, OpenLESS flags medial knee position from two **hip** angles, using this rule [15]:
 

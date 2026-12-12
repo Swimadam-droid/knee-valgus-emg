@@ -48,7 +48,7 @@ function nav() {
   const brand = mono + '<span class="bt"><b>' + esc(b1) + '</b>' + (b2 ? '<small>' + esc(b2) + '</small>' : '') + '</span>';
   return '<nav class="top"><div class="in"><a class="brand" href="#' + esc(S.pages[0].id) + '">' + brand + '</a><div class="links">' +
     S.pages.map(p => '<a href="#' + esc(p.id) + '"' + (p.id === cur ? ' aria-current="page"' : '') + '>' + esc(p.label) + '</a>').join('') +
-    '</div></div></nav>';
+    '</div><button class="theme" type="button" data-theme-toggle aria-label="Switch light or dark mode"><span class="sun">☀</span><span class="moon">☾</span></button></div></nav>';
 }
 
 function shape(html) {
@@ -157,7 +157,7 @@ async function loadHero() {
 async function drawTrace() {
   const s = document.getElementById('tr'); if (!s) return;
   const D = await loadHero();
-  const lab = (x, y, t, a) => '<text x="' + x + '" y="' + y + '" fill="#6e5e4c" font-size="13" font-family="Inter,sans-serif" text-anchor="' + (a || 'start') + '">' + esc(t) + '</text>';
+  const lab = (x, y, t, a) => '<text x="' + x + '" y="' + y + '" style="fill:var(--c-label)" font-size="14.5" font-family="EB Garamond,Georgia,serif" text-anchor="' + (a || 'start') + '">' + esc(t) + '</text>';
   const draw = () => {
     const W = s.clientWidth, H = s.clientHeight; if (!W) return;
     const narrow = W < 520;
@@ -178,17 +178,17 @@ async function drawTrace() {
       const step = Math.max(1, Math.floor(t.length / 400));
       for (let i = 0; i < t.length; i += step) ep += (i ? 'L' : 'M') + X(t[i]).toFixed(1) + ' ' + yE(env[i]).toFixed(1);
       let ticks = '';
-      for (let k = Math.ceil(t0 / 5) * 5; k <= t1; k += 5) ticks += '<line x1="' + X(k) + '" x2="' + X(k) + '" y1="' + (bot + 4) + '" y2="' + (bot + 9) + '" stroke="rgba(42,33,25,.35)"/>' + lab(X(k), H - 2, k + ' s', 'middle');
+      for (let k = Math.ceil(t0 / 5) * 5; k <= t1; k += 5) ticks += '<line x1="' + X(k) + '" x2="' + X(k) + '" y1="' + (bot + 4) + '" y2="' + (bot + 9) + '" style="stroke:var(--c-tick)"/>' + lab(X(k), H - 2, k + ' s', 'middle');
       // Ground contact in EMG time: either "contact" in seconds, or from video frames:
       // EMG t = (contact_frame - led_off_frame) / fps - 1   (logging starts 1 s after the last LED blink ends)
       let ct = parseFloat(S.contact);
       const cf = parseFloat(S.contact_frame), lf = parseFloat(S.led_off_frame), fps = parseFloat(S.fps) || 60;
       if (isNaN(ct) && !isNaN(cf) && !isNaN(lf)) ct = (cf - lf) / fps - 1;
-      const contact = !isNaN(ct) && ct >= t0 && ct <= t1 ? '<line x1="' + X(ct) + '" x2="' + X(ct) + '" y1="14" y2="' + bot + '" stroke="#9a4a2c" stroke-dasharray="3 4"/>' + lab(X(ct) + (X(ct) > W * .8 ? -8 : 8), 14, 'Ground contact', X(ct) > W * .8 ? 'end' : 'start') : '';
-      s.innerHTML = '<line x1="0" x2="' + W + '" y1="' + zero + '" y2="' + zero + '" stroke="rgba(42,33,25,.12)"/>' +
-        '<path d="' + band + '" fill="none" stroke="#bfb48a" stroke-width="1"/>' +
-        '<path class="env" d="' + ep + '" fill="none" stroke="#4f5133" stroke-width="2.75" stroke-linecap="round" stroke-linejoin="round"/>' + contact + ticks +
-        lab(0, 14, (S.hero_label || 'Jump 1') + (narrow ? '' : ' · raw EMG, mean removed (tan) · 6 Hz envelope (green)'));
+      const contact = !isNaN(ct) && ct >= t0 && ct <= t1 ? '<line x1="' + X(ct) + '" x2="' + X(ct) + '" y1="14" y2="' + bot + '" style="stroke:var(--c-contact)" stroke-dasharray="3 4"/>' + lab(X(ct) + (X(ct) > W * .8 ? -8 : 8), 14, 'Ground contact', X(ct) > W * .8 ? 'end' : 'start') : '';
+      s.innerHTML = '<line x1="0" x2="' + W + '" y1="' + zero + '" y2="' + zero + '" style="stroke:var(--c-zero)"/>' +
+        '<path d="' + band + '" fill="none" style="stroke:var(--c-raw)" stroke-width="1"/>' +
+        '<path class="env" d="' + ep + '" fill="none" style="stroke:var(--c-env)" stroke-width="2.75" stroke-linecap="round" stroke-linejoin="round"/>' + contact + ticks +
+        lab(0, 14, (S.hero_label || 'Jump 1') + (narrow ? '' : ' · raw EMG, mean removed (thin line) · 6 Hz envelope (thick line)'));
     } else {
       // Fallback illustration when no data file is set
       let seed = 7; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
@@ -197,7 +197,7 @@ async function drawTrace() {
       let raw = '', en = '';
       for (let i = 0; i <= N; i++) { const x = i / N * W, a = env(x) * H * .46, y = mid + (rnd() * 2 - 1) * a * (0.55 + rnd() * .45); raw += (i ? 'L' : 'M') + x.toFixed(1) + ' ' + y.toFixed(1); }
       for (let i = 0; i <= 200; i++) { const x = x0 + i / 200 * (W - x0); en += (i ? 'L' : 'M') + x.toFixed(1) + ' ' + (mid - env(x) * H * .42).toFixed(1); }
-      s.innerHTML = '<line x1="0" x2="' + W + '" y1="' + mid + '" y2="' + mid + '" stroke="rgba(42,33,25,.12)"/><path d="' + raw + '" fill="none" stroke="#bfb48a" stroke-width="1"/><path class="env" d="' + en + '" fill="none" stroke="#4f5133" stroke-width="2.75" stroke-linecap="round"/>' + lab(W - 2, H - 10, 'illustration', 'end');
+      s.innerHTML = '<line x1="0" x2="' + W + '" y1="' + mid + '" y2="' + mid + '" style="stroke:var(--c-zero)"/><path d="' + raw + '" fill="none" style="stroke:var(--c-raw)" stroke-width="1"/><path class="env" d="' + en + '" fill="none" style="stroke:var(--c-env)" stroke-width="2.75" stroke-linecap="round"/>' + lab(W - 2, H - 10, 'illustration', 'end');
     }
     const p = s.querySelector('.env'); if (p) p.style.setProperty('--len', Math.ceil(p.getTotalLength()));
   };
@@ -205,12 +205,25 @@ async function drawTrace() {
   trRO = new ResizeObserver(draw); trRO.observe(s); draw();
 }
 
+// ---- Light / dark mode: remembers the choice, otherwise follows the device setting
+const THEME_KEY = 'kv-theme';
+function setTheme(t) { document.documentElement.dataset.theme = t; try { localStorage.setItem(THEME_KEY, t); } catch (e) {} }
+(function () {
+  let t = null; try { t = localStorage.getItem(THEME_KEY); } catch (e) {}
+  if (!t) t = window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+  document.documentElement.dataset.theme = t;
+})();
 document.addEventListener('click', e => {
+  const lb = e.target.closest('.lb'); if (lb) { lb.remove(); return; }
+  const im = e.target.closest('main figure img');
+  if (im) { const d = document.createElement('div'); d.className = 'lb'; d.innerHTML = '<img alt="">'; d.firstChild.src = im.currentSrc || im.src; d.firstChild.alt = im.alt; document.body.appendChild(d); return; }
+  if (e.target.closest('[data-theme-toggle]')) { setTheme(document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark'); return; }
   const b = e.target.closest('[data-go]');
   if (b) { const el = document.getElementById(b.dataset.go); if (!el) return;
     const nav = document.querySelector('nav.top'), off = nav && getComputedStyle(nav).position === 'sticky' ? nav.offsetHeight : 0;
     window.scrollTo({top: el.getBoundingClientRect().top + window.scrollY - off - 20, behavior: 'smooth'}); }
 });
+document.addEventListener('keydown', e => { if (e.key === 'Escape') document.querySelector('.lb')?.remove(); });
 window.addEventListener('hashchange', () => { cur = location.hash.slice(1) || 'home'; render().then(() => window.scrollTo(0, 0)); });
 
 (async () => {
