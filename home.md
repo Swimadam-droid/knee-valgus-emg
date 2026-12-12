@@ -6,7 +6,7 @@ One healthy, college-aged female volunteer performed drop jumps from a 12-inch b
 
 ## Why Female Athletes Need Better ACL Screening
 
-Female athletes tear their ACL two to eight times more often than men [1], and these injuries often happen when landing from a jump. EMG on the muscles around the knee, used together with OpenCap, can show how landing mechanics like knee valgus relate to muscle activation. Our goal is a low-cost pipeline that motivates future research into preventative training.
+Female athletes tear their ACL far more often than men [1], and these injuries often happen when landing from a jump. EMG on the muscles around the knee, used together with OpenCap, can show how landing mechanics like knee valgus relate to muscle activation. Our goal is a low-cost pipeline that motivates future research into preventative training.
 
 ## Research Questions
 
@@ -19,4 +19,4 @@ We aim to provide a proof of concept for a relatively low-cost ACL risk analysis
 
 ## How This Site Is Organized
 
-The **Background** page covers the ACL, why female athletes are at higher risk, knee alignment, key terms, how EMG works, why we chose the calf, LESS, and prior studies. **Methods** describes the hardware, firmware, drop-jump protocol, how the video and EMG are synced, and how the signal is processed. **Results** presents the EMG envelopes, a closer look at the raw signal, the LESS scores with statistics, and a left–right hip adduction asymmetry. **Discussion** covers what the results mean, limitations, future work, and answers to common questions, and **Sources** lists every reference cited on this site, image credits, and the tools we used.
+The **Background** page covers the ACL, why female athletes are at higher risk, knee alignment, how EMG works, why we chose the calf, OpenCap and LESS, and prior studies. **Methods** describes the hardware, firmware, drop-jump protocol, how the video and EMG are synced and aligned to landing, how the signal is processed, and how landings were scored. **Results** presents the EMG envelopes, the EMG aligned to landing, the LESS scores with statistics, and a left–right hip adduction asymmetry. **Discussion** covers what the results mean, limitations, future work, and answers to common questions, and **Sources** lists every reference cited on this site, image credits, and the tools we used.

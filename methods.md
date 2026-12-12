@@ -19,9 +19,7 @@ Our original proposal planned a broader study. Building and testing the system c
 | Subject | Ideally a female athlete | One healthy, college-aged, female non-athlete volunteer (convenience sample) |
 | Drop height | Box around 30–40 inches | 12-inch plyometric box |
 | Muscles | Several muscles surrounding the knee | Medial head of the gastrocnemius only |
-| Data logging | Onto a USB drive for portability | USB serial to CoolTerm (.csv) on a laptop |
 | Wireless link | Bluetooth to the ESP32 Thing Plus | Wired USB-C (see below) |
-| Video sync | LED that stays on for the whole recording | LED blinks 3 times; logging starts 1 s after the last blink |
 | Normalization | Maximum voluntary contraction (MVC) test | Not performed; amplitude is in ADC counts |
 | Cameras | 2–3 iPhones on tripods | 2 iPhones on tripods |
 
@@ -29,11 +27,11 @@ Our original proposal planned a broader study. Building and testing the system c
 
 Before gathering our data, we needed to plan our data collection: wiring up the circuitry of an electromyography device, determining how to use it correctly for muscle recruitment measurement, and determining how to capture data points.
 
-Our proposal also planned a maximum voluntary contraction (MVC) test. This is how researchers commonly set a baseline for EMG amplitude: the subject contracts the muscle as hard as they can, and every later trial is expressed as a percentage of that maximum (%MVC). It is also common to filter EMG signals to remove sensor noise and unrelated electrical activity [7].
+Our proposal also planned a maximum voluntary contraction (MVC) test. This is how researchers commonly set a baseline for EMG amplitude, as Xu et al. did [10]: the subject contracts the muscle as hard as they can, and every later trial is expressed as a percentage of that maximum (%MVC). It is also common to filter EMG signals to remove sensor noise and unrelated electrical activity [8].
 
-For analysis, we planned to graph the EMG to see the general magnitude of muscle recruitment at different moments in the landing, and to synchronize the video with the EMG so that peaks could be placed relative to the subject's movements. The OpenCap videos would add joint angles to compare against the EMG.
+For analysis, we planned to graph the EMG to see the general magnitude of muscle recruitment at different moments in the landing, and to synchronize the video with the EMG so that peaks could be placed relative to the subject's movements.
 
-> **Final protocol:** we did **not** run an MVC test. Every EMG amplitude on this site is in raw ADC counts, not %MVC, so the signals can be compared between this subject's own trials but not across people or days (see the Discussion). The final processing was DC offset removal, full-wave rectification, and a 6 Hz low-pass envelope, described under "From raw counts to a linear envelope" below.
+> **Final protocol:** we did **not** run an MVC test. Every EMG amplitude on this site is in raw ADC counts, not %MVC, so the signals can be compared between this subject's own trials but not across people or days [16]. The final processing was DC offset removal, full-wave rectification, and a 6 Hz low-pass envelope, described under "From Raw Counts to a Linear Envelope" below.
 
 ## Hardware: MyoWare 2 Muscle Sensor Wireless Kit
 
@@ -47,7 +45,7 @@ For analysis, we planned to graph the EMG to see the general magnitude of muscle
 The Arduino sketch on the Wireless Shield runs in three stages. It first waits 30 seconds, which allows time to start CoolTerm and the OpenCap recording. The LED then blinks three times for data synchronization, and logging begins. Samples are recorded at 1000 Hz, which captures muscle activity in a landing that lasts only a fraction of a second. We record the unprocessed signal instead of the board's built-in envelope, so every processing step is our own.
 
 <!-- Paste the Arduino code Google Doc link in place of PASTE_ARDUINO_CODE_LINK below -->
-The full sketch is available here: [Arduino Code](https://docs.google.com/document/d/1cReICwv1SBtNesqKrIlIXl116MSa1cWfijPVyae0MAg/edit?usp=sharing).
+The full sketch is available here: [Arduino Code](PASTE_ARDUINO_CODE_LINK).
 
 ## Switching from Bluetooth to a Wired USB Log
 
@@ -66,7 +64,7 @@ Each trial followed the same sequence:
 3. The subject steps off a 12-inch plyometric box, lands on both feet, and immediately jumps as high as possible.
 
 Each condition was repeated three times: without a knee band (Jump 1–3), and with an elastic band around both knees pulling them inward (Band 1–3). <!-- Paste the consent form Google Doc link in place of PASTE_CONSENT_FORM_LINK below -->
-The participant consent form we used is available here: [Consent Form](https://docs.google.com/document/d/1Y-NIPmo_WubrGFh7upgquH0XgR1_yRNgA6CTrlUstwY/edit?usp=sharing).
+The participant consent form we used is available here: [Consent Form](PASTE_CONSENT_FORM_LINK).
 
 ### Example Jumps
 
@@ -101,47 +99,51 @@ Each trial was started by hand, so the landing happens at a different EMG time i
 
 ### Marking the Phases of the Jump
 
-To see what the muscle does at each stage of the movement, we measured six events in every trial from the OpenCap data: foot-marker heights from the `.trc` file and knee angle from the `.mot` file. All times are relative to that trial's landing.
+To see what the muscle does at each stage of the movement, we measured six events in every trial from the OpenCap data: foot-marker heights from the .trc file and knee angle from the .mot file. All times are relative to that trial's landing.
 
 | Event | How it was found |
 | --- | --- |
 | Leave box | The trailing foot starts its final descent off the box |
-| Max knee 1 | Peak knee flexion between landing and toe-off |
+| Max knee flexion 1 | Peak knee flexion angle between landing and toe-off |
 | Toe-off | The first foot rises more than 1 cm above the floor after landing |
 | Jump peak | Highest foot position during the jump |
 | 2nd landing | Both feet return to within 1 cm of the floor |
-| Max knee 2 | Peak knee flexion after the second landing |
+| Max knee flexion 2 | Peak knee flexion angle after the second landing |
 
 The events were very consistent: across trials, each event varied by about 0.08 s at most, and usually by less than 0.05 s. On average, the subject left the box about 0.25 s before landing, reached peak knee flexion at +0.14 s, left the ground at +0.36 s, and landed again at +0.67 s. The shaded phases on the Results page (Drop, Landing, Push-off, Flight, 2nd landing) run between the mean event times for each condition.
 
-These events have two limitations. First, Jump 1's OpenCap file covers only 1.3 s and does not include its landing, so its events are missing and the no-band phases use Jump 2 and 3 only. Second, the 1 cm floor threshold and the trailing-foot rule are our own definitions; at 60 fps each event is accurate to about one or two frames (17–33 ms).
+The 1 cm floor threshold and the trailing-foot rule are our own definitions, and at 60 fps each event is accurate to about one or two frames (17–33 ms).
 
 ## From Raw Counts to a Linear Envelope
 
-Each trial is processed in MATLAB in three steps:
+A **linear envelope** is a smoothed outline of the EMG signal's size over time. Raw EMG oscillates rapidly above and below zero, so it is hard to read directly; the envelope traces how strongly the muscle is active from moment to moment instead. Each trial is processed in MATLAB in three steps:
 
 1. **Remove the DC offset.** Subtracting the resting baseline centers the signal at zero before rectifying.
 2. **Rectify the signal.** Raw EMG bounces between positive and negative values; rectifying it lets us measure muscle signal amplitude and create a smooth envelope.
 3. **Low-pass filter at 6 Hz.** This smooths the rectified signal into an envelope by keeping the slow changes in muscle activation and removing the fast spikes. A 2nd-order zero-phase Butterworth filter keeps the envelope from shifting in time.
 
-The 6 Hz cutoff only shapes the envelope; the raw 1 kHz signal is kept. The same envelope cutoff is used in published landing EMG work [9].
+The 6 Hz cutoff only shapes the envelope; the raw 1 kHz signal is kept. The same envelope cutoff is used in published landing EMG work [10].
 
 ## Scoring Landings with LESS
 
 ### The Tool: OpenLESS Interactive
 
-We scored every landing with **OpenLESS Interactive** [15], a free browser tool from Lawrence Technological University's Experimental Biomechanics Lab. It implements OpenLESS, an open-source system that scores the LESS automatically from OpenCap motion capture [16]. For each trial we uploaded OpenCap's two output files: the `.trc` file (3D marker positions) and the `.mot` file (joint angles from OpenSim's inverse kinematics). The tool finds initial ground contact and the deepest point of the landing, checks each LESS criterion against the joint angles at those moments, and adds one error point for every criterion that isn't met. A higher score means more landing errors [10]. The original LESS has 17 items; this tool scores 19 criteria.
+We scored every landing with **OpenLESS Interactive** [17] ([ltuebl.github.io/openless-interactive](https://ltuebl.github.io/openless-interactive/)), a free browser tool from Lawrence Technological University's Experimental Biomechanics Lab. It implements OpenLESS, an open-source system that scores the LESS automatically from OpenCap motion capture [18]. For each trial we uploaded OpenCap's two output files: the .trc file (3D marker positions) and the .mot file (joint angles from OpenSim's inverse kinematics). The tool finds initial ground contact and the deepest point of the landing, checks each LESS criterion against the joint angles at those moments, and adds one error point for every criterion that isn't met. A higher score means more landing errors [12]. The original LESS has 17 items; this tool scores 19 criteria.
 
 ### Why We Used It
 
-The standard LESS is scored by a trained expert watching video. OpenLESS turns that judgment into fixed joint-angle rules, so scoring is the same for every trial and doesn't depend on who is watching. In its validation study, OpenLESS agreed well with expert raters on total LESS score and detected landing events almost as precisely as force plates [16]. It also runs directly on OpenCap's output, so the same two-phone recording provides both the landing video for syncing the EMG and the LESS score.
+The standard LESS is scored by a trained expert watching video. OpenLESS turns that judgment into fixed joint-angle rules, so scoring is the same for every trial and doesn't depend on who is watching. In its validation study, OpenLESS agreed well with expert raters on total LESS score and detected landing events almost as precisely as force plates [18]. It also runs directly on OpenCap's output, so the same two-phone recording provides both the landing video for syncing the EMG and the LESS score. OpenLESS also reports the ground-contact time it detects in each trial, which we use to place the landing in the EMG recording (see Syncing EMG with the Video above).
 
-### What the "Medial Knee Position" Value Actually Is
+Most criteria are straightforward, but one needs a closer look: the medial knee position (valgus) criterion is the one we break down by leg on the Results page, and its value is not what its name suggests.
 
-LESS has a criterion for the knee moving inward (medial knee position, or valgus) at the deepest point of the landing. **OpenLESS does not measure a knee valgus angle for this criterion.** The default OpenCap model's knee only bends and straightens, so it doesn't output a knee valgus angle. Instead, OpenLESS flags medial knee position from two **hip** angles, using this rule [15]:
+### The Knee Valgus Criterion Is Measured at the Hip
+
+LESS has a criterion for the knee moving inward (medial knee position, or valgus) at the deepest point of the landing. **OpenLESS does not measure a knee valgus angle for this criterion.** The default OpenCap model's knee only bends and straightens, so it doesn't output a knee valgus angle. Instead, OpenLESS flags medial knee position from two **hip** angles, using this rule [17]:
 
 > Error if hip internal rotation > 8° and hip adduction > −1°, or if hip adduction > 1°
 
-For this criterion, the tool's scorecard displays the **peak hip adduction angle** for each leg during the landing: how far the thigh angles inward toward the body's midline [15]. That's the per-leg number we report on the Results page.
+![The medial knee position criterion as it appears in the OpenLESS Interactive scorecard, shown on the tool's built-in example trial (not our subject). The criterion is named for valgus, but the value it reports is hip adduction ("add") for each leg [17]](openless-medial-knee.png)
 
-Hip adduction is one part of what clinicians call dynamic valgus, which combines hip adduction and internal rotation, knee abduction, and rotation at the shin and ankle [17]. So it's a reasonable proxy for the knee moving inward, but it is a hip angle, not a direct measure of knee valgus. The interpretation on the Results and Discussion pages reflects this.
+For this criterion, the tool's scorecard displays the **peak hip adduction angle** for each leg during the landing: how far the thigh angles inward toward the body's midline [17]. That's the per-leg number we report on the Results page.
+
+Hip adduction is one part of what clinicians call dynamic valgus, which combines hip adduction and internal rotation, knee abduction, and rotation at the shin and ankle [19]. So it's a reasonable proxy for the knee moving inward, but it is a hip angle, not a direct measure of knee valgus. The interpretation on the Results and Discussion pages reflects this.
