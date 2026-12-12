@@ -9,7 +9,7 @@ On average, the banded jumps produce higher LESS scores, which are associated wi
 
 ## Hip Adduction Asymmetry: The Strongest Finding
 
-The clearest result of this project isn't the band comparison. In all six trials, our subject's right thigh angled inward (adducted) more than her left at the hip, by about 7° on average, and the band increased right-side adduction by about 2.4° while the left barely changed (see Results). One healthy volunteer, scored with two phones and free software, showed a consistent left–right difference that the total LESS score alone would have hidden.
+The most consistent result of this project was not the band comparison. In all six trials, our subject's right thigh angled inward (adducted) more than her left at the hip, by about 7° on average, and the band increased right-side adduction by about 2.4° while the left barely changed (see Results). One healthy volunteer, scored with two phones and free software, showed a consistent left–right difference that the total LESS score alone would have hidden.
 
 ### What This Number Is, and Isn't
 

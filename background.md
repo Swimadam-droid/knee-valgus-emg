@@ -49,7 +49,7 @@ Key terminology (from left to right): knee valgus (knees collapse inward), norma
 
 Stiff, knock-kneed (valgus) landings are linked to ACL injury, and women were 3.6× more likely than men to land knock-kneed [8]. How the ankle lands also matters: in single-leg landings, a smaller ankle angle at ground contact was linked to higher peak ACL force [9]. The gastrocnemius controls the ankle and crosses the back of the knee, so we record its medial head.
 
-![EMG and landing analysis [9]](emg-landing-figure.jpg)
+![EMG and landing analysis [9] {wide}](emg-landing-figure.jpg)
 
 ### More on Xu et al. [9]
 
@@ -64,7 +64,7 @@ Stiff, knock-kneed (valgus) landings are linked to ACL injury, and women were 3.
 - **Landing Error Scoring System (LESS):** scores a drop-jump landing for technique errors; higher score = poorer landing mechanics [10]
 - **What the score means:** in 829 youth soccer athletes, those who later tore their ACL averaged 6.2 vs 4.4 for those who didn't, and a score of 5+ best flagged higher risk [11]
 
-![LESS items and scoring, from Padua et al. [10]](less-table.jpg)
+![LESS items and scoring, from Padua et al. [10] {wide}](less-table.jpg)
 
 A few more things about LESS:
 

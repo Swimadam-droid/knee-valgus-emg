@@ -46,7 +46,7 @@ Our proposal also planned a maximum voluntary contraction (MVC) test. This is ho
 
 For analysis, we planned to graph the EMG to see the general magnitude of muscle recruitment at different moments in the landing, and to synchronize the video with the EMG so that peaks could be placed relative to the subject's movements. The OpenCap videos would add joint angles to compare against the EMG.
 
-> **What we actually did:** we did **not** run an MVC test in the final protocol. Every EMG amplitude on this site is in raw ADC counts, not %MVC, so the signals can be compared between this subject's own trials but not across people or days (see the Discussion). The final processing was DC offset removal, full-wave rectification, and a 6 Hz low-pass envelope, described under "From raw counts to a linear envelope" below.
+> **Final protocol:** we did **not** run an MVC test in the final protocol. Every EMG amplitude on this site is in raw ADC counts, not %MVC, so the signals can be compared between this subject's own trials but not across people or days (see the Discussion). The final processing was DC offset removal, full-wave rectification, and a 6 Hz low-pass envelope, described under "From raw counts to a linear envelope" below.
 
 ## Hardware: MyoWare 2 Muscle Sensor Wireless Kit
 
@@ -123,7 +123,7 @@ The 6 Hz cutoff only shapes the envelope; the raw 1 kHz signal is kept. The same
 
 ## Scoring Landings with LESS
 
-### The tool: OpenLESS Interactive
+### The Tool: OpenLESS Interactive
 
 We scored every landing with **OpenLESS Interactive** [15], a free browser tool from Lawrence Technological University's Experimental Biomechanics Lab. It implements OpenLESS, an open-source system that scores the LESS automatically from OpenCap motion capture [16]. For each trial we uploaded OpenCap's two output files: the `.trc` file (3D marker positions) and the `.mot` file (joint angles from OpenSim's inverse kinematics). The tool finds initial ground contact and the deepest point of the landing, checks each LESS criterion against the joint angles at those moments, and adds one error point for every criterion that isn't met. A higher score means more landing errors [10]. The original LESS has 17 items; this tool scores 19 criteria.
 

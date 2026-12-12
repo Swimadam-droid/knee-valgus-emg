@@ -5,7 +5,7 @@ subtitle: EMG envelopes, LESS scores for all six trials, and a left–right hip 
 
 ## Envelopes Show Slow, Seconds-Long Swings
 
-![EMG linear envelope, without band (Jump 1–3)](envelope-no-band.jpg)
+![EMG linear envelope, without band (Jump 1–3) {wide}](envelope-no-band.jpg)
 
 - **Counts** = raw output of the board's analog-to-digital converter (ADC), proportional to voltage, not calibrated units
 - **Expected:** a burst right at ground contact. **Seen:** slow swings lasting seconds, which are baseline drift, not muscle activity
@@ -17,7 +17,7 @@ subtitle: EMG envelopes, LESS scores for all six trials, and a left–right hip 
 
 ## Same Drift Pattern with the Band
 
-![EMG linear envelope, with band (Band 1–3)](envelope-band.jpg)
+![EMG linear envelope, with band (Band 1–3) {wide}](envelope-band.jpg)
 
 - Baselines of about 10–55 counts before ~9 s
 - All three trials dip to near 0 between 13 and 14 s, then plateau at about 55–100 counts
@@ -67,7 +67,7 @@ We see a slight increase in LESS score for the banded jumps, which aligns with t
 
 ## Diving Deeper into LESS Metrics: Left–Right Hip Adduction
 
-![Peak hip adduction (°) during landing, left vs. right leg, per trial. This is the value OpenLESS uses for its medial knee position (valgus) criterion](knee-valgus-asymmetry.jpg)
+![Peak hip adduction (°) during landing, left vs. right leg, per trial. This is the value OpenLESS uses for its medial knee position (valgus) criterion {wide}](knee-valgus-asymmetry.jpg)
 
 For its medial knee position (valgus) criterion, OpenLESS reports the **peak hip adduction angle** of each leg during the landing: how far each thigh angles inward toward the midline [15]. This is a hip angle, not a direct knee valgus angle; the Methods page explains why. Splitting it by leg shows a clear asymmetry:
 

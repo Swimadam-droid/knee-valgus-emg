@@ -75,7 +75,10 @@ function shape(html) {
       if (!isVid(img)) { img.loading = 'lazy'; return img; }
       const v = document.createElement('video'); v.src = img.getAttribute('src'); v.controls = true; v.playsInline = true; v.preload = 'metadata'; v.muted = true; v.defaultMuted = true; v.setAttribute('muted', '');
       v.setAttribute('aria-label', img.alt); v.style.cssText = 'display:block;width:100%;height:auto;border-radius:6px;background:#000'; return v; };
-    const fig = img => { const f = document.createElement('figure'); const c = document.createElement('figcaption'); c.textContent = img.alt; f.append(media(img)); if (img.alt) f.append(c); return f; };
+    // Optional size tag at the end of the caption: {wide} for detailed figures (charts, tables), {small} for minor ones
+    const fig = img => { const f = document.createElement('figure'); const m = (img.alt || '').match(/\s*\{(wide|small)\}\s*$/);
+      if (m) { f.classList.add(m[1]); img.alt = img.alt.slice(0, m.index); }
+      const c = document.createElement('figcaption'); c.textContent = img.alt; f.append(media(img)); if (img.alt) f.append(c); return f; };
     if (imgs.length === 1) { p.replaceWith(fig(imgs[0])); return; }
     const g = document.createElement('div'); g.className = 'gal';
     imgs.forEach(i => { const f = fig(i); g.append(f); const m = f.firstChild;
@@ -109,6 +112,7 @@ async function render() {
   try { ({meta, body} = frontmatter(await get(cur + '.md'))); }
   catch (e) { body = ''; meta.error = 'Couldn’t load ' + cur + '.md. Check the file exists and its name matches the pages list in site.md.'; }
   const isHome = cur === 'home';
+  document.body.dataset.page = cur;
   const edit = editUrl(cur) ? '<a class="edit" href="' + esc(editUrl(cur)) + '" target="_blank" rel="noopener">✎ Edit this page</a>' : '';
   const head = isHome
     ? '<header class="band hero"><div class="in"><h1>' + esc(S.title) + '</h1><div class="who">' + esc(S.authors) + '<small>' + esc(S.school) + '</small></div><div class="trace" aria-hidden="true"><svg id="tr"></svg></div><p class="lead">' + esc(S.lead) + '</p></div></header>'
@@ -205,12 +209,12 @@ async function drawTrace() {
   trRO = new ResizeObserver(draw); trRO.observe(s); draw();
 }
 
-// ---- Light / dark mode: remembers the choice, otherwise follows the device setting
+// ---- Light / dark mode: light by default, remembers the visitor's choice
 const THEME_KEY = 'kv-theme';
 function setTheme(t) { document.documentElement.dataset.theme = t; try { localStorage.setItem(THEME_KEY, t); } catch (e) {} }
 (function () {
   let t = null; try { t = localStorage.getItem(THEME_KEY); } catch (e) {}
-  if (!t) t = window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+  if (!t) t = 'light';
   document.documentElement.dataset.theme = t;
 })();
 document.addEventListener('click', e => {
