@@ -87,7 +87,7 @@ Each trial was started by hand, so the landing happens at a different EMG time i
 4. **Average across trials.** Once aligned, the trials in each condition can be averaged point by point; the mean is only drawn over the time span every trial covers.
 
 | Trial | OpenLESS contact (OpenCap time) | LED-off frame | Landing (EMG time) |
-| --- | ---: | ---: | ---: |
+| --- | --- | --- | --- |
 | Jump 1 | 13.733 s | 111 | 10.88 s |
 | Jump 2 | 13.767 s | 208 | 9.30 s |
 | Jump 3 | 12.733 s | 119 | 9.75 s |
@@ -110,7 +110,7 @@ To see what the muscle does at each stage of the movement, we measured six event
 
 The events were very consistent: across trials, each event varied by about 0.08 s at most, and usually by less than 0.05 s. On average, the subject left the box about 0.25 s before landing, reached peak knee flexion at +0.14 s, left the ground at +0.36 s, and landed again at +0.67 s. The shaded phases on the Results page (Drop, Landing, Push-off, Flight, 2nd landing) run between the mean event times for each condition.
 
-These events have three limitations. Jump 1's OpenCap file covers only 1.3 s and does not include its landing, so its events are missing and the no-band phases use Jump 2 and 3 only. OpenCap's distances in this session appear scaled down (the model drops about 10 cm off a 30 cm box), which does not affect timing but means OpenCap distances should not be used. Finally, the 1 cm floor threshold and the trailing-foot rule are our own definitions; at 60 fps each event is accurate to about one or two frames (17–33 ms).
+These events have two limitations. First, Jump 1's OpenCap file covers only 1.3 s and does not include its landing, so its events are missing and the no-band phases use Jump 2 and 3 only. Second, the 1 cm floor threshold and the trailing-foot rule are our own definitions; at 60 fps each event is accurate to about one or two frames (17–33 ms).
 
 ## From Raw Counts to a Linear Envelope
 

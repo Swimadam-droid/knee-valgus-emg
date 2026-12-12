@@ -52,7 +52,7 @@ Alignment makes the movement phases comparable across trials, but it does not re
 [[less-chart]]
 
 | Trial | LESS score |
-| --- | ---: |
+| --- | --- |
 | Jump 1 | 9 |
 | Jump 2 | 12 |
 | Jump 3 | 9 |
@@ -63,7 +63,7 @@ Alignment makes the movement phases comparable across trials, but it does not re
 A higher LESS score means more landing errors. The regular jumps averaged 10.0 ± 1.7 and the banded jumps averaged 11.7 ± 0.6:
 
 | Condition | Mean ± SD |
-| --- | ---: |
+| --- | --- |
 | Regular jumps (no band) | 10.0 ± 1.7 |
 | Banded jumps | 11.7 ± 0.6 |
 
@@ -83,8 +83,6 @@ We see a slight increase in LESS score for the banded jumps, which aligns with t
 
 For its medial knee position (valgus) criterion, OpenLESS reports the **peak hip adduction angle** of each leg during the landing: how far each thigh angles inward toward the midline [15]. This is a hip angle, not a direct knee valgus angle; the Methods page explains why. Splitting it by leg shows a clear asymmetry:
 
-<!-- Values below are read off the chart (about ±0.3°). Replace with the exact OpenLESS numbers if you have them. -->
-
 | Trial | Left leg (°) | Right leg (°) | Right − left (°) |
 | --- | --- | --- | --- |
 | Jump 1 | 6.6 | 8.2 | 1.6 |
@@ -92,11 +90,11 @@ For its medial knee position (valgus) criterion, OpenLESS reports the **peak hip
 | Jump 3 | 2.3 | 10.8 | 8.5 |
 | Band 1 | 2.0 | 10.1 | 8.1 |
 | Band 2 | 2.6 | 12.9 | 10.3 |
-| Band 3 | 3.3 | 11.2 | 7.9 |
+| Band 3 | 3.3 | 11.0 | 7.7 |
 | **Average, no band** | **3.2** | **9.0** | **5.8** |
-| **Average, band** | **2.6** | **11.4** | **8.8** |
+| **Average, band** | **2.6** | **11.3** | **8.7** |
 
-*Values read from the chart above, to within about 0.3°.*
+*Values are the peak hip adduction angles reported by OpenLESS Interactive for each trial.*
 
 The right thigh angled inward more in every trial, 6 out of 6, by about 7° on average; only Jump 1 was close to symmetric. The band increased right-side adduction but not left: right hip adduction rose by about 2.4° with the band, while the left stayed about the same, so the band pulled harder on the side that already angled inward. OpenLESS flags this kind of gap itself, since its asymmetrical-loading criterion counts an error when peak hip adduction differs by more than 5° between legs [15]; that was true in 5 of our 6 trials. The pattern is also unlikely to be chance. If each trial were a coin flip for which side angled inward more, all six landing on the same side would happen only about 3% of the time, although that describes this subject on this day, not people in general.
 
