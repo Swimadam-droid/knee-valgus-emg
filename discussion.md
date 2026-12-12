@@ -13,17 +13,17 @@ The clearest result of this project isn't the band comparison. In all six trials
 
 ### What this number is, and isn't
 
-The values come from the OpenLESS tool's medial knee position criterion, but they are **peak hip adduction angles, not knee valgus angles** [19]. The default OpenCap model doesn't output a knee valgus angle, so OpenLESS uses hip angles to flag the knee moving inward (see Methods). Hip adduction is one component of dynamic valgus, the inward collapse of the leg that also involves hip internal rotation, knee abduction, and rotation at the shin and ankle [20]. So our result shows that the right thigh drives inward more than the left during landing. It doesn't directly measure how far the right knee itself bends inward.
+The values come from the OpenLESS tool's medial knee position criterion, but they are **peak hip adduction angles, not knee valgus angles** [15]. The default OpenCap model doesn't output a knee valgus angle, so OpenLESS uses hip angles to flag the knee moving inward (see Methods). Hip adduction is one component of dynamic valgus, the inward collapse of the leg that also involves hip internal rotation, knee abduction, and rotation at the shin and ankle [17]. So our result shows that the right thigh drives inward more than the left during landing. It doesn't directly measure how far the right knee itself bends inward.
 
 ### Why a left–right difference matters
 
-Side-to-side differences in how the legs handle a landing have shown up in athletes who later tore their ACL. Hewett et al. screened 205 female athletes before their season and followed them for injuries. In the 9 who tore their ACL, the side-to-side difference in knee valgus *moment* (the inward-bending load on the knee) was 6.4 times larger than in uninjured athletes [17].
+Side-to-side differences in how the legs handle a landing have shown up in athletes who later tore their ACL. Hewett et al. screened 205 female athletes before their season and followed them for injuries. In the 9 who tore their ACL, the side-to-side difference in knee valgus *moment* (the inward-bending load on the knee) was 6.4 times larger than in uninjured athletes [18].
 
-We can't compute that number. Moments need force plates, and our measure is a hip angle, not a knee load. But it's the same kind of signal: one leg handling the landing differently from the other. OpenLESS itself treats a left–right hip adduction gap over 5° as a landing error [19], and our subject exceeded that in 5 of 6 trials.
+We can't compute that number. Moments need force plates, and our measure is a hip angle, not a knee load. But it's the same kind of signal: one leg handling the landing differently from the other. OpenLESS itself treats a left–right hip adduction gap over 5° as a landing error [15], and our subject exceeded that in 5 of 6 trials.
 
 ### Why this makes the case for a low-cost screen
 
-Hewett's screening used eight high-speed motion-capture cameras, 25 reflective markers per athlete, and two force plates built into the floor [17]. We got a per-leg hip adduction angle from two iPhones on tripods, as part of the LESS output we were already computing. That cost difference is the main reason to keep developing this pipeline:
+Hewett's screening used eight high-speed motion-capture cameras, 25 reflective markers per athlete, and two force plates built into the floor [18]. We got a per-leg hip adduction angle from two iPhones on tripods, as part of the LESS output we were already computing. That cost difference is the main reason to keep developing this pipeline:
 
 - **It points to a target.** A total LESS score says someone lands poorly. A per-leg breakdown says which side, which is what a trainer needs to assign single-leg strengthening (for example, hip abductor work) or landing drills.
 - **It could run on a whole team.** Lab screening can't realistically cover every athlete on a roster. A phone-based screen could flag athletes with large asymmetries so that only they get sent for a full lab assessment.
@@ -34,7 +34,7 @@ Hewett's screening used eight high-speed motion-capture cameras, 25 reflective m
 - With one subject in one session, we can't tell whether the asymmetry is a stable trait or how she happened to land that day.
 - We didn't record her dominant leg or any past injuries, either of which could explain the gap.
 - Hip adduction is a proxy. Confirming that the right knee itself collapses inward would take a model with a knee valgus degree of freedom or a lab motion-capture system.
-- In the OpenLESS validation study, the tool agreed only moderately with expert raters on the medial knee items, while agreement on other movements was high [18].
+- In the OpenLESS validation study, the tool agreed only moderately with expert raters on the medial knee items, while agreement on other movements was high [16].
 - A large asymmetry is a target for training, not a prediction of injury on its own.
 
 ## What the EMG can and can't tell us yet
@@ -89,7 +89,7 @@ Not yet; a force gauge on the band could.
 
 ### Where does the "knee valgus" number come from?
 
-From the OpenLESS tool's medial knee position criterion. Despite the name, the per-leg value it reports is the peak hip adduction angle, because the default OpenCap model has no knee valgus angle to report [19]. We describe it as hip adduction throughout this site.
+From the OpenLESS tool's medial knee position criterion. Despite the name, the per-leg value it reports is the peak hip adduction angle, because the default OpenCap model has no knee valgus angle to report [15]. We describe it as hip adduction throughout this site.
 
 ### Is a left–right difference just normal?
 

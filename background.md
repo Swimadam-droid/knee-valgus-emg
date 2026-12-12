@@ -5,19 +5,19 @@ subtitle: The ACL, why female athletes are at higher risk, and the tools we use 
 
 ## The ACL and athletic injuries
 
-- The ACL is one of the main ligaments found within the knee which helps keep the knee joint stable [1].
+- The ACL is one of the main ligaments found within the knee which helps keep the knee joint stable [2].
 - Athletes in high-impact running/cutting sports strain their lower body excessively, making them more susceptible to ACL injuries.
 
-![ACL anatomy and tear [2]](acl-anatomy.jpg)
+![ACL anatomy and tear [3]](acl-anatomy.jpg)
 
 ## Increased female ACL injury risk
 
-Women are found to be two to eight times more likely to sustain ACL injuries compared to men [3], likely due to key anatomical and biological differences such as:
+Women are found to be two to eight times more likely to sustain ACL injuries compared to men [1], likely due to key anatomical and biological differences such as:
 
 - Women have a wider pelvis than men, which alters load distribution and biomechanics during movement
 - Women have lower levels of testosterone, which slightly reduces their rate of muscle growth that can protect the ACL
 
-The differences in male and female anatomy have been extensively researched, providing insight into the susceptibilities for ACL injuries that arise in female athletes [3].
+The differences in male and female anatomy have been extensively researched, providing insight into the susceptibilities for ACL injuries that arise in female athletes [1].
 
 ## Knee alignments: valgus, normal, and varus
 
@@ -47,7 +47,7 @@ Key terminology (from left to right): knee valgus (knees collapse inward), norma
 
 ## Why the gastrocnemius
 
-Stiff, knock-kneed (valgus) landings are linked to ACL injury, and women were 3.6× more likely than men to land knock-kneed [8]. How the ankle lands also matters: in single-leg landings, a smaller ankle angle at ground contact meant higher peak ACL force [9]. The gastrocnemius controls the ankle and crosses the back of the knee, so we record its medial head.
+Stiff, knock-kneed (valgus) landings are linked to ACL injury, and women were 3.6× more likely than men to land knock-kneed [8]. How the ankle lands also matters: in single-leg landings, a smaller ankle angle at ground contact was linked to higher peak ACL force [9]. The gastrocnemius controls the ankle and crosses the back of the knee, so we record its medial head.
 
 ![EMG and landing analysis [9]](emg-landing-figure.jpg)
 

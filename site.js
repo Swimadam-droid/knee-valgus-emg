@@ -41,7 +41,11 @@ function frontmatter(txt) {
 const editUrl = file => S.repo ? 'https://github.com/' + S.repo.replace(/^https:\/\/github\.com\//, '').replace(/\/$/, '') + '/edit/main/' + file + '.md' : '';
 
 function nav() {
-  const brand = esc(S.brand || 'Home').replace(' · ', ' <span>·</span> ');
+  // brand "Knee Valgus · EMG + OpenCap" -> black-square monogram (K/V) + two-line title
+  const [b1, b2] = (S.brand || 'Home').split(' · ');
+  const ini = b1.split(/\s+/).map(w => w[0]).join('').slice(0, 2).toUpperCase();
+  const mono = '<span class="mark" aria-hidden="true">' + esc(ini[0] || '') + '<i></i>' + esc(ini[1] || '') + '</span>';
+  const brand = mono + '<span class="bt"><b>' + esc(b1) + '</b>' + (b2 ? '<small>' + esc(b2) + '</small>' : '') + '</span>';
   return '<nav class="top"><div class="in"><a class="brand" href="#' + esc(S.pages[0].id) + '">' + brand + '</a><div class="links">' +
     S.pages.map(p => '<a href="#' + esc(p.id) + '"' + (p.id === cur ? ' aria-current="page"' : '') + '>' + esc(p.label) + '</a>').join('') +
     '</div></div></nav>';
@@ -153,7 +157,7 @@ async function loadHero() {
 async function drawTrace() {
   const s = document.getElementById('tr'); if (!s) return;
   const D = await loadHero();
-  const lab = (x, y, t, a) => '<text x="' + x + '" y="' + y + '" fill="rgba(243,248,249,.8)" font-size="13" font-family="Inter,sans-serif" text-anchor="' + (a || 'start') + '">' + esc(t) + '</text>';
+  const lab = (x, y, t, a) => '<text x="' + x + '" y="' + y + '" fill="#6e5e4c" font-size="13" font-family="Inter,sans-serif" text-anchor="' + (a || 'start') + '">' + esc(t) + '</text>';
   const draw = () => {
     const W = s.clientWidth, H = s.clientHeight; if (!W) return;
     const narrow = W < 520;
@@ -174,17 +178,17 @@ async function drawTrace() {
       const step = Math.max(1, Math.floor(t.length / 400));
       for (let i = 0; i < t.length; i += step) ep += (i ? 'L' : 'M') + X(t[i]).toFixed(1) + ' ' + yE(env[i]).toFixed(1);
       let ticks = '';
-      for (let k = Math.ceil(t0 / 5) * 5; k <= t1; k += 5) ticks += '<line x1="' + X(k) + '" x2="' + X(k) + '" y1="' + (bot + 4) + '" y2="' + (bot + 9) + '" stroke="rgba(255,255,255,.4)"/>' + lab(X(k), H - 2, k + ' s', 'middle');
+      for (let k = Math.ceil(t0 / 5) * 5; k <= t1; k += 5) ticks += '<line x1="' + X(k) + '" x2="' + X(k) + '" y1="' + (bot + 4) + '" y2="' + (bot + 9) + '" stroke="rgba(42,33,25,.35)"/>' + lab(X(k), H - 2, k + ' s', 'middle');
       // Ground contact in EMG time: either "contact" in seconds, or from video frames:
       // EMG t = (contact_frame - led_off_frame) / fps - 1   (logging starts 1 s after the last LED blink ends)
       let ct = parseFloat(S.contact);
       const cf = parseFloat(S.contact_frame), lf = parseFloat(S.led_off_frame), fps = parseFloat(S.fps) || 60;
       if (isNaN(ct) && !isNaN(cf) && !isNaN(lf)) ct = (cf - lf) / fps - 1;
-      const contact = !isNaN(ct) && ct >= t0 && ct <= t1 ? '<line x1="' + X(ct) + '" x2="' + X(ct) + '" y1="14" y2="' + bot + '" stroke="rgba(255,255,255,.55)" stroke-dasharray="3 4"/>' + lab(X(ct) + (X(ct) > W * .8 ? -8 : 8), 14, 'Ground contact', X(ct) > W * .8 ? 'end' : 'start') : '';
-      s.innerHTML = '<line x1="0" x2="' + W + '" y1="' + zero + '" y2="' + zero + '" stroke="rgba(255,255,255,.14)"/>' +
-        '<path d="' + band + '" fill="none" stroke="rgba(190,230,238,.5)" stroke-width="1"/>' +
-        '<path class="env" d="' + ep + '" fill="none" stroke="#ff9b84" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>' + contact + ticks +
-        lab(0, 14, (S.hero_label || 'Jump 1') + (narrow ? '' : ' · raw EMG, mean removed (blue) · 6 Hz envelope (coral)'));
+      const contact = !isNaN(ct) && ct >= t0 && ct <= t1 ? '<line x1="' + X(ct) + '" x2="' + X(ct) + '" y1="14" y2="' + bot + '" stroke="#9a4a2c" stroke-dasharray="3 4"/>' + lab(X(ct) + (X(ct) > W * .8 ? -8 : 8), 14, 'Ground contact', X(ct) > W * .8 ? 'end' : 'start') : '';
+      s.innerHTML = '<line x1="0" x2="' + W + '" y1="' + zero + '" y2="' + zero + '" stroke="rgba(42,33,25,.12)"/>' +
+        '<path d="' + band + '" fill="none" stroke="#b8a685" stroke-width="1"/>' +
+        '<path class="env" d="' + ep + '" fill="none" stroke="#3c4731" stroke-width="2.75" stroke-linecap="round" stroke-linejoin="round"/>' + contact + ticks +
+        lab(0, 14, (S.hero_label || 'Jump 1') + (narrow ? '' : ' · raw EMG, mean removed (tan) · 6 Hz envelope (green)'));
     } else {
       // Fallback illustration when no data file is set
       let seed = 7; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
@@ -193,7 +197,7 @@ async function drawTrace() {
       let raw = '', en = '';
       for (let i = 0; i <= N; i++) { const x = i / N * W, a = env(x) * H * .46, y = mid + (rnd() * 2 - 1) * a * (0.55 + rnd() * .45); raw += (i ? 'L' : 'M') + x.toFixed(1) + ' ' + y.toFixed(1); }
       for (let i = 0; i <= 200; i++) { const x = x0 + i / 200 * (W - x0); en += (i ? 'L' : 'M') + x.toFixed(1) + ' ' + (mid - env(x) * H * .42).toFixed(1); }
-      s.innerHTML = '<line x1="0" x2="' + W + '" y1="' + mid + '" y2="' + mid + '" stroke="rgba(255,255,255,.14)"/><path d="' + raw + '" fill="none" stroke="rgba(190,230,238,.55)" stroke-width="1"/><path class="env" d="' + en + '" fill="none" stroke="#ff9b84" stroke-width="3" stroke-linecap="round"/>' + lab(W - 2, H - 10, 'illustration', 'end');
+      s.innerHTML = '<line x1="0" x2="' + W + '" y1="' + mid + '" y2="' + mid + '" stroke="rgba(42,33,25,.12)"/><path d="' + raw + '" fill="none" stroke="#b8a685" stroke-width="1"/><path class="env" d="' + en + '" fill="none" stroke="#3c4731" stroke-width="2.75" stroke-linecap="round"/>' + lab(W - 2, H - 10, 'illustration', 'end');
     }
     const p = s.querySelector('.env'); if (p) p.style.setProperty('--len', Math.ceil(p.getTotalLength()));
   };

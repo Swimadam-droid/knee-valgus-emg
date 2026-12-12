@@ -69,7 +69,7 @@ We see a slight increase in LESS score for the banded jumps, which aligns with t
 
 ![Peak hip adduction (°) during landing, left vs. right leg, per trial. This is the value OpenLESS uses for its medial knee position (valgus) criterion](knee-valgus-asymmetry.jpg)
 
-For its medial knee position (valgus) criterion, OpenLESS reports the **peak hip adduction angle** of each leg during the landing: how far each thigh angles inward toward the midline [19]. This is a hip angle, not a direct knee valgus angle; the Methods page explains why. Splitting it by leg shows a clear asymmetry:
+For its medial knee position (valgus) criterion, OpenLESS reports the **peak hip adduction angle** of each leg during the landing: how far each thigh angles inward toward the midline [15]. This is a hip angle, not a direct knee valgus angle; the Methods page explains why. Splitting it by leg shows a clear asymmetry:
 
 <!-- Values below are read off the chart (about ±0.3°). Replace with the exact OpenLESS numbers if you have them. -->
 
@@ -86,9 +86,9 @@ For its medial knee position (valgus) criterion, OpenLESS reports the **peak hip
 
 *Values read from the chart above, to within about 0.3°.*
 
-- **The right thigh angled inward more in every trial**, 6 out of 6, by about 7° on average. Only Regular 1 was close to symmetric.
+- **The right thigh angled inward more in every trial**, 6 out of 6, by about 7° on average. Only Jump 1 was close to symmetric.
 - **The band increased right-side adduction but not left.** Right hip adduction rose by about 2.4° with the band, while the left stayed about the same. The band pulled harder on the side that already angled inward.
-- **The tool flags this gap itself.** OpenLESS's asymmetrical-loading criterion counts an error when peak hip adduction differs by more than 5° between legs [19]. That was true in 5 of our 6 trials.
+- **The tool flags this gap itself.** OpenLESS's asymmetrical-loading criterion counts an error when peak hip adduction differs by more than 5° between legs [15]. That was true in 5 of our 6 trials.
 - **It's consistent, not chance.** If each trial were a coin flip for which side angled inward more, all six landing on the same side would happen only about 3% of the time. That describes this subject on this day, not people in general.
 
 The total LESS score says *that* someone lands poorly. The per-leg values say *where*, which is what a trainer needs to act on. The Discussion covers why this matters for ACL screening.

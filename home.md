@@ -9,7 +9,7 @@
 
 ### Problem
 
-- Female athletes tear their ACL 2–8× more often than men [3]
+- Female athletes tear their ACL 2–8× more often than men [1]
 - These injuries often happen when landing from a jump
 
 ### Our approach
