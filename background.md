@@ -27,10 +27,11 @@ Key terminology (from left to right): knee valgus (knees collapse inward), norma
 
 ## Key terms
 
-- **LESS (Landing Error Scoring System):** scores a drop-jump landing from video on a 0–17 error scale; higher score = poorer landing mechanics
+- **LESS (Landing Error Scoring System):** scores a drop-jump landing for technique errors; higher score = poorer landing mechanics. The original LESS has 17 items; the OpenLESS tool we used scores 19 criteria
 - **ADC counts:** the raw number the board's analog-to-digital converter outputs, proportional to the sensor voltage, not calibrated units like mV
 - **Linear envelope:** the smoothed outline of the rectified EMG signal, which tracks how hard the muscle is working
 - **MVC normalization:** recording one maximal contraction per session and expressing each trial as a % of it, so amplitudes compare across people and days
+- **Hip adduction:** the thigh angling inward toward the body's midline; OpenLESS uses it to flag the knee moving inward
 - **Band condition:** an elastic band around both knees that pulls them inward to simulate knee valgus during the landing
 
 ## How muscles produce electrical signals

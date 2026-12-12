@@ -21,6 +21,10 @@ subtitle: References cited throughout the site, plus the tools we used.
 14. C. Frese, D. Bubeck, and W. Alt, "Reduced Vastus Medialis/Lateralis EMG Ratio in Volleyballers With Chronic Knee Pain on Sports-Specific Surfaces: A Pilot Study," *International Journal of Environmental Research and Public Health*, vol. 19, no. 16, p. 9920, Aug. 2022, doi: 10.3390/ijerph19169920.
 15. "Valgus Knee," *Physiopedia*. https://www.physio-pedia.com/Valgus_Knee (accessed Nov. 21, 2026).
 16. Mayo Clinic, "Electromyography (EMG) - Mayo Clinic," *Mayoclinic.org*, May 21, 2019. https://www.mayoclinic.org/tests-procedures/emg/about/pac-20393913 (accessed Nov. 21, 2026).
+17. T. E. Hewett, G. D. Myer, K. R. Ford, R. S. Heidt Jr., A. J. Colosimo, S. G. McLean, A. J. van den Bogert, M. V. Paterno, and P. Succop, "Biomechanical Measures of Neuromuscular Control and Valgus Loading of the Knee Predict Anterior Cruciate Ligament Injury Risk in Female Athletes: A Prospective Study," *The American Journal of Sports Medicine*, vol. 33, no. 4, pp. 492–501, Apr. 2005, doi: 10.1177/0363546504269591.
+18. J. A. Turner, E. T. Reiche, M. T. Hartshorne, C. C. Lee, J. M. Blodgett, and D. A. Padua, "Open Source, Open Science: Development of the Open Landing Error Scoring System as the Automated Landing Error Scoring System," *Journal of Athletic Training*, vol. 60, no. 8, pp. 590–599, 2025, doi: 10.4085/1062-6050-0666.24.
+19. Experimental Biomechanics Lab, Lawrence Technological University, "OpenLESS Interactive: Automated Jump-Landing Biomechanics & ACL Injury Risk Evaluation," v1.0. https://ltuebl.github.io/openless-interactive/ (accessed Dec. 11, 2026). Source code: https://github.com/LTUebl/openless-interactive
+20. T. E. Hewett, K. R. Ford, B. J. Hoogenboom, and G. D. Myer, "Understanding and Preventing ACL Injuries: Current Biomechanical and Epidemiologic Considerations - Update 2010," *North American Journal of Sports Physical Therapy*, vol. 5, no. 4, pp. 234–251, Dec. 2010.
 
 ## Image credits
 
@@ -32,7 +36,7 @@ subtitle: References cited throughout the site, plus the tools we used.
 
 ## Tools
 
-- **OpenLESS interactive scoring tool:** https://ltuebl.github.io/openless-interactive/
+- **OpenLESS Interactive scoring tool [19]:** https://ltuebl.github.io/openless-interactive/
 - **OpenLESS Python scripts:** https://pmc.ncbi.nlm.nih.gov/articles/PMC12418479/#s5
 - **OpenCap:** smartphone-based 3D motion capture
 - **MyoWare 2.0 Muscle Sensor Wireless Kit** (SparkFun), logged with CoolTerm

@@ -65,8 +65,31 @@ Welch's t-test asks whether the 1.7-point gap between the averages could just be
 
 We see a slight increase in LESS score for the banded jumps, which aligns with the added valgus force introduced by the band. In youth soccer athletes, a LESS score of 5 or more best flagged higher ACL injury risk [11], and all six of our trials scored well above that. It is possible our particular subject is at higher risk, but it is also possible that the jump we added to the protocol after landing is causing the subject to brace differently for ground impact. The subject was not told what mechanical metric we were looking at, and thus did not know that their knee angles were of interest in this study.
 
-## Diving deeper into LESS metrics
+## Diving deeper into LESS metrics: left–right hip adduction
 
-![Knee valgus angle (°) at maximum displacement, left vs. right knee, per trial](knee-valgus-asymmetry.jpg)
+![Peak hip adduction (°) during landing, left vs. right leg, per trial. This is the value OpenLESS uses for its medial knee position (valgus) criterion](knee-valgus-asymmetry.jpg)
 
-One metric for LESS scores is the medial knee position / valgus at maximum displacement for each knee. By analyzing the valgus values for each trial for each knee, we can visualize a mechanical asymmetry in the subject. Although understanding the exact mechanism behind this and its meaning for injury prevention is beyond the scope of this project, it provides an example of how specific LESS metrics could be used to understand what the overall LESS analysis is telling us.
+For its medial knee position (valgus) criterion, OpenLESS reports the **peak hip adduction angle** of each leg during the landing: how far each thigh angles inward toward the midline [19]. This is a hip angle, not a direct knee valgus angle; the Methods page explains why. Splitting it by leg shows a clear asymmetry:
+
+<!-- Values below are read off the chart (about ±0.3°). Replace with the exact OpenLESS numbers if you have them. -->
+
+| Trial | Left leg (°) | Right leg (°) | Right − left (°) |
+| --- | --- | --- | --- |
+| Regular 1 | 6.6 | 8.2 | 1.6 |
+| Regular 2 | 0.8 | 8.0 | 7.2 |
+| Regular 3 | 2.3 | 10.8 | 8.5 |
+| Band 1 | 2.0 | 10.1 | 8.1 |
+| Band 2 | 2.6 | 12.9 | 10.3 |
+| Band 3 | 3.3 | 11.2 | 7.9 |
+| **Average, no band** | **3.2** | **9.0** | **5.8** |
+| **Average, band** | **2.6** | **11.4** | **8.8** |
+
+*Values read from the chart above, to within about 0.3°.*
+
+- **The right thigh angled inward more in every trial**, 6 out of 6, by about 7° on average. Only Regular 1 was close to symmetric.
+- **The band increased right-side adduction but not left.** Right hip adduction rose by about 2.4° with the band, while the left stayed about the same. The band pulled harder on the side that already angled inward.
+- **The tool flags this gap itself.** OpenLESS's asymmetrical-loading criterion counts an error when peak hip adduction differs by more than 5° between legs [19]. That was true in 5 of our 6 trials.
+- **It's consistent, not chance.** If each trial were a coin flip for which side angled inward more, all six landing on the same side would happen only about 3% of the time. That describes this subject on this day, not people in general.
+
+The total LESS score says *that* someone lands poorly. The per-leg values say *where*, which is what a trainer needs to act on. The Discussion covers why this matters for ACL screening.
+

@@ -40,11 +40,13 @@ Our original proposal planned a broader study. Building and testing the system c
 
 ### The original plan
 
-Before gathering our data, we needed to create and plan our data collection techniques: wiring up the circuitry of an electromyography device, determining how to use it correctly for muscle recruitment measurement, and determining how to capture data points.
+Before gathering our data, we needed to plan our data collection: wiring up the circuitry of an electromyography device, determining how to use it correctly for muscle recruitment measurement, and determining how to capture data points.
 
-Regarding data collection, it is common for researchers to set a baseline for the magnitude of electrical signals emitted to a muscle via a maximum voluntary contraction (MVC) test. This test consists of the subject suddenly exerting lots of force with a given muscle. The data from the MVC test can be used for normalization of subsequent data by calculating the percentage of the MVC (%MVC) the electric potential had as a result of a standard movement. It is also common for EMG electric potential signals to use filters to mitigate sensor noise or nonrelevant electric potential [7]. While processing the raw data, we determine which signals are expected and which are noise, and use filters in MATLAB to highlight EMG signals that are relevant to our study, particularly the amplitude of the electric potential upon landing.
+Our proposal also planned a maximum voluntary contraction (MVC) test. This is how researchers commonly set a baseline for EMG amplitude: the subject contracts the muscle as hard as they can, and every later trial is expressed as a percentage of that maximum (%MVC). It is also common to filter EMG signals to remove sensor noise and unrelated electrical activity [7].
 
-For data analysis, we graph the EMG data points, which shows the general magnitude of muscle recruitment during different moments in the landing sequence. It is important to synchronize the timing of our external video and our EMG data points so that we can accurately distinguish where the peaks of the EMG data occur in relation to the subject's movements. The OpenCap videos provide further information about joint angles and their relationship to EMG readings.
+For analysis, we planned to graph the EMG to see the general magnitude of muscle recruitment at different moments in the landing, and to synchronize the video with the EMG so that peaks could be placed relative to the subject's movements. The OpenCap videos would add joint angles to compare against the EMG.
+
+> **What we actually did:** we did **not** run an MVC test in the final protocol. Every EMG amplitude on this site is in raw ADC counts, not %MVC, so the signals can be compared between this subject's own trials but not across people or days (see the Discussion). The final processing was DC offset removal, full-wave rectification, and a 6 Hz low-pass envelope, described under "From raw counts to a linear envelope" below.
 
 ## Hardware: MyoWare 2 Muscle Sensor Wireless Kit
 
@@ -121,4 +123,22 @@ The 6 Hz cutoff only shapes the envelope; the raw 1 kHz signal is kept. The same
 
 ## Scoring landings with LESS
 
-Each landing's OpenCap output (.mot and .trc files) was scored with the online OpenLESS tool: https://ltuebl.github.io/openless-interactive/. The tool checks a set of joint-angle criteria during the landing, and each criterion that isn't met adds an error point, so a higher LESS score means more landing errors [10]. It also shows the joint angles and which criteria were met and not met, which is where the knee valgus values on the Results page come from.
+### The tool: OpenLESS Interactive
+
+We scored every landing with **OpenLESS Interactive** [19], a free browser tool from Lawrence Technological University's Experimental Biomechanics Lab. It implements OpenLESS, an open-source system that scores the LESS automatically from OpenCap motion capture [18]. For each trial we uploaded OpenCap's two output files: the `.trc` file (3D marker positions) and the `.mot` file (joint angles from OpenSim's inverse kinematics). The tool finds initial ground contact and the deepest point of the landing, checks each LESS criterion against the joint angles at those moments, and adds one error point for every criterion that isn't met. A higher score means more landing errors [10]. The original LESS has 17 items; this tool scores 19 criteria.
+
+### Why we used it
+
+- **No trained rater needed.** The standard LESS is scored by an expert watching video. OpenLESS turns that into fixed joint-angle rules, so scoring is the same for every trial and doesn't depend on who watches.
+- **Validated against experts.** In its validation study, OpenLESS agreed well with expert raters on total LESS score and detected landing events almost as precisely as force plates [18].
+- **Uses data we already had.** It runs directly on OpenCap's output, so the same two-phone recording gives both the landing video for syncing the EMG and the LESS score.
+
+### What the "medial knee position" value actually is
+
+LESS has a criterion for the knee moving inward (medial knee position, or valgus) at the deepest point of the landing. **OpenLESS does not measure a knee valgus angle for this criterion.** The default OpenCap model's knee only bends and straightens, so it doesn't output a knee valgus angle. Instead, OpenLESS flags medial knee position from two **hip** angles, using this rule [19]:
+
+> Error if hip internal rotation > 8° and hip adduction > −1°, or if hip adduction > 1°
+
+For this criterion, the tool's scorecard displays the **peak hip adduction angle** for each leg during the landing: how far the thigh angles inward toward the body's midline [19]. That's the per-leg number we report on the Results page.
+
+Hip adduction is one part of what clinicians call dynamic valgus, which combines hip adduction and internal rotation, knee abduction, and rotation at the shin and ankle [20]. So it's a reasonable proxy for the knee moving inward, but it is a hip angle, not a direct measure of knee valgus. The interpretation on the Results and Discussion pages reflects this.
