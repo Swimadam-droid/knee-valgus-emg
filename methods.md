@@ -46,6 +46,9 @@ For analysis, we planned to graph the EMG to see the general magnitude of muscle
 
 The Arduino sketch on the Wireless Shield runs in three stages. It first waits 30 seconds, which allows time to start CoolTerm and the OpenCap recording. The LED then blinks three times for data synchronization, and logging begins. Samples are recorded at 1000 Hz, which captures muscle activity in a landing that lasts only a fraction of a second. We record the unprocessed signal instead of the board's built-in envelope, so every processing step is our own.
 
+<!-- Paste the Arduino code Google Doc link in place of PASTE_ARDUINO_CODE_LINK below -->
+The full sketch is available here: [Arduino Code](PASTE_ARDUINO_CODE_LINK).
+
 ## Switching from Bluetooth to a Wired USB Log
 
 We originally planned for the Wireless Shield to stream data over Bluetooth to the ESP32 Thing Plus. However, the Bluetooth example sketch provided by SparkFun did not give us the raw 1 kHz signal we needed to rectify and filter ourselves.
@@ -62,7 +65,8 @@ Each trial followed the same sequence:
 2. Wait for the LED blinks, which mark t = −1 s.
 3. The subject steps off a 12-inch plyometric box, lands on both feet, and immediately jumps as high as possible.
 
-Each condition was repeated three times: without a knee band (Jump 1–3), and with an elastic band around both knees pulling them inward (Band 1–3). The consent form and full protocol are available here: Consent Form.
+Each condition was repeated three times: without a knee band (Jump 1–3), and with an elastic band around both knees pulling them inward (Band 1–3). <!-- Paste the consent form Google Doc link in place of PASTE_CONSENT_FORM_LINK below -->
+The participant consent form we used is available here: [Consent Form](PASTE_CONSENT_FORM_LINK).
 
 ### Example Jumps
 
