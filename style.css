@@ -58,7 +58,8 @@ main ul,main ol{padding-left:1.25em;margin:0 0 14px}
 main li{margin:6px 0;padding-left:4px}main li::marker{color:var(--olive2)}
 main li.sub{list-style:none;margin-left:1.1em;color:var(--mute);position:relative}
 main li.sub::before{content:"";position:absolute;left:-14px;top:.75em;width:8px;height:1px;background:var(--mute)}
-main ol li{margin:10px 0;font-size:16.5px;overflow-wrap:anywhere}
+main ol li{margin:8px 0;overflow-wrap:anywhere}
+[data-page=sources] main ol li{margin:10px 0;font-size:16.5px}
 figure{margin:20px 0 24px;padding:12px;background:var(--paper);border:1px solid var(--line);border-radius:6px}
 figure img{display:block;width:100%;height:auto;background:#fff}
 figcaption{font-size:15.5px;font-style:italic;color:var(--mute);margin-top:10px;line-height:1.45}

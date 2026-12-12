@@ -23,19 +23,13 @@ We can't compute that number. Moments need force plates, and our measure is a hi
 
 ### Why This Makes the Case for a Low-Cost Screen
 
-Hewett's screening used eight high-speed motion-capture cameras, 25 reflective markers per athlete, and two force plates built into the floor [18]. We got a per-leg hip adduction angle from two iPhones on tripods, as part of the LESS output we were already computing. That cost difference is the main reason to keep developing this pipeline:
+Hewett's screening used eight high-speed motion-capture cameras, 25 reflective markers per athlete, and two force plates built into the floor [18]. We got a per-leg hip adduction angle from two iPhones on tripods, as part of the LESS output we were already computing. That cost difference is the main reason to keep developing this pipeline.
 
-- **It points to a target.** A total LESS score says someone lands poorly. A per-leg breakdown says which side, which is what a trainer needs to assign single-leg strengthening (for example, hip abductor work) or landing drills.
-- **It could run on a whole team.** Lab screening can't realistically cover every athlete on a roster. A phone-based screen could flag athletes with large asymmetries so that only they get sent for a full lab assessment.
-- **It comes for free.** The asymmetry came out of data we already collected for the LESS score. No extra equipment or steps were needed.
+A total LESS score says that someone lands poorly, while a per-leg breakdown says which side, which is what a trainer needs to assign single-leg strengthening (for example, hip abductor work) or landing drills. Lab screening also can't realistically cover every athlete on a roster, but a phone-based screen could flag athletes with large asymmetries so that only they are sent for a full lab assessment. Finally, the asymmetry came out of data we had already collected for the LESS score, with no extra equipment or steps.
 
 ### What We Can't Say Yet
 
-- With one subject in one session, we can't tell whether the asymmetry is a stable trait or how she happened to land that day.
-- We didn't record her dominant leg or any past injuries, either of which could explain the gap.
-- Hip adduction is a proxy. Confirming that the right knee itself collapses inward would take a model with a knee valgus degree of freedom or a lab motion-capture system.
-- In the OpenLESS validation study, the tool agreed only moderately with expert raters on the medial knee items, while agreement on other movements was high [16].
-- A large asymmetry is a target for training, not a prediction of injury on its own.
+With one subject in one session, we can't tell whether the asymmetry is a stable trait or simply how she landed that day, and we didn't record her dominant leg or any past injuries, either of which could explain the gap. Hip adduction is also a proxy: confirming that the right knee itself collapses inward would take a model with a knee valgus degree of freedom or a lab motion-capture system. In the OpenLESS validation study, the tool agreed only moderately with expert raters on the medial knee items, even though agreement on other movements was high [16]. For these reasons, a large asymmetry is a target for training, not a prediction of injury on its own.
 
 ## What the EMG Can and Can't Tell Us Yet
 
@@ -43,21 +37,15 @@ The EMG pipeline works end to end: the board logs at 1000 Hz, the LED sync place
 
 ## Limitations
 
-- One healthy, female, non-athlete subject (our motivation is female athletes); a convenience sample recruited through a team member
-- Three trials per condition (too few for a reliable statistical test)
-- With one subject and 3 trials per condition, we can't tell whether the large left/right valgus differences reflect a consistent trait or trial-to-trial variation
-- One muscle (medial gastrocnemius); quadriceps and hamstrings not measured
-- Subject held the board during each jump so the LED stayed visible to the camera, which may have limited arm swing; electrode leads were taped to the leg to reduce noise and tangling
-- USB cable to the laptop may add cable-motion artifact
-- No MVC normalization (scaling each trial to a maximal contraction), so amplitude stays in raw ADC counts and can't be compared across people
-- Band force not measured (a force gauge on the band could measure it)
-- All trials on the same carpeted floor (surface held constant)
+**Sample.** We tested one healthy, female, non-athlete subject, a convenience sample recruited through a team member, even though our motivation is female athletes. With only three trials per condition, there are too few trials for a reliable statistical test, and we can't tell whether the large left–right hip adduction differences reflect a consistent trait or trial-to-trial variation.
+
+**Measurement.** We recorded one muscle, the medial gastrocnemius; the quadriceps and hamstrings were not measured. There was no MVC normalization (scaling each trial to a maximal contraction), so amplitudes stay in raw ADC counts and can't be compared across people. The band force was not measured either, though a force gauge on the band could measure it.
+
+**Setup.** The subject held the board during each jump so the LED stayed visible to the camera, which may have limited arm swing; the electrode leads were taped to the leg to reduce noise and tangling. The USB cable to the laptop may add cable-motion artifact, and all trials were performed on the same carpeted floor, so surface was held constant.
 
 ## Current Standing
 
-- We have a low-cost EMG kit and two smartphones that can be time-synced with an LED start signal, so muscle activity can be lined up with landing events
-- We have yet to measure any difference in gastrocnemius activation with the valgus band
-- If confirmed, this setup could bring muscle-level landing screening outside the lab, to teams and clinics without motion-capture equipment
+We now have a low-cost EMG kit and two smartphones that can be time-synced with an LED start signal, so muscle activity can be lined up with landing events. We have yet to measure any difference in gastrocnemius activation with the valgus band. If confirmed, this setup could bring muscle-level landing screening outside the lab, to teams and clinics without motion-capture equipment.
 
 ## Future Recommendations
 
@@ -101,6 +89,4 @@ We didn't record a maximal contraction, so amplitudes stay in raw ADC counts. Th
 
 ## AI Usage
 
-- Generative AI (Claude) was used to troubleshoot the MyoWare kit setup and Arduino upload errors
-- AI provided input for changes to the MyoWare Arduino logging sketch (LED sync, timestamps, wired data communication) and our MATLAB processing scripts (DC offset removal); we ultimately wrote and verified all code
-- AI was also used to build this website from our presentation
+Generative AI (Claude) was used to troubleshoot the MyoWare kit setup and Arduino upload errors. It also provided input for changes to the MyoWare Arduino logging sketch (LED sync, timestamps, and wired data communication) and to our MATLAB processing scripts (DC offset removal); we ultimately wrote and verified all code. AI was also used to build this website from our presentation.

@@ -5,22 +5,9 @@ subtitle: A MyoWare EMG sensor and two iPhones, synced by an LED blink.
 
 ## Engineering Methods
 
-### Muscle Activity (Surface EMG)
+The system has two parallel recordings. **Muscle activity** is measured with surface EMG: electrodes on the medial head of the gastrocnemius feed a MyoWare 2.0 sensor, whose RAW output is sampled by the ESP32 Wireless Shield and logged over USB serial to CoolTerm as a .csv file. The envelope is then computed in MATLAB. **Movement** is captured by two iPhones on tripods running OpenCap, which produces 3D kinematics, the ground-contact time, and (through OpenLESS) a LESS score for each landing.
 
-- Electrodes placed on the medial head of the gastrocnemius
-- MyoWare 2.0 sensor (RAW output)
-- ESP32 shield
-- USB serial to CoolTerm (.csv)
-- MATLAB envelope
-
-### Movement (Kinematics)
-
-- 2 iPhones on tripods
-- OpenCap 3D kinematics
-- Ground-contact time
-- OpenLESS LESS score
-
-> The shield's LED blinks 3 times and data logging starts 1 second after the last blink ends. The LED is visible in the video, so EMG t = 0 can be located frame by frame.
+The two recordings are tied together by the shield's LED. It blinks three times, and data logging starts 1 second after the last blink ends. Because the LED is visible in the video, EMG t = 0 can be located frame by frame.
 
 ## From Proposal to Final Protocol
 
@@ -57,40 +44,25 @@ For analysis, we planned to graph the EMG to see the general magnitude of muscle
 
 ## Data Acquisition Sketch on the Wireless Shield
 
-- 30 second delay to allow time for starting CoolTerm and OpenCap
-- LED blinks 3 times for data synchronization
-- Logging begins:
-  - 1000 Hz allows muscle activity in a landing that lasts a fraction of a second to be captured
-  - We record the unprocessed signal instead of the board's built-in envelope, so every processing step is ours
+The Arduino sketch on the Wireless Shield runs in three stages. It first waits 30 seconds, which allows time to start CoolTerm and the OpenCap recording. The LED then blinks three times for data synchronization, and logging begins. Samples are recorded at 1000 Hz, which captures muscle activity in a landing that lasts only a fraction of a second. We record the unprocessed signal instead of the board's built-in envelope, so every processing step is our own.
 
 ## Switching from Bluetooth to a Wired USB Log
 
-### Planned
+We originally planned for the Wireless Shield to stream data over Bluetooth to the ESP32 Thing Plus. However, the Bluetooth example sketch provided by SparkFun did not give us the raw 1 kHz signal we needed to rectify and filter ourselves.
 
-- Wireless Shield streams over Bluetooth to the ESP32 Thing Plus
-
-### Problem
-
-- The Bluetooth example sketch provided by SparkFun did not give us the raw 1 kHz signal we needed to rectify and filter ourselves
-
-### Change
-
-- The shield logs RAW data via a USB-C cable
-- Tethers the subject to the laptop used for data logging, which could potentially contribute to cable-motion artifacts
-- Solution: using a long USB-C cable and medical tape to secure the EMG leads
+Instead, the shield logs RAW data over a USB-C cable. This tethers the subject to the laptop used for data logging, which could contribute cable-motion artifacts, so we used a long USB-C cable and medical tape to secure the EMG leads.
 
 ## Drop-Jump Protocol
 
-- One healthy, college-aged, female, non-athlete volunteer (convenience sample recruited through a team member)
-- Electrodes on the medial head of the gastrocnemius (1 cm apart), with ground on the kneecap
-- Subject held the board so the LED faced the camera; electrode leads were taped to the leg to reduce noise and tangling
-- Reset board, start CoolTerm capture and OpenCap recording, LED blinks mark t = –1 s
-- Subject steps off a 12-inch plyometric box, lands on both feet, and immediately jumps as high as possible
-- Each condition repeated 3 times:
-  - Without a knee band (Jump 1–3)
-  - With an elastic band around both knees pulling them inward (Band 1–3)
+The subject was one healthy, college-aged, female, non-athlete volunteer, a convenience sample recruited through a team member. Electrodes were placed on the medial head of the gastrocnemius, 1 cm apart, with the ground electrode on the kneecap. During each jump the subject held the board so the LED faced the camera, and the electrode leads were taped to the leg to reduce noise and tangling.
 
-Consent form and full protocol: Consent Form
+Each trial followed the same sequence:
+
+1. Reset the board, then start the CoolTerm capture and the OpenCap recording.
+2. Wait for the LED blinks, which mark t = −1 s.
+3. The subject steps off a 12-inch plyometric box, lands on both feet, and immediately jumps as high as possible.
+
+Each condition was repeated three times: without a knee band (Jump 1–3), and with an elastic band around both knees pulling them inward (Band 1–3). The consent form and full protocol are available here: Consent Form.
 
 ### Example Jumps
 
@@ -107,19 +79,13 @@ For Jump 1, the LED turns off at frame 72 and ground contact happens at frame 80
 
 ## From Raw Counts to a Linear Envelope
 
-### Remove DC Offset
+Each trial is processed in MATLAB in three steps:
 
-Subtracts the resting baseline so the signal is centered at zero before rectifying.
+1. **Remove the DC offset.** Subtracting the resting baseline centers the signal at zero before rectifying.
+2. **Rectify the signal.** Raw EMG bounces between positive and negative values; rectifying it lets us measure muscle signal amplitude and create a smooth envelope.
+3. **Low-pass filter at 6 Hz.** This smooths the rectified signal into an envelope by keeping the slow changes in muscle activation and removing the fast spikes. A 2nd-order zero-phase Butterworth filter keeps the envelope from shifting in time.
 
-### Rectify Signal
-
-Raw EMG bounces between positive and negative; rectifying allows us to measure muscle signal amplitude and create a smooth envelope.
-
-### Low-Pass Filter (6 Hz)
-
-Smooths the rectified signal into an envelope by keeping the slow changes in muscle activation and removing the fast spikes. A 2nd-order zero-phase Butterworth filter keeps the envelope from shifting in time.
-
-The 6 Hz cutoff only shapes the envelope; the raw 1 kHz signal is kept. The same 6 Hz envelope cutoff is used in published landing EMG work [9].
+The 6 Hz cutoff only shapes the envelope; the raw 1 kHz signal is kept. The same envelope cutoff is used in published landing EMG work [9].
 
 ## Scoring Landings with LESS
 
@@ -129,9 +95,7 @@ We scored every landing with **OpenLESS Interactive** [15], a free browser tool 
 
 ### Why We Used It
 
-- **No trained rater needed.** The standard LESS is scored by an expert watching video. OpenLESS turns that into fixed joint-angle rules, so scoring is the same for every trial and doesn't depend on who watches.
-- **Validated against experts.** In its validation study, OpenLESS agreed well with expert raters on total LESS score and detected landing events almost as precisely as force plates [16].
-- **Uses data we already had.** It runs directly on OpenCap's output, so the same two-phone recording gives both the landing video for syncing the EMG and the LESS score.
+The standard LESS is scored by a trained expert watching video. OpenLESS turns that judgment into fixed joint-angle rules, so scoring is the same for every trial and doesn't depend on who is watching. In its validation study, OpenLESS agreed well with expert raters on total LESS score and detected landing events almost as precisely as force plates [16]. It also runs directly on OpenCap's output, so the same two-phone recording provides both the landing video for syncing the EMG and the LESS score.
 
 ### What the "Medial Knee Position" Value Actually Is
 

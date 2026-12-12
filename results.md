@@ -7,31 +7,17 @@ subtitle: EMG envelopes, LESS scores for all six trials, and a left–right hip 
 
 ![EMG linear envelope, without band (Jump 1–3) {wide}](envelope-no-band.jpg)
 
-- **Counts** = raw output of the board's analog-to-digital converter (ADC), proportional to voltage, not calibrated units
-- **Expected:** a burst right at ground contact. **Seen:** slow swings lasting seconds, which are baseline drift, not muscle activity
-- Baseline of about 35–60 counts for the first ~8 s
-- Every trial dips to near 0 between 12 and 14 s, then rises to a plateau of about 100–120 counts lasting several seconds
-- A drop jump lasts about 1 s, so the multi-second plateaus are baseline drift left by subtracting one mean
-
-> The landing itself lines up with OpenCap once synced; the slow swings around it are drift.
+The envelopes are plotted in counts, the raw output of the board's analog-to-digital converter (ADC), which is proportional to voltage but not in calibrated units. We expected a burst right at ground contact. Instead, the envelopes show slow swings lasting several seconds. Each trial holds a baseline of about 35–60 counts for the first ~8 s, dips to near 0 between 12 and 14 s, and then rises to a plateau of about 100–120 counts that lasts several seconds. A drop jump lasts about 1 s, so these multi-second plateaus are baseline drift left over from subtracting a single mean, not muscle activity. The landing itself lines up with OpenCap once synced; the slow swings around it are drift.
 
 ## Same Drift Pattern with the Band
 
 ![EMG linear envelope, with band (Band 1–3) {wide}](envelope-band.jpg)
 
-- Baselines of about 10–55 counts before ~9 s
-- All three trials dip to near 0 between 13 and 14 s, then plateau at about 55–100 counts
-- Plateau levels are lower than without the band, but this difference comes from drift, not muscle bursts
-
-> Future work: re-collect using the MyoWare's built-in envelope (ENV), which is rectified and smoothed in hardware, to confirm the activation pattern.
+The banded trials follow the same pattern. Baselines sit at about 10–55 counts before ~9 s, and all three trials dip to near 0 between 13 and 14 s before plateauing at about 55–100 counts. The plateaus are lower than without the band, but this difference comes from drift, not muscle bursts, so comparing the banded and non-banded trials shows minimal differences. Re-collecting with the MyoWare's built-in envelope (ENV), which is rectified and smoothed in hardware, would confirm the activation pattern.
 
 ## A Closer Look at the Raw Jump 1 Signal
 
-The home page trace is the actual Jump 1 recording. Looking at the raw counts directly shows why the envelopes look the way they do:
-
-- The raw signal sits near 450 counts from about 3 s to 12 s, drifts down to about 300 counts by 15 s, then steps up to about 355 counts at 16.2 s
-- Filtering to the 20–450 Hz band, where muscle activity lives, leaves only about ±1–2 counts for the whole recording, with no clear burst at ground contact (11.13 s)
-- So the 6 Hz envelope is mostly tracking this slow baseline movement rather than muscle activation
+The home page trace is the actual Jump 1 recording, and looking at its raw counts shows why the envelopes look the way they do. The raw signal sits near 450 counts from about 3 s to 12 s, drifts down to about 300 counts by 15 s, then steps up to about 355 counts at 16.2 s. Filtering to the 20–450 Hz band, where muscle activity lives, leaves only about ±1–2 counts for the whole recording, with no clear burst at ground contact (11.13 s). The 6 Hz envelope is therefore mostly tracking this slow baseline movement rather than muscle activation.
 
 The step at 16.2 s is the only sudden event in the file and may be cable or electrode motion. Checking electrode contact and placement, and which output pin is logged, is the first step before re-collecting.
 
@@ -48,14 +34,14 @@ The step at 16.2 s is the only sudden event in the file and may be cable or elec
 | Band 2 | 12 |
 | Band 3 | 11 |
 
-Higher LESS score = more landing errors.
+A higher LESS score means more landing errors. The regular jumps averaged 10.0 ± 1.7 and the banded jumps averaged 11.7 ± 0.6:
 
 | Condition | Mean ± SD |
 | --- | ---: |
 | Regular jumps (no band) | 10.0 ± 1.7 |
 | Banded jumps | 11.7 ± 0.6 |
 
-**Not statistically significant** (Welch's t-test, p ≈ 0.23, n = 3 per condition).
+This difference was **not statistically significant** (Welch's t-test, p ≈ 0.23, n = 3 per condition).
 
 ### What the Statistics Mean
 
@@ -86,10 +72,7 @@ For its medial knee position (valgus) criterion, OpenLESS reports the **peak hip
 
 *Values read from the chart above, to within about 0.3°.*
 
-- **The right thigh angled inward more in every trial**, 6 out of 6, by about 7° on average. Only Jump 1 was close to symmetric.
-- **The band increased right-side adduction but not left.** Right hip adduction rose by about 2.4° with the band, while the left stayed about the same. The band pulled harder on the side that already angled inward.
-- **The tool flags this gap itself.** OpenLESS's asymmetrical-loading criterion counts an error when peak hip adduction differs by more than 5° between legs [15]. That was true in 5 of our 6 trials.
-- **It's consistent, not chance.** If each trial were a coin flip for which side angled inward more, all six landing on the same side would happen only about 3% of the time. That describes this subject on this day, not people in general.
+The right thigh angled inward more in every trial, 6 out of 6, by about 7° on average; only Jump 1 was close to symmetric. The band increased right-side adduction but not left: right hip adduction rose by about 2.4° with the band, while the left stayed about the same, so the band pulled harder on the side that already angled inward. OpenLESS flags this kind of gap itself, since its asymmetrical-loading criterion counts an error when peak hip adduction differs by more than 5° between legs [15]; that was true in 5 of our 6 trials. The pattern is also unlikely to be chance. If each trial were a coin flip for which side angled inward more, all six landing on the same side would happen only about 3% of the time, although that describes this subject on this day, not people in general.
 
 The total LESS score says *that* someone lands poorly. The per-leg values say *where*, which is what a trainer needs to act on. The Discussion covers why this matters for ACL screening.
 

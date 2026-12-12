@@ -5,23 +5,17 @@ subtitle: The ACL, why female athletes are at higher risk, and the tools we use 
 
 ## The ACL and Athletic Injuries
 
-- The ACL is one of the main ligaments found within the knee which helps keep the knee joint stable [2].
-- Athletes in high-impact running/cutting sports strain their lower body excessively, making them more susceptible to ACL injuries.
+The ACL is one of the main ligaments found within the knee, and it helps keep the knee joint stable [2]. Athletes in high-impact running and cutting sports strain their lower body excessively, making them more susceptible to ACL injuries such as sprains and tears.
 
 ![ACL anatomy and tear [3]](acl-anatomy.jpg)
 
 ## Increased Female ACL Injury Risk
 
-Women are found to be two to eight times more likely to sustain ACL injuries compared to men [1], likely due to key anatomical and biological differences such as:
-
-- Women have a wider pelvis than men, which alters load distribution and biomechanics during movement
-- Women have lower levels of testosterone, which slightly reduces their rate of muscle growth that can protect the ACL
-
-The differences in male and female anatomy have been extensively researched, providing insight into the susceptibilities for ACL injuries that arise in female athletes [1].
+Women are found to be two to eight times more likely to sustain ACL injuries compared to men [1], likely due to key anatomical and biological differences. Women have a wider pelvis than men, which alters load distribution and biomechanics during movement, and lower levels of testosterone, which slightly reduces their rate of the muscle growth that can protect the ACL. These differences in male and female anatomy have been extensively researched, providing insight into the susceptibilities for ACL injuries that arise in female athletes [1].
 
 ## Knee Alignments: Valgus, Normal, and Varus
 
-Key terminology (from left to right): knee valgus (knees collapse inward), normal knee (hip, knee, and ankle in line), knee varus (knees bow outward), which are all possible knee alignments that result from a body movement [4].
+The figure below shows three knee alignments that can result from a body movement [4]. From left to right: knee valgus, where the knees collapse inward; a normal knee, with the hip, knee, and ankle in line; and knee varus, where the knees bow outward.
 
 ![Valgus, normal, and varus knee patterns [5]](knee.jpg)
 
@@ -36,14 +30,11 @@ Key terminology (from left to right): knee valgus (knees collapse inward), norma
 
 ## How Muscles Produce Electrical Signals
 
-- Body movements involve communication between the central nervous system, nerves, and muscles
-- Electrical signals in the brain travel down the spinal cord, through motor neurons, and to the muscles, causing them to contract
-- The more a muscle contracts, the more electrical activity it outputs
+Body movements involve communication between the central nervous system, nerves, and muscles. Electrical signals in the brain travel down the spinal cord, through motor neurons, and to the muscles, causing them to contract. The more a muscle contracts, the more electrical activity it outputs.
 
 ## Electromyography (EMG)
 
-- EMG uses electrodes to translate muscle activity into readable data that can be used in the assessment of muscles and nerve cells [6].
-- Surface EMG is the standard non-invasive approach, in which electrodes are placed on the skin over a muscle rather than inserted into it [7].
+Electromyography (EMG) uses electrodes to translate muscle activity into readable data that can be used in the assessment of muscles and nerve cells [6]. Surface EMG is the standard non-invasive approach, in which electrodes are placed on the skin over a muscle rather than inserted into it [7].
 
 ## Why the Gastrocnemius
 
@@ -53,25 +44,15 @@ Stiff, knock-kneed (valgus) landings are linked to ACL injury, and women were 3.
 
 ### More on Xu et al. [9]
 
-- 60 healthy male subjects performed single-leg landings while 10 lower-limb muscles, including the gastrocnemius, were recorded with wireless surface EMG [9]
-- Landing with a smaller ankle angle at initial contact was linked to higher peak vertical ground reaction force and higher peak ACL force [9]
-- They rectified the EMG and then applied a 6 Hz low-pass filter, the same envelope cutoff we use, and normalized to maximal voluntary contraction [9]
-- Caveat: their subjects were men doing single-leg landings, while ours was a woman doing double-leg drop jumps
+In Xu et al., 60 healthy male subjects performed single-leg landings while 10 lower-limb muscles, including the gastrocnemius, were recorded with wireless surface EMG [9]. Landing with a smaller ankle angle at initial contact was linked to higher peak vertical ground reaction force and higher peak ACL force. The authors rectified the EMG, applied a 6 Hz low-pass filter (the same envelope cutoff we use), and normalized to maximal voluntary contraction [9]. Their subjects were men doing single-leg landings, while ours was a woman doing double-leg drop jumps, so their results guide our muscle choice rather than predict our numbers.
 
 ## OpenCap and LESS Alongside EMG
 
-- **OpenCap:** smartphone motion capture we use to measure landing mechanics in tandem with EMG
-- **Landing Error Scoring System (LESS):** scores a drop-jump landing for technique errors; higher score = poorer landing mechanics [10]
-- **What the score means:** in 829 youth soccer athletes, those who later tore their ACL averaged 6.2 vs 4.4 for those who didn't, and a score of 5+ best flagged higher risk [11]
+OpenCap is smartphone motion capture, which we use to measure landing mechanics in tandem with EMG. To score those landings we use the Landing Error Scoring System (LESS), which counts technique errors in a drop-jump landing; a higher score means poorer landing mechanics [10]. In 829 youth soccer athletes, those who later tore their ACL averaged 6.2 compared with 4.4 for those who didn't, and a score of 5 or more best flagged higher risk [11].
 
 ![LESS items and scoring, from Padua et al. [10] {wide}](less-table.jpg)
 
-A few more things about LESS:
-
-- These landing errors pose potential injury risks but don't necessarily result in injury; LESS is a screening tool, not a diagnosis
-- The 5+ threshold comes from youth soccer athletes aged 11–18, not college-aged athletes [11]
-- OpenLESS scores each landing from the OpenCap data, and the OpenCap ground-contact time, shifted by the LED offset, marks contact in EMG time
-- The Python scripts for running OpenLESS are linked from https://pmc.ncbi.nlm.nih.gov/articles/PMC12418479/#s5
+These landing errors pose potential injury risks but don't necessarily result in injury, so LESS is a screening tool, not a diagnosis. The 5+ threshold also comes from youth soccer athletes aged 11–18, not college-aged athletes [11]. In this project, OpenLESS scores each landing from the OpenCap data, and the OpenCap ground-contact time, shifted by the LED offset, marks contact in EMG time (see Methods).
 
 ## Prior Work
 
