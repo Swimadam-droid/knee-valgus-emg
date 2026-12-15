@@ -10,7 +10,7 @@
 html{background:var(--bg)}
 body{margin:0;background:var(--bg);color:var(--ink);font:400 18.5px/1.6 "EB Garamond",Georgia,serif;font-variant-numeric:lining-nums;-webkit-font-smoothing:antialiased;overflow-x:clip;padding:0}
 #app{background:var(--bg);min-height:100vh}
-h1,h2,h3{font-family:"Cormorant Garamond","EB Garamond",Georgia,serif;font-weight:500;line-height:1.02;text-wrap:balance;margin:0;letter-spacing:-.01em}
+h1,h2,h3{font-family:"Cormorant Garamond","EB Garamond",Georgia,serif;font-weight:500;line-height:1.02;margin:0;letter-spacing:-.01em}
 strong,b{font-weight:600}
 main a{color:var(--ink);text-decoration-thickness:1px;text-underline-offset:3px}
 main a:hover{color:var(--rust)}

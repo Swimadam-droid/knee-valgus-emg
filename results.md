@@ -7,17 +7,17 @@ subtitle: EMG envelopes, LESS scores for all six trials, and a left–right hip 
 
 ![EMG linear envelope, without band (Jump 1–3) {wide}](envelope-no-band.jpg)
 
-The envelopes are plotted in counts, the raw output of the board's analog-to-digital converter (ADC), which is proportional to voltage but not in calibrated units. We expected a burst right at ground contact. Instead, the envelopes show slow swings lasting several seconds. Each trial holds a baseline of about 35–60 counts for the first ~8 s, dips to near 0 between 12 and 14 s, and then rises to a plateau of about 100–120 counts that lasts several seconds. The whole jump takes about 1 s, so swings lasting several seconds can't be muscle activity. They come from the sensor's baseline slowly drifting during the recording: we removed the offset by subtracting one average for the entire file, so wherever the baseline sits above or below that average, rectifying turns the gap into a positive value that looks like activity. When we band-pass filtered Jump 1 to 20–450 Hz, which keeps the frequencies where muscle activity lives and removes the slow drift, only about ±1–2 counts remained, with no clear burst at ground contact. The envelopes are therefore mostly tracking this baseline drift rather than muscle activation.
+Amplitudes are in ADC counts, the board's raw output, which is proportional to voltage but uncalibrated. We expected a burst at ground contact. Instead, each trial holds about 35–60 counts for the first ~8 s, dips to near 0 at 12–14 s, then plateaus at about 100–120 counts. The jump only lasts about 1 s, so these seconds-long swings aren't muscle activity: they come from the sensor's baseline slowly drifting, which our single offset subtraction doesn't remove. Filtering Jump 1 to 20–450 Hz, which strips out that drift, left only about ±1–2 counts and no burst at landing, so the envelopes mostly track drift.
 
 ## Same Drift Pattern with the Band
 
 ![EMG linear envelope, with band (Band 1–3) {wide}](envelope-band.jpg)
 
-The banded trials follow the same pattern. Baselines sit at about 10–55 counts before ~9 s, and all three trials dip to near 0 between 13 and 14 s before plateauing at about 55–100 counts. The plateaus are lower than without the band, but this difference comes from drift, not muscle bursts, so comparing the banded and non-banded trials shows minimal differences. Re-collecting with the MyoWare's built-in envelope (ENV), which is rectified and smoothed in hardware, would confirm the activation pattern.
+The banded trials show the same drift: about 10–55 counts before ~9 s, a dip near 0 at 13–14 s, then a plateau of about 55–100 counts. The lower plateaus come from drift, not muscle activity, so the two conditions can't be compared on these plots. Re-collecting with the MyoWare's built-in envelope (ENV) output would avoid this.
 
 ## EMG Aligned to Landing
 
-Shifting every trial so that its own landing sits at 0 s (see Methods) shows two different things at two time scales: what happens across the whole recording, and what happens during the roughly one-second jump itself.
+Here each trial is shifted so its landing sits at 0 s (see Methods). The top panel shows the whole recording; the bottom zooms in on the jump.
 
 ![EMG linear envelope aligned to landing, without band (Jump 1–3) {wide}](emg_aligned_without_band.png)
 
@@ -25,21 +25,19 @@ Shifting every trial so that its own landing sits at 0 s (see Methods) shows two
 
 ### Whole Recording
 
-Across the full recordings, the largest changes do not happen at landing. In both conditions, most trials show a deep dip and a multi-second plateau between about 2 and 5 s after landing, after the jump is over and the subject is standing still. Before landing, the trials also sit at very different baselines (roughly 10–65 counts). Once the trials are aligned, these slow swings clearly do not line up with the movement, which supports our earlier reading that they are baseline drift rather than muscle activity.
+The biggest changes happen 2–5 s after landing, when the subject is standing still, and they don't line up between trials. That confirms they're drift, not muscle activity.
 
 ### During the Jump
 
-Within the jump window, the changes are much smaller than the drift, but some trials show patterns that match the phases of the movement.
+Changes during the jump are much smaller than the drift, but some trials follow the phases of the movement.
 
-Band 1 shows the clearest pattern. Activity rises while the subject prepares to leave the box, peaks briefly during the landing phase just before maximum knee flexion (about +0.1 s), dips, then climbs through push-off to its highest point around toe-off (about +0.38 s). It falls during flight and rises again after the second landing. Rising calf activity during push-off and landing is what we would expect, since the gastrocnemius plantarflexes the ankle to push off and helps absorb the landing.
+Band 1 shows the clearest pattern. Activity rises while the subject prepares to leave the box, peaks briefly during the landing phase just before maximum knee flexion (about +0.1 s), dips, then climbs through push-off to its highest point around toe-off (about +0.38 s). It falls during flight and rises again after the second landing. That fits the gastrocnemius's job of pushing off and absorbing landings.
 
-Jump 2 rises during the drop, before contact, and stays high through landing. It dips slightly around the jump peak and rises again after the second landing. Jump 3 peaks just before landing (about −0.1 s), which could reflect pre-landing activation, then gradually declines. Band 2 rises gently, by about 8 counts, through push-off and flight. Jump 1 and Band 3 stay nearly flat, changing by only a few counts across the whole jump.
-
-The condition means reflect this: the no-band mean rises by about 10 counts across the drop and then stays level, while the band mean rises slightly into toe-off and again after the second landing.
+Jump 2 rises during the drop and stays high through landing, dips near the jump peak, and rises after the second landing. Jump 3 peaks just before landing (about −0.1 s), possibly pre-landing activation, then declines. Band 2 rises gently, by about 8 counts, through push-off and flight. Jump 1 and Band 3 stay nearly flat, changing by only a few counts across the whole jump. On average, the no-band mean rises about 10 counts during the drop and then stays level, while the band mean rises slightly into toe-off and again after the second landing.
 
 ### What This Does and Doesn't Show
 
-Alignment makes the movement phases comparable across trials, but it does not remove the measurement problems described above. The differences between individual trials (levels from about 35 to 80 counts in the jump window) are larger than any difference between the band and no-band conditions, so we cannot conclude that the band changed gastrocnemius activation. Because the envelope still includes slow drift, only the shape of each trace within the one-second jump window is meaningful, not its absolute level. The patterns in Band 1, Jump 2, and Jump 3 are encouraging signs that the sensor can pick up phase-related activity, and they are worth confirming with cleaner recordings.
+Trials differ from each other (about 35–80 counts during the jump) more than the conditions do, so we can't say the band changed calf activation. Because of the drift, only the shape of each trace during the jump means anything, not its level. Band 1, Jump 2, and Jump 3 suggest the sensor can pick up phase-related activity, which is worth confirming with cleaner recordings.
 
 ## LESS Scores by Condition
 
@@ -54,7 +52,7 @@ Alignment makes the movement phases comparable across trials, but it does not re
 | Band 2 | 12 |
 | Band 3 | 11 |
 
-A higher LESS score means more landing errors. The regular jumps averaged 10.0 ± 1.7 and the banded jumps averaged 11.7 ± 0.6:
+A higher LESS score means more landing errors.
 
 | Condition | Mean ± SD |
 | --- | --- |
@@ -65,17 +63,17 @@ This difference was **not statistically significant** (Welch's t-test, p ≈ 0.2
 
 ### What the Statistics Mean
 
-Welch's t-test asks whether the 1.7-point gap between the averages could just be trial-to-trial variation. A p-value of about 0.23 means that if the band truly did nothing, a gap this large would still show up about 23% of the time by chance, well above the usual 5% cutoff. So the band result is a trend in the expected direction, not a confirmed effect. We used Welch's version because it doesn't assume both conditions vary by the same amount (here the SDs are 1.7 and 0.6), and with only three trials per condition any test has very little power.
+A p-value of 0.23 means that if the band did nothing, a gap this large would still appear about 23% of the time by chance, well above the usual 5% cutoff. So the band result is a trend, not a confirmed effect. We used Welch's t-test because the two conditions vary by different amounts (SD 1.7 vs. 0.6), and with three trials each, any test has little power.
 
 ### Interpreting the Scores
 
-We see a slight increase in LESS score for the banded jumps, which aligns with the added valgus force introduced by the band. In youth soccer athletes, a LESS score of 5 or more best flagged higher ACL injury risk [13], and all six of our trials scored well above that. It is possible our particular subject is at higher risk, but it is also possible that the jump we added to the protocol after landing is causing the subject to brace differently for ground impact. The subject also knew we were studying knee alignment, which may have changed how she landed.
+Scores rose slightly with the band, as expected from the added valgus force. All six trials were well above the 5+ risk threshold from youth soccer athletes [13]. Our subject may be at higher risk, or the second jump we added after landing may change how she braces for impact. The subject also knew we were studying knee alignment, which may have changed how she landed.
 
-## Diving Deeper into LESS Metrics: Left–Right Hip Adduction
+## Left–Right Hip Adduction
 
-![Peak hip adduction (°) during landing, left vs. right leg, per trial. This is the value OpenLESS uses for its medial knee position (valgus) criterion {wide}](knee-valgus-asymmetry.jpg)
+![Peak hip adduction (°) during landing, left vs. right leg, per trial {wide}](knee-valgus-asymmetry.jpg)
 
-For its medial knee position (valgus) criterion, OpenLESS reports the **peak hip adduction angle** of each leg during the landing: how far each thigh angles inward toward the midline [17]. This is a hip angle, not a direct knee valgus angle; the Methods page explains why. Splitting it by leg shows a clear asymmetry:
+OpenLESS also reports peak hip adduction for each leg, the value behind its knee valgus criterion (see Methods) [17]. Splitting it by leg shows a clear asymmetry:
 
 | Trial | Left leg (°) | Right leg (°) | Right − left (°) |
 | --- | --- | --- | --- |
@@ -88,9 +86,4 @@ For its medial knee position (valgus) criterion, OpenLESS reports the **peak hip
 | **Average, no band** | **3.2** | **9.0** | **5.8** |
 | **Average, band** | **2.6** | **11.3** | **8.7** |
 
-*Values are the peak hip adduction angles reported by OpenLESS Interactive for each trial.*
-
-The right thigh angled inward more in every trial, 6 out of 6, by about 7° on average; only Jump 1 was close to symmetric. The band increased right-side adduction but not left: right hip adduction rose by about 2.4° with the band, while the left stayed about the same, so the band pulled harder on the side that already angled inward. OpenLESS flags this kind of gap itself, since its asymmetrical-loading criterion counts an error when peak hip adduction differs by more than 5° between legs [17]; that was true in 5 of our 6 trials. Six out of six on the same side would happen by chance only about 3% of the time, but this still only describes one subject on one day.
-
-The total LESS score says *that* someone lands poorly. The per-leg values say *where*, which is what a trainer needs to act on. The Discussion covers why this matters for ACL screening.
-
+The right thigh angled inward more in all 6 trials, by about 7° on average. The band raised the right side by about 2.4° while the left stayed the same, so it pulled harder on the side that already angled in. The gap exceeded OpenLESS's 5° asymmetry cutoff in 5 of 6 trials [17], and all six favoring the same side would happen by chance only about 3% of the time. This only describes one subject on one day, but it shows the per-leg values can point to *where* a landing goes wrong, not just *that* it does.
