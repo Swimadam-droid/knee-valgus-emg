@@ -23,9 +23,9 @@ Our original proposal planned a broader study. Building and testing the system c
 | Normalization | Maximum voluntary contraction (MVC) test | Not performed; amplitude is in ADC counts |
 | Cameras | 2–3 iPhones on tripods | 2 iPhones on tripods |
 
-### The Original Plan
+### Normalization (MVC)
 
-Our proposal also included a maximum voluntary contraction (MVC) test, the usual way to set a baseline for EMG amplitude [10]: the subject contracts the muscle as hard as possible, and later trials are expressed as a percentage of that maximum (%MVC).
+Our proposal included a maximum voluntary contraction (MVC) test, the usual way to set a baseline for EMG amplitude [10]: the subject contracts the muscle as hard as possible, and later trials are expressed as a percentage of that maximum (%MVC).
 
 > **Final protocol:** we did **not** run an MVC test. All EMG amplitudes on this site are in raw ADC counts, so they can be compared between this subject's own trials but not across people or days [16].
 

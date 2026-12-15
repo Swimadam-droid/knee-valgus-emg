@@ -7,7 +7,7 @@ subtitle: EMG envelopes, LESS scores for all six trials, and a left–right hip 
 
 ![EMG linear envelope, without band (Jump 1–3) {wide}](envelope-no-band.jpg)
 
-Amplitudes are in ADC counts, the board's raw output, which is proportional to voltage but uncalibrated. We expected a burst at ground contact. Instead, each trial holds about 35–60 counts for the first ~8 s, dips to near 0 at 12–14 s, then plateaus at about 100–120 counts. The jump only lasts about 1 s, so these seconds-long swings aren't muscle activity: they come from the sensor's baseline slowly drifting, which our single offset subtraction doesn't remove. Filtering Jump 1 to 20–450 Hz, which strips out that drift, left only about ±1–2 counts and no burst at landing, so the envelopes mostly track drift.
+The y-axis is in ADC counts, the raw number the board records. We expected a spike right when the subject landed, but there isn't one. Instead, each trial makes slow changes that last several seconds: it sits around 35–60, drops close to 0 at 12–14 s, then rises to about 100–120. A jump takes about 1 second, so these slow changes can't be the muscle. They're **drift**, meaning the sensor's resting reading slowly wanders up and down on its own during the recording. To check, we filtered out the slow changes in Jump 1 and kept only the fast ones that muscle activity produces. Almost nothing was left, and there was still no spike at landing. So these plots mostly show drift, not muscle activity.
 
 ## Same Drift Pattern with the Band
 
@@ -37,7 +37,7 @@ Jump 2 rises during the drop and stays high through landing, dips near the jump 
 
 ### What This Does and Doesn't Show
 
-Trials differ from each other (about 35–80 counts during the jump) more than the conditions do, so we can't say the band changed calf activation. Because of the drift, only the shape of each trace during the jump means anything, not its level. Band 1, Jump 2, and Jump 3 suggest the sensor can pick up phase-related activity, which is worth confirming with cleaner recordings.
+Trials differ from each other (about 35–80 counts during the jump) more than the conditions do, so we can't say the band changed calf activation. Because of drift, a trial sitting higher or lower than another doesn't mean its muscle was working harder. What we can look at is whether a trial rises or falls at certain points in the jump. Band 1, Jump 2, and Jump 3 suggest the sensor can pick up phase-related activity, which is worth confirming with cleaner recordings.
 
 ## LESS Scores by Condition
 
