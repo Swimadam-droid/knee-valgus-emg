@@ -28,18 +28,18 @@ subtitle: References cited throughout the site, plus the tools we used.
 
 ## Image Credits
 
-- ACL anatomy and tear: [3]
-- Valgus, normal, and varus knee patterns: [5]
-- EMG and landing analysis (musculoskeletal modeling, EMG acquisition, landing test): [10]
-- LESS items and scoring: [12]
-- Hardware photos, jump videos, and all plots: our own
+- ACL anatomy and tear [3]
+- Valgus, normal, and varus knee patterns [5]
+- EMG and landing analysis (musculoskeletal modeling, EMG acquisition, landing test) [10]
+- LESS items and scoring [12]
+- Hardware photos, jump videos, and all plots are our own
 
 ## Tools
 
-- **[OpenLESS Interactive](https://ltuebl.github.io/openless-interactive/) [17]:** automatic LESS scoring from OpenCap files
-- **[OpenLESS Python scripts](https://pmc.ncbi.nlm.nih.gov/articles/PMC12418479/#s5):** the original OpenLESS code
-- **[OpenCap](https://www.opencap.ai) [11]:** smartphone-based 3D motion capture
-- **[MyoWare 2 Muscle Sensor Wireless Kit](https://www.sparkfun.com/myoware-2-muscle-sensor-wireless-kit.html) (SparkFun):** EMG sensor and Wireless Shield
-- **Arduino IDE:** writing and uploading the data-logging sketch to the Wireless Shield
-- **CoolTerm:** serial logging of the EMG data to .csv
-- **MATLAB:** EMG processing and plotting
+- [OpenLESS Interactive](https://ltuebl.github.io/openless-interactive/) [17]: automatic LESS scoring from OpenCap files
+- [OpenLESS Python scripts](https://pmc.ncbi.nlm.nih.gov/articles/PMC12418479/#s5): the original OpenLESS code
+- [OpenCap](https://www.opencap.ai) [11]: smartphone-based 3D motion capture
+- [MyoWare 2 Muscle Sensor Wireless Kit](https://www.sparkfun.com/myoware-2-muscle-sensor-wireless-kit.html) (SparkFun): EMG sensor and Wireless Shield
+- Arduino IDE: writing and uploading the data-logging sketch to the Wireless Shield
+- CoolTerm: serial logging of the EMG data to .csv
+- MATLAB: EMG processing and plotting

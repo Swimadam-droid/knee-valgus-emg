@@ -195,7 +195,7 @@ async function drawTrace() {
       s.innerHTML = '<line x1="0" x2="' + W + '" y1="' + zero + '" y2="' + zero + '" style="stroke:var(--c-zero)"/>' +
         '<path d="' + band + '" fill="none" style="stroke:var(--c-raw)" stroke-width="1"/>' +
         '<path class="env" d="' + ep + '" fill="none" style="stroke:var(--c-env)" stroke-width="2.75" stroke-linecap="round" stroke-linejoin="round"/>' + contact + ticks +
-        lab(0, 14, (S.hero_label || 'Jump 1') + (narrow ? '' : ' · raw EMG, mean removed (thin line) · 6 Hz envelope (thick line)'));
+        lab(0, 14, (S.hero_label || 'Jump 1'));
     } else {
       // Fallback illustration when no data file is set
       let seed = 7; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
