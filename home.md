@@ -1,7 +1,6 @@
 ## At a Glance
 
-This project asks whether adding a valgus force at the knees changes how someone lands, and whether a low-cost EMG kit paired with smartphone motion capture can show it. We recorded surface EMG from the medial head of the gastrocnemius (calf) with a MyoWare 2.0 sensor at 1000 Hz, and synced it to two-iPhone OpenCap video using an LED blink.
-
+This project asks whether adding a valgus force at the knees changes how someone lands, and whether a low-cost EMG kit paired with smartphone motion capture can show it. We recorded surface EMG from the medial head of the gastrocnemius (calf) with a MyoWare 2.0 sensor at 1000 Hz, and synced it to OpenCap motion capture recorded on two iPhones, using an LED blink to line up the two recordings.
 One healthy, college-aged female volunteer performed drop jumps from a 12-inch box: three without a knee band and three with an elastic band pulling the knees inward. Her average LESS score was 10.0 ± 1.7 without the band and 11.7 ± 0.6 with it, a trend in the expected direction but not statistically significant (p ≈ 0.23). Across all six trials, her right thigh angled inward (hip adduction) more than her left, by about 7° on average. Side-to-side differences like this have been linked to higher ACL injury risk, and our phone-based setup was able to detect it.
 
 ## Why Female Athletes Need Better ACL Screening
