@@ -96,11 +96,14 @@ function shape(html) {
     if (!t) { p.remove(); return; }
     const rows = [...t.querySelectorAll('tbody tr')].map(r => ({t: r.cells[0]?.textContent.trim() || '', s: parseFloat(r.cells[1]?.textContent)})).filter(r => !isNaN(r.s));
     const avg = a => a.length ? a.reduce((m, x) => m + x.s, 0) / a.length : 0, fmt = x => String(Math.round(x * 100) / 100);
+    const sd = a => { if (a.length < 2) return 0; const m = avg(a); return Math.sqrt(a.reduce((q, x) => q + (x.s - m) ** 2, 0) / (a.length - 1)); };
+    const ms = a => avg(a).toFixed(1) + '<small> ± ' + sd(a).toFixed(1) + '</small>';
     const band = rows.filter(r => /band/i.test(r.t)), reg = rows.filter(r => !/band/i.test(r.t)), max = Math.max(15, ...rows.map(r => r.s));
     const d = document.createElement('div');
-    d.innerHTML = '<div class="stats"><div class="stat"><b>' + fmt(avg(reg)) + '</b><span>Regular jump average LESS score</span></div><div class="stat b"><b>' + fmt(avg(band)) + '</b><span>Banded jump average LESS score</span></div></div>' +
+    d.innerHTML = '<div class="stats"><div class="stat"><b>' + ms(reg) + '</b><span>No band: mean ± SD LESS score</span></div><div class="stat b"><b>' + ms(band) + '</b><span>With band: mean ± SD LESS score</span></div></div>' +
       '<div class="bars" role="img" aria-label="LESS score per trial">' + rows.map(r => '<div class="bar' + (/band/i.test(r.t) ? ' b' : '') + '"><span>' + esc(r.t) + '</span><i style="width:' + (r.s / max * 100) + '%"></i><em>' + esc(fmt(r.s)) + '</em></div>').join('') + '</div>';
     p.replaceWith(...d.childNodes);
+    t.remove();
   });
   return out;
 }

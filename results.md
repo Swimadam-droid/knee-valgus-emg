@@ -43,18 +43,22 @@ Trials differ from each other (about 35–80 counts during the jump) more than t
 
 [[less-chart]]
 
-A higher LESS score means more landing errors.
-
-| Condition | Mean ± SD |
+| Trial | LESS score |
 | --- | --- |
-| Regular jumps (no band) | 10.0 ± 1.7 |
-| Banded jumps | 11.7 ± 0.6 |
+| Jump 1 | 9 |
+| Jump 2 | 12 |
+| Jump 3 | 9 |
+| Band 1 | 12 |
+| Band 2 | 12 |
+| Band 3 | 11 |
+
+A higher LESS score means more landing errors.
 
 This difference was **not statistically significant** (Welch's t-test, p ≈ 0.23, n = 3 per condition).
 
 ### What the Statistics Mean
 
-A p-value of 0.23 means that if the band did nothing, a gap this large would still appear about 23% of the time by chance, well above the usual 5% cutoff. So the band result is a trend, not a confirmed effect. We used Welch's t-test because the two conditions vary by different amounts (SD 1.7 vs. 0.6), and with three trials each, any test has little power.
+A p-value of 0.23 means that if the band did nothing, a gap this large would still appear about 23% of the time by chance, well above the usual 5% cutoff. So the band result is a trend, not a confirmed effect. We used Welch's t-test because the two conditions vary by different amounts (SD 1.7 vs. 0.6). With only three trials per condition, even a real effect of the band would be hard to detect, so more trials are needed before drawing a conclusion.
 
 ### Interpreting the Scores
 

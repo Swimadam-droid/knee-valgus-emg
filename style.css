@@ -75,7 +75,7 @@ td.n,th.n{text-align:left;font-variant-numeric:tabular-nums}
 .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:0;margin:6px 0 20px;max-width:640px;border-top:2px solid var(--olive)}
 .stat{padding:16px 18px 16px 0;border-bottom:1px solid var(--line)}
 .stat b{display:block;font-family:"Cormorant Garamond","EB Garamond",Georgia,serif;font-size:clamp(44px,5vw,60px);line-height:1;color:var(--olive);font-weight:600}
-.stat.b b{color:var(--rust)}.stat span{font-size:15.5px;color:var(--mute)}
+.stat.b b{color:var(--rust)}.stat b small{font-size:.5em;font-weight:500}.stat span{font-size:15.5px;color:var(--mute)}
 .bars{max-width:640px;margin:8px 0}
 .bar{display:grid;grid-template-columns:5.5em minmax(0,1fr) 2.5em;align-items:center;gap:12px;font-size:16.5px;margin:7px 0}
 .bar i{display:block;height:14px;background:var(--olive2)}.bar.b i{background:var(--rust)}
