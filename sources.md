@@ -40,5 +40,6 @@ subtitle: References cited throughout the site, plus the tools we used.
 - **[OpenLESS Python scripts](https://pmc.ncbi.nlm.nih.gov/articles/PMC12418479/#s5):** the original OpenLESS code
 - **[OpenCap](https://www.opencap.ai) [11]:** smartphone-based 3D motion capture
 - **[MyoWare 2 Muscle Sensor Wireless Kit](https://www.sparkfun.com/myoware-2-muscle-sensor-wireless-kit.html) (SparkFun):** EMG sensor and Wireless Shield
+- **Arduino IDE:** writing and uploading the data-logging sketch to the Wireless Shield
 - **CoolTerm:** serial logging of the EMG data to .csv
 - **MATLAB:** EMG processing and plotting
