@@ -9,7 +9,7 @@ lead: A low-cost pipeline that pairs surface EMG with smartphone motion capture 
 # Hero animation on the home page, drawn from a real CoolTerm .csv (Time_s,RAW) in this repo.
 # To swap trials, upload a new .csv and change the file name here.
 hero_data: Jump_1.csv
-hero_label: Jump 1
+hero_label: Calf muscle activity (EMG) during one drop jump
 # Seconds of the recording to show (blank = all). 3 skips the board's power-up ramp, like the Results plots.
 hero_from: 3
 hero_to:
