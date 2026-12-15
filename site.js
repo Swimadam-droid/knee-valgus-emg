@@ -116,18 +116,18 @@ async function render() {
   catch (e) { body = ''; meta.error = 'Couldn’t load ' + cur + '.md. Check the file exists and its name matches the pages list in site.md.'; }
   const isHome = cur === 'home';
   document.body.dataset.page = cur;
-  const edit = editUrl(cur) ? '<a class="edit" href="' + esc(editUrl(cur)) + '" target="_blank" rel="noopener">✎ Edit this page</a>' : '';
+  const repoUrl = S.repo ? 'https://github.com/' + S.repo.replace(/^https:\/\/github\.com\//, '').replace(/\/$/, '') : '';
   const head = isHome
     ? '<header class="band hero"><div class="in"><h1>' + esc(S.title) + '</h1><div class="who">' + esc(S.authors) + '<small>' + esc(S.school) + '</small></div><div class="trace" aria-hidden="true"><svg id="tr"></svg></div><p class="lead">' + esc(S.lead) + '</p></div></header>'
     : '<header class="band ph"><div class="in"><h1>' + esc(meta.title || page.label) + '</h1>' + (meta.subtitle ? '<p>' + esc(meta.subtitle) + '</p>' : '') + '</div></header>';
   const idx = S.pages.indexOf(page), prev = S.pages[idx - 1], next = S.pages[idx + 1];
   const pn = '<div class="pn">' + (prev ? '<a href="#' + esc(prev.id) + '"><small>Previous</small>' + esc(prev.label) + '</a>' : '<span></span>') + (next ? '<a href="#' + esc(next.id) + '"><small>Next</small>' + esc(next.label) + '</a>' : '') + '</div>';
   app.innerHTML = nav() + head + '<div class="wrap"><main id="main"></main><aside class="toc" id="toc"></aside></div>' +
-    '<footer><div class="in">' + esc(S.footer) + (editUrl('site') ? ' · <a style="color:inherit" href="' + esc(editUrl('site')) + '" target="_blank" rel="noopener">Edit site settings</a>' : '') + '</div></footer>';
+    '<footer><div class="in">' + esc(S.footer) + (repoUrl ? ' · <a style="color:inherit" href="' + esc(repoUrl) + '" target="_blank" rel="noopener">Edit site</a>' : '') + '</div></footer>';
   const main = document.getElementById('main');
   if (meta.error) main.innerHTML = '<p class="err">' + esc(meta.error) + '</p>';
   else main.append(shape(window.marked ? marked.parse(body) : '<pre>' + esc(body) + '</pre>'));
-  main.insertAdjacentHTML('beforeend', (edit ? '<p>' + edit + '</p>' : '') + pn);
+  main.insertAdjacentHTML('beforeend', pn);
   const hs = [...main.querySelectorAll('section > h2')];
   document.getElementById('toc').innerHTML = hs.length ? '<p>On this page</p>' + hs.map(h => '<button data-go="' + h.parentElement.id + '">' + esc(h.textContent) + '</button>').join('') : '';
   document.title = (isHome ? (S.brand || S.title) : (meta.title || page.label) + ' · ' + (S.brand || ''));

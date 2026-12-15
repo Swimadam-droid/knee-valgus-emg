@@ -32,7 +32,7 @@ subtitle: References cited throughout the site, plus the tools we used.
 - Valgus, normal, and varus knee patterns: [5]
 - EMG and landing analysis (musculoskeletal modeling, EMG acquisition, landing test): [10]
 - LESS items and scoring: [12]
-- Hardware, jump photos and videos, and all plots: our own
+- Hardware photos, jump videos, and all plots: our own
 
 ## Tools
 

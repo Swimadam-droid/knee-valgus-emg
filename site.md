@@ -24,7 +24,7 @@ contact: 10.883
 
 footer: Max Buchanan, Angel Perez & Adam Vanluvanee · E164 · Harvey Mudd College, Fall 2026
 
-# Your GitHub repo as username/repo-name. Turns on the "Edit this page" links.
+# Your GitHub repo as username/repo-name. Turns on the "Edit site" link in the footer.
 repo: Swimadam-droid/knee-valgus-emg
 
 # Pages in the nav, in order, as  Nav label = file name (without .md, from the same folder).
