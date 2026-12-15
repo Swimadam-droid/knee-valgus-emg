@@ -5,7 +5,7 @@ subtitle: What the scores suggest, what limits them, and where this goes next.
 
 ## LESS Scores
 
-The banded jumps scored slightly higher, which fits our expectation that the band pushes the knees into valgus. The trend isn't significant, but it supports a larger follow-up study. In sport, a valgus landing comes from the athlete's own mechanics rather than a band, often combined with fatigue, cutting, or contact, which can add to the load on the ACL. Trainers and physical therapists could target this by strengthening the muscles around the knee, though confirming which muscles matter would take EMG on several of them.
+The banded jumps scored slightly higher, which fits our expectation that the band pushes the knees into valgus. The trend isn't significant, but it supports a larger follow-up study. In sport, a valgus landing comes from the athlete's own mechanics rather than a band, often combined with fatigue, cutting, or contact, which can add to the load on the ACL. Trainers and physical therapists could target this by strengthening the muscles around the knee. Recording EMG from several of those muscles at once would show which ones to focus on.
 
 ## Hip Adduction Asymmetry: The Strongest Finding
 
@@ -65,4 +65,4 @@ Not yet; a force gauge on the band could.
 
 ## AI Usage
 
-Generative AI (Claude) was used to troubleshoot the MyoWare kit setup and Arduino upload errors. It also provided input for changes to the MyoWare Arduino logging sketch (LED sync, timestamps, and wired data communication) and to our MATLAB processing scripts (DC offset removal); we ultimately wrote and verified all code. AI was also used to build this website from our presentation.
+Generative AI (Claude) was used to troubleshoot the MyoWare kit setup and Arduino upload errors. It also provided input for changes to the MyoWare Arduino logging sketch and to our MATLAB processing scripts; we ultimately wrote and verified all code. AI was also used to build this website from our research and project deliverables.
