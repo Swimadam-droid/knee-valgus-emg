@@ -41,4 +41,4 @@ subtitle: References cited throughout the site, plus the tools we used.
 - **OpenCap [11]:** https://www.opencap.ai
 - **MyoWare 2 Muscle Sensor Wireless Kit (SparkFun):** https://www.sparkfun.com/myoware-2-muscle-sensor-wireless-kit.html
 - **CoolTerm:** serial logging of the EMG data to .csv
-- **MATLAB:** DC offset removal, rectification, and 6 Hz Butterworth envelope
+- **MATLAB:** EMG processing and plotting
