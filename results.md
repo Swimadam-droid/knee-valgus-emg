@@ -7,7 +7,7 @@ subtitle: EMG envelopes, LESS scores for all six trials, and a left–right hip 
 
 ![EMG linear envelope, without band (Jump 1–3) {wide}](envelope-no-band.jpg)
 
-The y-axis is in ADC counts, the raw number the board records. We expected a spike right when the subject landed, but there isn't one. Instead, each trial makes slow changes that last several seconds: it sits around 35–60, drops close to 0 at 12–14 s, then rises to about 100–120. A jump takes about 1 second, so these slow changes can't be the muscle. They're **drift**, meaning the sensor's resting reading slowly wanders up and down on its own during the recording. To check, we filtered out the slow changes in Jump 1 and kept only the fast ones that muscle activity produces. Almost nothing was left, and there was still no spike at landing. So these plots mostly show drift, not muscle activity.
+The y-axis is in ADC counts, the raw number the board records. We expected a spike right when the subject landed, but there isn't one. Instead, each trial makes slow changes that last several seconds: it sits around 40–70, drops close to 0 at 12–14 s, then rises to about 100–120. A jump takes about 1 second, so these slow changes can't be the muscle. They're **drift**, meaning the sensor's resting reading slowly wanders up and down on its own during the recording. To check, we filtered out the slow changes in Jump 1 and kept only the fast ones that muscle activity produces. Almost nothing was left, and there was still no spike at landing. So these plots mostly show drift, not muscle activity.
 
 ## Same Drift Pattern with the Band
 

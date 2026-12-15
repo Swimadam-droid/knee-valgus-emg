@@ -40,8 +40,7 @@ Our proposal included a maximum voluntary contraction (MVC) test, the usual way 
 
 The sketch waits 30 seconds so we can start CoolTerm and the OpenCap recording, blinks the LED three times, and then logs the RAW signal at 1000 Hz, fast enough to capture a landing that lasts a fraction of a second. We log the raw signal rather than the board's built-in envelope so we control every processing step.
 
-<!-- Paste the Arduino code Google Doc link in place of PASTE_ARDUINO_CODE_LINK below -->
-The full sketch is available here: [Arduino Code](PASTE_ARDUINO_CODE_LINK).
+The full sketch is available here: [Arduino Code](https://docs.google.com/document/d/1lA3TjOFfSsPVXirpwm8xeDPQAt69lG7fQJHf-Lqr_H0/edit?usp=sharing).
 
 ## Switching from Bluetooth to a Wired USB Log
 
@@ -57,8 +56,8 @@ Each trial followed the same sequence:
 2. Wait for the LED blinks, which mark t = −1 s.
 3. The subject steps off a 12-inch plyometric box, lands on both feet, and immediately jumps as high as possible.
 
-Each condition was repeated three times: without a knee band (Jump 1–3), and with an elastic band around both knees pulling them inward (Band 1–3). <!-- Paste the consent form Google Doc link in place of PASTE_CONSENT_FORM_LINK below -->
-The participant consent form we used is available here: [Consent Form](PASTE_CONSENT_FORM_LINK).
+Each condition was repeated three times: without a knee band (Jump 1–3), and with an elastic band around both knees pulling them inward (Band 1–3).
+The participant consent form we used is available here: [Consent Form](https://docs.google.com/document/d/1ofl8JzhANkDRjBUQpGP6aBLgJV3JD30qoC1s1iVXYm4/edit?usp=sharing).
 
 ### Example Jumps
 
@@ -111,6 +110,6 @@ Raw EMG swings rapidly above and below zero, so we convert it to a **linear enve
 
 ## Scoring Landings with LESS
 
-We scored every landing with **OpenLESS Interactive** [17] ([ltuebl.github.io/openless-interactive](https://ltuebl.github.io/openless-interactive/)), a free browser tool from Lawrence Technological University that scores the LESS automatically from OpenCap's output files [18]. It finds ground contact and the deepest point of the landing, checks 19 criteria (the original LESS has 17 items) against the joint angles, and adds one error point for each one missed; a higher score means more landing errors [12]. Because the rules are fixed, every trial is scored the same way, and in validation its scores agreed well with expert raters and it detected landing events almost as precisely as force plates [18]. That's why we also use its ground-contact times to sync the EMG.
+We scored every landing with **OpenLESS Interactive** [17] ([OpenLESS Interactive](https://ltuebl.github.io/openless-interactive/)), a free browser tool from Lawrence Technological University that scores the LESS automatically from OpenCap's output files [18]. It finds ground contact and the deepest point of the landing, checks 19 criteria (the original LESS has 17 items) against the joint angles, and adds one error point for each one missed; a higher score means more landing errors [12]. Because the rules are fixed, every trial is scored the same way, and in validation its scores agreed well with expert raters and it detected landing events almost as precisely as force plates [18]. That's why we also use its ground-contact times to sync the EMG.
 
 One note on its knee valgus (medial knee position) criterion: OpenCap's default model can't measure knee valgus directly, so OpenLESS uses hip angles instead, and the per-leg value it reports is **peak hip adduction**, how far each thigh angles inward [17]. Hip adduction is one part of dynamic valgus [19], so it's a reasonable stand-in, and it's the value we called "knee valgus" in our presentation and report as hip adduction on the Results page.

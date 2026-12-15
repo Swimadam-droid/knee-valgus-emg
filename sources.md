@@ -36,9 +36,9 @@ subtitle: References cited throughout the site, plus the tools we used.
 
 ## Tools
 
-- **OpenLESS Interactive scoring tool [17]:** https://ltuebl.github.io/openless-interactive/
-- **OpenLESS Python scripts:** https://pmc.ncbi.nlm.nih.gov/articles/PMC12418479/#s5
-- **OpenCap [11]:** https://www.opencap.ai
-- **MyoWare 2 Muscle Sensor Wireless Kit (SparkFun):** https://www.sparkfun.com/myoware-2-muscle-sensor-wireless-kit.html
+- **[OpenLESS Interactive](https://ltuebl.github.io/openless-interactive/) [17]:** automatic LESS scoring from OpenCap files
+- **[OpenLESS Python scripts](https://pmc.ncbi.nlm.nih.gov/articles/PMC12418479/#s5):** the original OpenLESS code
+- **[OpenCap](https://www.opencap.ai) [11]:** smartphone-based 3D motion capture
+- **[MyoWare 2 Muscle Sensor Wireless Kit](https://www.sparkfun.com/myoware-2-muscle-sensor-wireless-kit.html) (SparkFun):** EMG sensor and Wireless Shield
 - **CoolTerm:** serial logging of the EMG data to .csv
 - **MATLAB:** EMG processing and plotting

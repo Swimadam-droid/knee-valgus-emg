@@ -48,7 +48,7 @@ function nav() {
   const brand = mono + '<span class="bt"><b>' + esc(b1) + '</b>' + (b2 ? '<small>' + esc(b2) + '</small>' : '') + '</span>';
   return '<nav class="top"><div class="in"><a class="brand" href="#' + esc(S.pages[0].id) + '">' + brand + '</a><div class="links">' +
     S.pages.map(p => '<a href="#' + esc(p.id) + '"' + (p.id === cur ? ' aria-current="page"' : '') + '>' + esc(p.label) + '</a>').join('') +
-    '</div><button class="theme" type="button" data-theme-toggle aria-label="Switch light or dark mode"><span class="sun">☀</span><span class="moon">☾</span></button></div></nav>';
+    '</div></div></nav>';
 }
 
 function shape(html) {
@@ -212,19 +212,10 @@ async function drawTrace() {
   trRO = new ResizeObserver(draw); trRO.observe(s); draw();
 }
 
-// ---- Light / dark mode: light by default, remembers the visitor's choice
-const THEME_KEY = 'kv-theme';
-function setTheme(t) { document.documentElement.dataset.theme = t; try { localStorage.setItem(THEME_KEY, t); } catch (e) {} }
-(function () {
-  let t = null; try { t = localStorage.getItem(THEME_KEY); } catch (e) {}
-  if (!t) t = 'light';
-  document.documentElement.dataset.theme = t;
-})();
 document.addEventListener('click', e => {
   const lb = e.target.closest('.lb'); if (lb) { lb.remove(); return; }
   const im = e.target.closest('main figure img');
   if (im) { const d = document.createElement('div'); d.className = 'lb'; d.innerHTML = '<img alt="">'; d.firstChild.src = im.currentSrc || im.src; d.firstChild.alt = im.alt; document.body.appendChild(d); return; }
-  if (e.target.closest('[data-theme-toggle]')) { setTheme(document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark'); return; }
   const b = e.target.closest('[data-go]');
   if (b) { const el = document.getElementById(b.dataset.go); if (!el) return;
     const nav = document.querySelector('nav.top'), off = nav && getComputedStyle(nav).position === 'sticky' ? nav.offsetHeight : 0;

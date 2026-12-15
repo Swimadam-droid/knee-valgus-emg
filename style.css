@@ -4,8 +4,6 @@
    COLOUR cream background everywhere, dark olive headings and envelope, khaki raw signal, terracotta for the band condition
    TYPE/LAYOUT Cormorant Garamond heads + EB Garamond text, one Garamond voice throughout; serif wordmark, uppercase nav, text column + on-this-page rail */
 :root{color-scheme:light;--bg:#efebe3;--paper:#f6f3ed;--ink:#221c15;--mute:#6b6152;--line:#d9d1c1;--tint:#e7e1d5;--olive:#4f5133;--olive2:#6f7048;--khaki:#bfb48a;--gold:#bfb48a;--rust:#a0543a;--cream:#efebe3;--acc:var(--rust);--ox:var(--rust);--c-env:#4f5133;--c-raw:#bfb48a;--c-label:#6b6152;--c-tick:rgba(34,28,21,.35);--c-zero:rgba(34,28,21,.12);--c-contact:#a0543a}
-:root[data-theme=dark]{color-scheme:dark;--bg:#1c1b17;--paper:#23211c;--ink:#ebe5d8;--mute:#a89e8c;--line:#38342b;--tint:#26241e;--olive:#cfcda2;--olive2:#a8ab7c;--khaki:#8f8767;--rust:#d68462;--c-env:#d6d3a6;--c-raw:#6f6a52;--c-label:#a89e8c;--c-tick:rgba(235,229,216,.35);--c-zero:rgba(235,229,216,.12);--c-contact:#d68462}
-:root[data-theme=dark] figure img{filter:brightness(.92)}
 *{box-sizing:border-box;min-width:0}
 html{background:var(--bg)}
 body{margin:0;background:var(--bg);color:var(--ink);font:400 18.5px/1.6 "EB Garamond",Georgia,serif;font-variant-numeric:lining-nums;-webkit-font-smoothing:antialiased;overflow-x:clip;padding:0}
@@ -107,11 +105,6 @@ main section>p:first-child{margin-top:0}
 main a,main li,main p{overflow-wrap:anywhere}
 @media(max-width:700px){.links{flex-wrap:nowrap;overflow-x:auto;width:100%;border-top:1px solid var(--line);scrollbar-width:none}.links::-webkit-scrollbar{display:none}.links a{white-space:nowrap;padding:0 12px;flex:none}}
 
-/* light/dark toggle */
-.theme{align-self:center;margin-left:8px;width:40px;height:40px;border:1px solid var(--line);border-radius:999px;background:transparent;color:var(--ink);display:grid;place-items:center;font-size:17px;line-height:1}
-.theme:hover{border-color:var(--olive2)}
-.theme .sun{display:none}:root[data-theme=dark] .theme .sun{display:inline}:root[data-theme=dark] .theme .moon{display:none}
-@media(max-width:700px){.theme{position:absolute;top:12px;right:14px}nav.top .in{position:relative}}
 /* images: modest size inside the text column; click any image to see it full size */
 figure{width:fit-content;max-width:min(100%,546px)}
 figure img,figure video{display:block;width:auto;max-width:100%;max-height:340px;height:auto;margin:0;object-fit:contain}

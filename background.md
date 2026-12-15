@@ -39,7 +39,7 @@ Xu et al. is the study behind that ankle finding, and it is also the closest mat
 
 ## OpenCap and LESS Alongside EMG
 
-EMG shows what the muscle is doing, but not how the body is moving. For that we use OpenCap, a free, open-source motion capture system that estimates 3D joint angles from two or more smartphone videos [11] ([opencap.ai](https://www.opencap.ai)). To turn those landings into a risk measure, we use the Landing Error Scoring System (LESS), which counts technique errors in a drop-jump landing; a higher score means poorer landing mechanics [12]. In 829 youth soccer athletes, those who later tore their ACL averaged a LESS score of 6.2, compared with 4.4 for those who didn't, and a score of 5 or more best flagged higher risk [13].
+EMG shows what the muscle is doing, but not how the body is moving. For that we use OpenCap, a free, open-source motion capture system that estimates 3D joint angles from two or more smartphone videos [11] ([OpenCap](https://www.opencap.ai)). To turn those landings into a risk measure, we use the Landing Error Scoring System (LESS), which counts technique errors in a drop-jump landing; a higher score means poorer landing mechanics [12]. In 829 youth soccer athletes, those who later tore their ACL averaged a LESS score of 6.2, compared with 4.4 for those who didn't, and a score of 5 or more best flagged higher risk [13].
 
 ![LESS items and scoring, from Padua et al. [12] {wide}](less-table.jpg)
 
