@@ -43,15 +43,6 @@ Trials differ from each other (about 35–80 counts during the jump) more than t
 
 [[less-chart]]
 
-| Trial | LESS score |
-| --- | --- |
-| Jump 1 | 9 |
-| Jump 2 | 12 |
-| Jump 3 | 9 |
-| Band 1 | 12 |
-| Band 2 | 12 |
-| Band 3 | 11 |
-
 A higher LESS score means more landing errors.
 
 | Condition | Mean ± SD |
