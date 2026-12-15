@@ -21,7 +21,7 @@ Hewett's screening used eight high-speed cameras, 25 reflective markers per athl
 
 ### What We Can't Say Yet
 
-With one subject in one session, we can't tell whether the asymmetry is a stable trait or just how she landed that day, and we didn't record her dominant leg or past injuries, either of which could explain it. Hip adduction is also only part of knee valgus [19]; confirming that the knee itself collapses inward would take a model with a knee valgus angle or a lab motion-capture system. OpenLESS also agreed only moderately with expert raters on the medial knee items [18]. So a large asymmetry is a target for training, not a prediction of injury on its own.
+Some asymmetry is normal, since nobody lands perfectly evenly, and knowing whether a gap this size is unusual would take data from many athletes. With one subject in one session, we also can't tell whether the asymmetry is a stable trait or just how she landed that day, and we didn't record her dominant leg or past injuries, either of which could explain it. Hip adduction is also only part of knee valgus [19]; confirming that the knee itself collapses inward would take a model with a knee valgus angle or a lab motion-capture system. OpenLESS also agreed only moderately with expert raters on the medial knee items [18]. So a large asymmetry is a target for training, not a prediction of injury on its own.
 
 ## What the EMG Can and Can't Tell Us Yet
 
@@ -62,10 +62,6 @@ Men and women use their quads the same way when landing, so the quads didn't exp
 ### Can You Measure the Band Force?
 
 Not yet; a force gauge on the band could.
-
-### Is a Left–Right Difference Just Normal?
-
-Some asymmetry is normal; nobody lands perfectly evenly. What stood out here is that the same side angled inward more in all six trials, and that the gap grew with the band. Whether a gap this size is unusual would take data from many athletes, which is part of the future work above.
 
 ## AI Usage
 
