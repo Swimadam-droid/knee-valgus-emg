@@ -185,7 +185,6 @@ async function drawTrace() {
       const step = Math.max(1, Math.floor(t.length / 400));
       for (let i = 0; i < t.length; i += step) ep += (i ? 'L' : 'M') + X(t[i]).toFixed(1) + ' ' + yE(env[i]).toFixed(1);
       let ticks = '';
-      for (let k = Math.ceil(t0 / 5) * 5; k <= t1; k += 5) ticks += '<line x1="' + X(k) + '" x2="' + X(k) + '" y1="' + (bot + 4) + '" y2="' + (bot + 9) + '" style="stroke:var(--c-tick)"/>' + lab(X(k), H - 2, k + ' s', 'middle');
       // Ground contact in EMG time: either "contact" in seconds, or from video frames:
       // EMG t = (contact_frame - led_off_frame) / fps - 1   (logging starts 1 s after the last LED blink ends)
       let ct = parseFloat(S.contact);
