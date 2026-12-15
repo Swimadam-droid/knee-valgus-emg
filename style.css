@@ -22,9 +22,9 @@ nav.top .in{max-width:1280px;margin:auto;display:flex;flex-wrap:wrap;align-items
 .brand{display:flex;align-items:center;gap:16px;color:var(--ink);text-decoration:none;margin-right:auto}
 .mark{display:none}
 .mark i{display:block;width:16px;height:1px;background:currentColor;margin:3px 0 4px;opacity:.8}
-.bt{display:flex;flex-direction:column;line-height:1.15}
+.bt{display:flex;flex-direction:row;align-items:baseline;gap:12px;line-height:1.15;white-space:nowrap}
 .bt b{font:500 26px/1 "Cormorant Garamond","EB Garamond",Georgia,serif;color:var(--olive);letter-spacing:-.005em}
-.bt small{font-size:12.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--mute);margin-top:4px;font-weight:400}
+.bt small{font-size:12.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--mute);font-weight:400;padding-left:12px;border-left:1px solid var(--line);line-height:1}
 .links{display:flex;flex-wrap:wrap;align-items:center;gap:0}
 .links a{color:var(--mute);text-decoration:none;font-size:14px;letter-spacing:.14em;text-transform:uppercase;font-weight:400;padding:0 12px;min-height:64px;display:inline-flex;align-items:center;border-bottom:2px solid transparent}
 .links a:hover{color:var(--ink)}
