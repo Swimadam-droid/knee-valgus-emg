@@ -65,4 +65,4 @@ Not yet; a force gauge on the band could.
 
 ## AI Usage
 
-Generative AI (Claude) was used to troubleshoot the MyoWare kit setup and Arduino upload errors. It also provided input for changes to the MyoWare Arduino logging sketch and to our MATLAB processing scripts; we ultimately wrote and verified all code. AI was also used to build this website from our research and project deliverables.
+Generative AI (Claude) was used to troubleshoot the MyoWare kit setup and Arduino upload errors. It also provided input for changes to the MyoWare Arduino logging sketch and to our MATLAB processing scripts; we ultimately wrote and verified all code. AI was also used to build this website from our research and project deliverables. All content on this site comes from our team's own research, data, and analysis, and we checked it against our own writing and results to make sure the AI's role was limited to building and formatting the site.
