@@ -68,7 +68,7 @@ function shape(html) {
     const ytId = src => { const m = (src || '').match(/(?:youtube\.com\/(?:watch\?(?:.*&)?v=|shorts\/|embed\/|live\/)|youtu\.be\/)([\w-]{11})/); return m ? m[1] : null; };
     const media = img => { const src = img.getAttribute('src') || '', yt = ytId(src);
       if (yt) { const f = document.createElement('iframe'); const tall = /shorts\//.test(src);
-        f.src = 'https://www.youtube-nocookie.com/embed/' + yt; f.title = img.alt || 'YouTube video'; f.loading = 'lazy';
+        const st = (src.match(/[?&#](?:t|start)=(\d+)/) || [])[1]; f.src = 'https://www.youtube-nocookie.com/embed/' + yt + (st ? '?start=' + st : ''); f.title = img.alt || 'YouTube video'; f.loading = 'lazy';
         f.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture'; f.allowFullscreen = true;
         f.style.cssText = 'display:block;width:100%;aspect-ratio:' + (tall ? '9/16' : '16/9') + ';border:0;border-radius:6px;background:#000';
         if (tall) f.dataset.tall = '1'; return f; }

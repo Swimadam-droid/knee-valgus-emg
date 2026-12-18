@@ -61,8 +61,8 @@ The participant consent form we used is available here: [Consent Form](https://d
 
 ### Example Jumps
 
-![Jump 1, without band](Jump1_sync_blurred.mp4)
-![Band 1, with band](Band1_sync_blurred.mp4)
+![Jump 1, without band](https://youtube.com/shorts/o2KUoVHHk3Q?t=10)
+![Band 1, with band](https://youtube.com/shorts/3TIsnKLORkY?t=11)
 
 ## Syncing EMG with the Video
 
